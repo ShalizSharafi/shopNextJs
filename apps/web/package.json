@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@rhode-shop/config": "workspace:*",
     "@rhode-shop/db": "workspace:*",
     "@rhode-shop/schemas": "workspace:*",
     "@rhode-shop/ui": "workspace:*",

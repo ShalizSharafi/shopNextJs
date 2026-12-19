@@ -5,9 +5,13 @@
   "scripts": {
     "dev": "turbo dev",
     "build": "turbo build",
-    "lint": "turbo lint"
+    "lint": "turbo lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "devDependencies": {
+    "@rhode-shop/config": "workspace:*",
+    "prettier": "^3.10.3",
     "turbo": "^2.11.17"
   }
 }

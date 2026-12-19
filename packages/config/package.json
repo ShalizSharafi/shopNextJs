@@ -1,8 +1,12 @@
 {
-       "name": "@rhode-shop/config",
-       "version": "0.0.0",
-       "private": true,
-       "exports": {
-              "./*" :"./*.js"
-       }
+  "name": "@rhode-shop/config",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./eslint": "./eslint/config.mjs",
+    "./prettier": "./prettier/config.mjs"
+  },
+  "dependencies": {
+    "eslint-config-next": "16.5.3"
+  }
 }

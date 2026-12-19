@@ -1,8 +1,8 @@
 {
-       "name": "@rhode-shop/db",
-       "version": "0.0.0",
-       "private": true,
-       "exports": {
-              "./*" :"./*.js"
-       }
+  "name": "@rhode-shop/db",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./*": "./*.js"
+  }
 }

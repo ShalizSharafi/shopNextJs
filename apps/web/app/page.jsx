@@ -1,11 +1,5 @@
 import React from 'react'
 
-
 export default function page() {
-  
-  return (
-    <div>
-      hi
-    </div>
-  )
+  return <div>hi</div>
 }
