@@ -7,10 +7,16 @@
     "build": "turbo build",
     "lint": "turbo lint",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "prepare": "husky"
   },
+  "lint-staged": {
+  "apps/web/**/*.{js,jsx}": "pnpm --filter web exec eslint"
+},
   "devDependencies": {
     "@rhode-shop/config": "workspace:*",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
     "prettier": "^3.10.3",
     "turbo": "^2.11.17"
   }
