@@ -1,4 +1,4 @@
-# Step 1 — Project Setup
+# — Project Setup
 
 The foundation of the Rhode shop project was created as a **JavaScript monorepo**.
 
