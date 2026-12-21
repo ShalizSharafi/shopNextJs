@@ -1,5 +1,5 @@
 
-import {pgTable,serial,varchar,text,boolean,pgEnum,integer,timestamp
+import {pgTable,serial,varchar,text,boolean,pgEnum,integer,timestamp,unique
 } from 'drizzle-orm/pg-core'
 
 export const productTypeEnum = pgEnum('product_type', ['single', 'set'])
@@ -23,14 +23,21 @@ export const products = pgTable('products',{
   isActive: boolean('is_active').notNull().default(true),
 })
 
-export const productCategories = pgTable('product_categories', {
-  productId: integer('product_id')
-    .notNull()
-    .references(() => products.id),
-  categoryId: integer('category_id')
-    .notNull()
-    .references(() => categories.id),
-})
+export const productCategories = pgTable(
+  'product_categories',
+  {
+    productId: integer('product_id')
+      .notNull()
+      .references(() => products.id),
+    categoryId: integer('category_id')
+      .notNull()
+      .references(() => categories.id),
+  },
+  (table) => [
+    unique().on(table.productId, table.categoryId),
+  ] //The combination of productId and categoryId must be unique. table means productCategories table, that's why we can say table.productId,
+  //unique combination of product + category.
+)
 
 export const productVariants = pgTable('product_variants', {
   id: serial('id').primaryKey(),

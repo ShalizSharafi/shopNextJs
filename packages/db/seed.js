@@ -224,3 +224,7 @@ console.log(
     .select()
     .from(productCategories)
 )
+
+
+
+await client.end()
