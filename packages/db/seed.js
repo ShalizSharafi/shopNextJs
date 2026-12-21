@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants, variantPrices,} from './schema.js'
+import { categories, products ,productCategories, productVariants, variantPrices,inventory} from './schema.js'
 
 
 dotenv.config({ path: '../../.env' })
@@ -196,7 +196,7 @@ const skinProducts = [
   },
 ]
 
-/////skin products variant
+// /skin products variant 
 
 const skinVariants = [
   // The Winter Skin Set
@@ -641,6 +641,58 @@ const variantPriceRows = [
 ]
 
 
+
+///// inventory rows varianbt
+
+const inventoryRows = [
+  { variantId: 1, quantity: 18 },
+  { variantId: 2, quantity: 42 },
+  { variantId: 3, quantity: 15 },
+  { variantId: 4, quantity: 37 },
+  { variantId: 5, quantity: 12 },
+  { variantId: 6, quantity: 28 },
+  { variantId: 7, quantity: 9 },
+  { variantId: 8, quantity: 64 },
+  { variantId: 9, quantity: 51 },
+  { variantId: 10, quantity: 23 },
+  { variantId: 11, quantity: 47 },
+  { variantId: 12, quantity: 31 },
+  { variantId: 13, quantity: 19 },
+  { variantId: 14, quantity: 8 },
+  { variantId: 15, quantity: 26 },
+  { variantId: 16, quantity: 14 },
+  { variantId: 17, quantity: 33 },
+  { variantId: 18, quantity: 11 },
+  { variantId: 19, quantity: 72 },
+  { variantId: 20, quantity: 45 },
+  { variantId: 21, quantity: 6 },
+  { variantId: 22, quantity: 38 },
+  { variantId: 23, quantity: 17 },
+  { variantId: 24, quantity: 55 },
+  { variantId: 25, quantity: 29 },
+  { variantId: 26, quantity: 7 },
+  { variantId: 27, quantity: 21 },
+  { variantId: 28, quantity: 13 },
+  { variantId: 29, quantity: 34 },
+  { variantId: 30, quantity: 18 },
+  { variantId: 31, quantity: 9 },
+  { variantId: 32, quantity: 27 },
+  { variantId: 33, quantity: 41 },
+  { variantId: 34, quantity: 16 },
+  { variantId: 35, quantity: 5 },
+  { variantId: 36, quantity: 36 },
+  { variantId: 37, quantity: 10 },
+  { variantId: 38, quantity: 24 },
+  { variantId: 39, quantity: 14 },
+  { variantId: 40, quantity: 32 },
+]
+
+
+
+
+
+
+
 /////inserting to products
 
 await db
@@ -677,7 +729,8 @@ await db.insert(variantPrices)
 .onConflictDoNothing()
 
 
-
+///// add inventoryRows to inventory table
+await db.insert(inventory).values(inventoryRows).onConflictDoNothing()
 
 
 
