@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants} from './schema.js'
+import { categories, products ,productCategories, productVariants, variantPrices,} from './schema.js'
 
 
 dotenv.config({ path: '../../.env' })
@@ -196,6 +196,450 @@ const skinProducts = [
   },
 ]
 
+/////skin products variant
+
+const skinVariants = [
+  // The Winter Skin Set
+  {
+    productId: 1,
+    sku: 'RH-WINTER-SKIN-SET',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Glazing Milk
+  {
+    productId: 2,
+    sku: 'RH-GLAZING-MILK-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 2,
+    sku: 'RH-GLAZING-MILK-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Glazing Mist
+  {
+    productId: 3,
+    sku: 'RH-GLAZING-MIST-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 3,
+    sku: 'RH-GLAZING-MIST-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Barrier Butter
+  {
+    productId: 4,
+    sku: 'RH-BARRIER-BUTTER-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 4,
+    sku: 'RH-BARRIER-BUTTER-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Peptide Lip Treatment
+  {
+    productId: 5,
+    sku: 'RH-LIP-TREATMENT-STRAWBERRY',
+    size: null,
+    shadeName: null,
+    scent: 'Strawberry Glaze',
+    isActive: true,
+  },
+  {
+    productId: 5,
+    sku: 'RH-LIP-TREATMENT-VANILLA',
+    size: null,
+    shadeName: null,
+    scent: 'Rhode Vanilla',
+    isActive: true,
+  },
+  {
+    productId: 5,
+    sku: 'RH-LIP-TREATMENT-CARAMEL',
+    size: null,
+    shadeName: null,
+    scent: 'Salted Caramel',
+    isActive: true,
+  },
+  {
+    productId: 5,
+    sku: 'RH-LIP-TREATMENT-UNSCENTED',
+    size: null,
+    shadeName: null,
+    scent: 'Unscented',
+    isActive: true,
+  },
+  {
+    productId: 5,
+    sku: 'RH-LIP-TREATMENT-WATERMELON',
+    size: null,
+    shadeName: null,
+    scent: 'Watermelon Slice',
+    isActive: true,
+  },
+
+  // Caffeine Reset
+  {
+    productId: 6,
+    sku: 'RH-CAFFEINE-RESET-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 6,
+    sku: 'RH-CAFFEINE-RESET-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Peptide Eye Prep
+  {
+    productId: 7,
+    sku: 'RH-EYE-PREP-RHODE-LOGO',
+    size: null,
+    shadeName: 'rhode logo',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 7,
+    sku: 'RH-EYE-PREP-R-ICON',
+    size: null,
+    shadeName: 'r icon',
+    scent: null,
+    isActive: true,
+  },
+
+  // Peptide Glazing Fluid
+  {
+    productId: 8,
+    sku: 'RH-GLAZING-FLUID-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 8,
+    sku: 'RH-GLAZING-FLUID-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Spotwear
+  {
+    productId: 9,
+    sku: 'RH-SPOTWEAR-DAISY',
+    size: null,
+    shadeName: 'Daisy',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 9,
+    sku: 'RH-SPOTWEAR-BUBBLE',
+    size: null,
+    shadeName: 'Bubble',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 9,
+    sku: 'RH-SPOTWEAR-SHROOM',
+    size: null,
+    shadeName: 'Shroom',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 9,
+    sku: 'RH-SPOTWEAR-CURVE',
+    size: null,
+    shadeName: 'Curve',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 9,
+    sku: 'RH-SPOTWEAR-JELLY-BEAN',
+    size: null,
+    shadeName: 'Jelly Bean',
+    scent: null,
+    isActive: true,
+  },
+
+  // Peptide Lip Boost
+  {
+    productId: 10,
+    sku: 'RH-LIP-BOOST-CHERRY-VANILLA-COLA',
+    size: null,
+    shadeName: null,
+    scent: 'Cherry Vanilla Cola',
+    isActive: true,
+  },
+  {
+    productId: 10,
+    sku: 'RH-LIP-BOOST-SUGARMINT',
+    size: null,
+    shadeName: null,
+    scent: 'Sugarmint',
+    isActive: true,
+  },
+  {
+    productId: 10,
+    sku: 'RH-LIP-BOOST-UNSCENTED',
+    size: null,
+    shadeName: null,
+    scent: 'Unscented',
+    isActive: true,
+  },
+
+  // The Refresh Set
+  {
+    productId: 11,
+    sku: 'RH-REFRESH-SET',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // The Rhode Kit
+  {
+    productId: 12,
+    sku: 'RH-RHODE-KIT',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Highlight Milk
+  {
+    productId: 13,
+    sku: 'RH-HIGHLIGHT-MILK-01',
+    size: null,
+    shadeName: '01',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 13,
+    sku: 'RH-HIGHLIGHT-MILK-02',
+    size: null,
+    shadeName: '02',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 13,
+    sku: 'RH-HIGHLIGHT-MILK-03',
+    size: null,
+    shadeName: '03',
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 13,
+    sku: 'RH-HIGHLIGHT-MILK-04',
+    size: null,
+    shadeName: '04',
+    scent: null,
+    isActive: true,
+  },
+
+  // Barrier Restore Cream
+  {
+    productId: 14,
+    sku: 'RH-BRC-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 14,
+    sku: 'RH-BRC-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // The Spotwear Trio
+  {
+    productId: 15,
+    sku: 'RH-SPOTWEAR-TRIO',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // Pineapple Refresh
+  {
+    productId: 16,
+    sku: 'RH-PINEAPPLE-REFRESH-BIG',
+    size: 'Big',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+  {
+    productId: 16,
+    sku: 'RH-PINEAPPLE-REFRESH-LITTLE',
+    size: 'Little',
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // The Barrier Set
+  {
+    productId: 17,
+    sku: 'RH-BARRIER-SET',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // The Lip Boost Set
+  {
+    productId: 18,
+    sku: 'RH-LIP-BOOST-SET',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+
+  // The Travel Set
+  {
+    productId: 19,
+    sku: 'RH-TRAVEL-SET',
+    size: null,
+    shadeName: null,
+    scent: null,
+    isActive: true,
+  },
+]
+
+
+/////variant price rows 
+const variantPriceRows = [
+  // The Winter Skin Set
+  { variantId: 1, currency: 'EUR', amount: 11200 },
+
+  // Glazing Milk
+  { variantId: 2, currency: 'EUR', amount: 4200 },
+  { variantId: 3, currency: 'EUR', amount: 2600 },
+
+  // Glazing Mist
+  { variantId: 4, currency: 'EUR', amount: 3900 },
+  { variantId: 5, currency: 'EUR', amount: 2600 },
+
+  // Barrier Butter
+  { variantId: 6, currency: 'EUR', amount: 4700 },
+  { variantId: 7, currency: 'EUR', amount: 2900 },
+
+  // Peptide Lip Treatment
+  { variantId: 8, currency: 'EUR', amount: 2600 },
+  { variantId: 9, currency: 'EUR', amount: 2600 },
+  { variantId: 10, currency: 'EUR', amount: 2600 },
+  { variantId: 11, currency: 'EUR', amount: 2600 },
+  { variantId: 12, currency: 'EUR', amount: 2600 },
+
+  // Caffeine Reset
+  { variantId: 13, currency: 'EUR', amount: 5000 },
+  { variantId: 14, currency: 'EUR', amount: 2900 },
+
+  // Peptide Eye Prep
+  { variantId: 15, currency: 'EUR', amount: 3300 },
+  { variantId: 16, currency: 'EUR', amount: 3300 },
+
+  // Peptide Glazing Fluid
+  { variantId: 17, currency: 'EUR', amount: 4200 },
+  { variantId: 18, currency: 'EUR', amount: 2600 },
+
+  // Spotwear
+  { variantId: 19, currency: 'EUR', amount: 2100 },
+  { variantId: 20, currency: 'EUR', amount: 2100 },
+  { variantId: 21, currency: 'EUR', amount: 2100 },
+  { variantId: 22, currency: 'EUR', amount: 2100 },
+  { variantId: 23, currency: 'EUR', amount: 2100 },
+
+  // Peptide Lip Boost
+  { variantId: 24, currency: 'EUR', amount: 3000 },
+  { variantId: 25, currency: 'EUR', amount: 3000 },
+  { variantId: 26, currency: 'EUR', amount: 3000 },
+
+  // The Refresh Set
+  { variantId: 27, currency: 'EUR', amount: 8300 },
+
+  // The Rhode Kit
+  { variantId: 28, currency: 'EUR', amount: 15300 },
+
+  // Highlight Milk
+  { variantId: 29, currency: 'EUR', amount: 3700 },
+  { variantId: 30, currency: 'EUR', amount: 3700 },
+  { variantId: 31, currency: 'EUR', amount: 3700 },
+  { variantId: 32, currency: 'EUR', amount: 3700 },
+
+  // Barrier Restore Cream
+  { variantId: 33, currency: 'EUR', amount: 4200 },
+  { variantId: 34, currency: 'EUR', amount: 2600 },
+
+  // The Spotwear Trio
+  { variantId: 35, currency: 'EUR', amount: 6000 },
+
+  // Pineapple Refresh
+  { variantId: 36, currency: 'EUR', amount: 3900 },
+  { variantId: 37, currency: 'EUR', amount: 2600 },
+
+  // The Barrier Set
+  { variantId: 38, currency: 'EUR', amount: 11500 },
+
+  // The Lip Boost Set
+  { variantId: 39, currency: 'EUR', amount: 5800 },
+
+  // The Travel Set
+  { variantId: 40, currency: 'EUR', amount: 13700 },
+]
+
 
 /////inserting to products
 
@@ -217,14 +661,45 @@ await db.insert(productCategories).values(
               productId : p.id,
               categoryId : skinCategory.id
        }))
-)
-
-console.log(
-  await db
-    .select()
-    .from(productCategories)
-)
+).onConflictDoNothing()
 
 
 
-await client.end()
+////add the variants to the database
+await db.insert(productVariants).values(skinVariants).onConflictDoNothing({
+       target : productVariants.sku //each variant needs its own identifier, inside the schema.js we have define sku for it
+})
+
+/////add variantPrices to thw database
+
+await db.insert(variantPrices)
+.values(variantPriceRows)
+.onConflictDoNothing()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+///////ending the client
+       await client.end()
