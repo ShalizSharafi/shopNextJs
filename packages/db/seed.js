@@ -2,6 +2,7 @@ import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems} from './schema.js'
+import { inArray, isSQLWrapper } from 'drizzle-orm'
 
 
 dotenv.config({ path: '../../.env' })
@@ -9,6 +10,8 @@ dotenv.config({ path: '../../.env' })
 const client = postgres(process.env.DATABASE_URL)
 const db = drizzle(client)
 
+/////////CATALOG
+/////the category itself, ok?? not hte products!! forcus shaliz focus
 //////skin category with avoiding the duplicates
 const [skinCategory] = await db.insert(categories).values({
        slug:'skin',
@@ -19,6 +22,19 @@ const [skinCategory] = await db.insert(categories).values({
               name: 'skin'
        }
 }).returning()
+
+////lip + cheek catalog
+
+const [lipCheekCategory] = await db.insert(categories).values({
+       slug:'lip-cheek',
+       name:'Lip + Cheek'
+}).onConflictDoUpdate({
+       target : categories.slug,
+       set:{
+              name:'Lip + Cheek'
+       }
+}).returning()
+
 
 /////// skin products 
 
@@ -192,6 +208,30 @@ const skinProducts = [
     type: 'set',
     badge: 'Only at rhode',
     isExclusive: true,
+    isActive: true,
+  },
+]
+
+///// lip + cheek products
+const lipCheekProducts = [
+  {
+    slug: 'pocket-blush',
+    name: 'Pocket Blush',
+    tagline: 'Cream blush for lips and cheeks',
+    description: 'A creamy, buildable color designed for lips and cheeks.',
+    type: 'single',
+    badge: 'New',
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'peptide-lip-shape',
+    name: 'Peptide Lip Shape',
+    tagline: 'Lip liner and treatment',
+    description: 'A conditioning lip pencil designed to define and shape the lips.',
+    type: 'single',
+    badge: null,
+    isExclusive: false,
     isActive: true,
   },
 ]
@@ -733,23 +773,60 @@ const bundleItemRows = [
 
 await db
   .insert(products)
-  .values(skinProducts)
+  .values([
+       ...skinProducts,
+       ...lipCheekProducts
+  ])
   .onConflictDoNothing({
     target: products.slug,
   })
 
+
+  ////////this function works on the combined rows so first i need to get each cat rows and then make an array of them combined then use the function on them
+
+  const skinProdoductRows = await db.select().from(products).where(
+       inArray(
+              products.slug,
+              skinProducts.map((val)=>val.slug)
+       )
+  )
+
+  const lipCheekProductRows = await db.select().from(products).where(
+       inArray(
+              products.slug,
+              [
+                     ...lipCheekProducts.map((p)=>p.slug),
+                    'peptide-lip-treatment',
+                    'peptide-lip-boost', //these two are added to lipcheek slugs too alongside others. 
+              ]
+       )
+  )
+
+//  = SELECT *
+// FROM products
+// WHERE slug IN ('pocket-blush', 'peptide-lip-shape');
+
+// Because we need to retrieve only the specific products that belong to each category.
+
+ function createCategoryRows(productRows, category) {
+  return productRows.map((p) => ({
+    productId: p.id,
+    categoryId: category.id,
+  }))
+}
+
+  ///now actually use the function
+
+  /////gettign all the product rows we're gonna use to fill in the productcategories table and then for the seond parameter we use category table rows
+  const categoryRows = [
+       ...createCategoryRows(skinProdoductRows,skinCategory),
+       ...createCategoryRows(lipCheekProductRows,lipCheekCategory)
+  ]
+
   /////productcategories table 
 
-const skinProductRows = await db
-  .select()
-  .from(products)
 
-await db.insert(productCategories).values(
-       skinProductRows.map((p)=>({
-              productId : p.id,
-              categoryId : skinCategory.id
-       }))
-).onConflictDoNothing()
+await db.insert(productCategories).values(categoryRows).onConflictDoNothing()
 
 
 
