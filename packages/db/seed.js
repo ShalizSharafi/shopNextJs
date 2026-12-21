@@ -42,7 +42,7 @@ const [setsCategory] = await db.insert(categories).values({
        slug : 'sets',
        name : 'sets'
 }).onConflictDoUpdate({
-       target : sets.slug,
+       target : categories.slug,
        set: {
               name:'sets'
        }
@@ -781,7 +781,6 @@ const bundleItemRows = [
 
 
 
-
 /////inserting to products
 
 await db
@@ -812,6 +811,24 @@ await db
                     'peptide-lip-treatment',
                     'peptide-lip-boost', //these two are added to lipcheek slugs too alongside others. 
               ]
+       )
+  )
+
+  ///// sets slugs 
+const setProductSlugs = [
+  'the-winter-skin-set',
+  'the-refresh-set',
+  'the-rhode-kit',
+  'the-spotwear-trio',
+  'the-barrier-set',
+  'the-lip-boost-set',
+  'the-travel-set',
+]
+
+  const setsProductRows = await db.select().from(products).where(
+       inArray(
+              products.slug,
+              setProductSlugs
        )
   )
 
