@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants, variantPrices,inventory} from './schema.js'
+import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems} from './schema.js'
 
 
 dotenv.config({ path: '../../.env' })
@@ -687,6 +687,42 @@ const inventoryRows = [
   { variantId: 40, quantity: 32 },
 ]
 
+//////// bundled items rows
+const bundleItemRows = [
+  // The Winter Skin Set → Glazing Milk + Peptide Lip Treatment + Barrier Butter
+  { bundleProductId: 1, childProductId: 2, quantity: 1 },
+  { bundleProductId: 1, childProductId: 5, quantity: 1 },
+  { bundleProductId: 1, childProductId: 4, quantity: 1 },
+
+  // The Refresh Set → Glazing Milk + Peptide Glazing Fluid + Peptide Lip Treatment
+  { bundleProductId: 11, childProductId: 2, quantity: 1 },
+  { bundleProductId: 11, childProductId: 8, quantity: 1 },
+  { bundleProductId: 11, childProductId: 5, quantity: 1 },
+
+  // The Rhode Kit → Glazing Milk + Barrier Butter + Peptide Lip Treatment + Peptide Eye Prep
+  { bundleProductId: 12, childProductId: 2, quantity: 1 },
+  { bundleProductId: 12, childProductId: 4, quantity: 1 },
+  { bundleProductId: 12, childProductId: 5, quantity: 1 },
+  { bundleProductId: 12, childProductId: 7, quantity: 1 },
+
+  // The Spotwear Trio → Spotwear
+  { bundleProductId: 15, childProductId: 9, quantity: 3 },
+
+  // The Barrier Set → Glazing Milk + Barrier Butter + Barrier Restore Cream
+  { bundleProductId: 17, childProductId: 2, quantity: 1 },
+  { bundleProductId: 17, childProductId: 4, quantity: 1 },
+  { bundleProductId: 17, childProductId: 14, quantity: 1 },
+
+  // The Lip Boost Set → Peptide Lip Boost + Peptide Lip Treatment
+  { bundleProductId: 18, childProductId: 10, quantity: 1 },
+  { bundleProductId: 18, childProductId: 5, quantity: 1 },
+
+  // The Travel Set → several travel-friendly products
+  { bundleProductId: 19, childProductId: 2, quantity: 1 },
+  { bundleProductId: 19, childProductId: 5, quantity: 1 },
+  { bundleProductId: 19, childProductId: 8, quantity: 1 },
+  { bundleProductId: 19, childProductId: 10, quantity: 1 },
+]
 
 
 
@@ -732,7 +768,9 @@ await db.insert(variantPrices)
 ///// add inventoryRows to inventory table
 await db.insert(inventory).values(inventoryRows).onConflictDoNothing()
 
+////// add bundled items rows to bundled_item table
 
+await db.insert(bundleItems).values(bundleItemRows).onConflictDoNothing()
 
 
 
