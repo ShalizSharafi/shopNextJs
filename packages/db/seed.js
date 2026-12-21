@@ -36,6 +36,19 @@ const [lipCheekCategory] = await db.insert(categories).values({
 }).returning()
 
 
+/////set cataologe
+
+const [setsCategory] = await db.insert(categories).values({
+       slug : 'sets',
+       name : 'sets'
+}).onConflictDoUpdate({
+       target : sets.slug,
+       set: {
+              name:'sets'
+       }
+}).returning()
+
+
 /////// skin products 
 
 const skinProducts = [
