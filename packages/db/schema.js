@@ -1,5 +1,5 @@
 
-import {pgTable,serial,varchar,text,boolean,pgEnum,integer,
+import {pgTable,serial,varchar,text,boolean,pgEnum,integer,timestamp
 } from 'drizzle-orm/pg-core'
 
 export const productTypeEnum = pgEnum('product_type', ['single', 'set'])
@@ -111,3 +111,131 @@ export const bundleItems = pgTable('bundle_items', {
 // Product A
 // Product B
 // Product C
+
+
+
+
+// users databse 
+
+export const users = pgTable('users', {
+  id: serial('id').primaryKey(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  passwordHash: varchar('password_hash', { length: 255 }).notNull(),
+  firstName: varchar('first_name', { length: 100 }),
+  lastName: varchar('last_name', { length: 100 }),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+})
+
+export const addresses = pgTable('addresses', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id')
+    .notNull()
+    .references(() => users.id),
+  line1: varchar('line1', { length: 255 }).notNull(),
+  city: varchar('city', { length: 100 }).notNull(),
+  postalCode: varchar('postal_code', { length: 20 }).notNull(),
+  countryCode: varchar('country_code', { length: 2 }).notNull(),
+})
+
+
+// users
+//   │
+//   └── addresses
+//         user_id → users.id
+
+
+
+
+////////carts and cartitems
+//Notice userId in carts is nullable because the design allows guest carts: 
+
+export const carts = pgTable('carts', {
+  id: serial('id').primaryKey(),
+  userId: integer('user_id').references(() => users.id),
+  currency: varchar('currency', { length: 3 }).notNull(),
+  updatedAt: timestamp('updated_at').notNull().defaultNow(),
+})
+
+export const cartItems = pgTable('cart_items', {
+  id: serial('id').primaryKey(),
+  cartId: integer('cart_id')
+    .notNull()
+    .references(() => carts.id),
+  variantId: integer('variant_id')
+    .notNull()
+    .references(() => productVariants.id),
+  quantity: integer('quantity').notNull().default(1),
+})
+
+
+//////orders and order_ites
+
+export const orders = pgTable('orders', {
+  id: serial('id').primaryKey(),
+  orderNumber: varchar('order_number', { length: 50 }).notNull().unique(),
+  userId: integer('user_id').references(() => users.id),
+  email: varchar('email', { length: 255 }).notNull(),
+  status: varchar('status', { length: 50 }).notNull(),
+  currency: varchar('currency', { length: 3 }).notNull(),
+  subtotal: integer('subtotal').notNull(),
+  shippingTotal: integer('shipping_total').notNull(),
+  total: integer('total').notNull(),
+  shippingAddress: text('shipping_address').notNull(),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+})
+
+export const orderItems = pgTable('order_items', {
+  id: serial('id').primaryKey(),
+  orderId: integer('order_id')
+    .notNull()
+    .references(() => orders.id),
+  variantId: integer('variant_id')
+    .notNull()
+    .references(() => productVariants.id),
+  productName: varchar('product_name', { length: 255 }).notNull(),
+  variantName: varchar('variant_name', { length: 255 }),
+  unitPrice: integer('unit_price').notNull(),
+  quantity: integer('quantity').notNull(),
+})
+
+
+
+///marketing
+//subscribers ans campaings
+
+export const subscribers = pgTable('subscribers', {
+  id: serial('id').primaryKey(),
+  email: varchar('email', { length: 255 }).notNull().unique(),
+  phone: varchar('phone', { length: 30 }),
+  emailConsent: boolean('email_consent').notNull().default(false),
+  smsConsent: boolean('sms_consent').notNull().default(false),
+  createdAt: timestamp('created_at').notNull().defaultNow(),
+  unsubscribedAt: timestamp('unsubscribed_at'),
+})
+
+export const campaigns = pgTable('campaigns', {
+  id: serial('id').primaryKey(),
+  type: varchar('type', { length: 20 }).notNull(),
+  channel: varchar('channel', { length: 20 }).notNull(),
+  subject: varchar('subject', { length: 255 }).notNull(),
+  body: text('body').notNull(),
+  status: varchar('status', { length: 50 }).notNull(),
+  sentAt: timestamp('sent_at'),
+})
+
+////stock_alerts
+
+export const stockAlerts = pgTable('stock_alerts', {
+  id: serial('id').primaryKey(),
+  variantId: integer('variant_id')
+    .notNull()
+    .references(() => productVariants.id),
+  email: varchar('email', { length: 255 }).notNull(),
+  notifiedAt: timestamp('notified_at'),
+})
+
+// stock_alerts
+//     ↓
+// variant_id
+//     ↓
+// product_variants
