@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems} from './schema.js'
+import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems, collectionProducts} from './schema.js'
 import { inArray } from 'drizzle-orm'
 
 
@@ -45,6 +45,18 @@ const [setsCategory] = await db.insert(categories).values({
        target : categories.slug,
        set: {
               name:'sets'
+       }
+}).returning()
+
+//// collection award winners catelog category
+
+const [awardWinnersCollection] = await db.insert(collections).values({
+        slug: 'award-winners',
+    name: 'Award Winners',
+}).onConflictDoUpdate({
+       target : collections.slug,
+       set : {
+              name: 'Award Winners'
        }
 }).returning()
 
@@ -1419,6 +1431,13 @@ const setProductSlugs = [
   'the-travel-set',
 ]
 
+const awardWinnerSlugs = [
+  'glazing-milk',
+  'peptide-lip-treatment',
+  'barrier-butter',
+  'peptide-glazing-fluid',
+]
+
   const setProductRows = await db.select().from(products).where(
        inArray(
               products.slug,
@@ -1426,6 +1445,12 @@ const setProductSlugs = [
        )
   )
 
+  const awardWinnersRows = await db.select().from(products).where(
+       inArray(
+              products.slug,
+              awardWinnerSlugs
+       )
+  )
 //  = SELECT *
 // FROM products
 // WHERE slug IN ('pocket-blush', 'peptide-lip-shape');
@@ -1446,6 +1471,7 @@ const setProductSlugs = [
   ...createCategoryRows(skinProdoductRows, skinCategory),
   ...createCategoryRows(setProductRows, setsCategory),
   ...createCategoryRows(lipCheekProductRows, lipCheekCategory),
+  
   ]
 
 
@@ -1461,7 +1487,7 @@ await db
   .insert(productVariants)
   .values([
     ...skinVariants,
-      ...cheekLipVariants,
+    ...cheekLipVariants,
   ])
   .onConflictDoNothing({
     target: productVariants.sku,
@@ -1481,6 +1507,15 @@ await db.insert(inventory).values(inventories).onConflictDoNothing()
 
 await db.insert(bundleItems).values(bundles).onConflictDoNothing()
 
+//// insert into collectionproducts
+
+await db.insert(collectionProducts).values(
+       awardWinnersRows.map((val,index)=>({
+       collectionId: awardWinnersCollection.id,
+       productId: val.id,
+       position: index,
+       }))
+)
 
 
 
