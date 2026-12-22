@@ -2,7 +2,7 @@ import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
 import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems} from './schema.js'
-import { inArray, isSQLWrapper } from 'drizzle-orm'
+import { inArray } from 'drizzle-orm'
 
 
 dotenv.config({ path: '../../.env' })
@@ -247,6 +247,7 @@ const lipCheekProducts = [
     isExclusive: false,
     isActive: true,
   },
+  
 ]
 
 // /skin products variant 
@@ -612,6 +613,76 @@ const skinVariants = [
 ]
 
 
+///// cheek lip variants
+const cheekLipVariants = [
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-PEBBLE',
+    shadeName: 'Pebble',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-SIP',
+    shadeName: 'Sip',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-SUNBED',
+    shadeName: 'Sunbed',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-BAKE',
+    shadeName: 'Bake',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-SHADE',
+    shadeName: 'Shade',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-DRENCH',
+    shadeName: 'Drench',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-ANKLET',
+    shadeName: 'Anklet',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+  {
+    productId: 279,
+    sku: 'RH-POCKET-BRONZE-PLUNGE',
+    shadeName: 'Plunge',
+    scent: null,
+    size: null,
+    isActive: true,
+  },
+]
+
+
+
 /////variant price rows 
 const variantPriceRows = [
   // The Winter Skin Set
@@ -803,16 +874,20 @@ await db
        )
   )
 
-  const lipCheekProductRows = await db.select().from(products).where(
-       inArray(
-              products.slug,
-              [
-                     ...lipCheekProducts.map((p)=>p.slug),
-                    'peptide-lip-treatment',
-                    'peptide-lip-boost', //these two are added to lipcheek slugs too alongside others. 
-              ]
-       )
-  )
+//   const lipCheekProductRows = await db.select().from(products).where(
+//        inArray(
+//               products.slug,
+//               [
+//                      ...lipCheekProducts.map((p)=>p.slug),
+//                     'peptide-lip-treatment',
+//                     'peptide-lip-boost', //these two are added to lipcheek slugs too alongside others. 
+//               ]
+//        )
+//   )
+
+
+
+
 
   ///// sets slugs 
 const setProductSlugs = [
@@ -825,7 +900,7 @@ const setProductSlugs = [
   'the-travel-set',
 ]
 
-  const setsProductRows = await db.select().from(products).where(
+  const setProductRows = await db.select().from(products).where(
        inArray(
               products.slug,
               setProductSlugs
@@ -850,7 +925,7 @@ const setProductSlugs = [
   /////gettign all the product rows we're gonna use to fill in the productcategories table and then for the seond parameter we use category table rows
   const categoryRows = [
        ...createCategoryRows(skinProdoductRows,skinCategory),
-       ...createCategoryRows(lipCheekProductRows,lipCheekCategory)
+        ...createCategoryRows(setProductRows, setsCategory),
   ]
 
   /////productcategories table 
@@ -861,9 +936,15 @@ await db.insert(productCategories).values(categoryRows).onConflictDoNothing()
 
 
 ////add the variants to the database
-await db.insert(productVariants).values(skinVariants).onConflictDoNothing({
-       target : productVariants.sku //each variant needs its own identifier, inside the schema.js we have define sku for it
-})
+await db
+  .insert(productVariants)
+  .values([
+    ...skinVariants,
+      ...cheekLipVariants,
+  ])
+  .onConflictDoNothing({
+    target: productVariants.sku,
+  }) //sku is the variant's identifier 
 
 /////add variantPrices to thw database
 
