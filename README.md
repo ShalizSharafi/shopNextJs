@@ -29,4 +29,74 @@ packages/
 └── ui/
 ```
 
-The project is now ready for the next stage: **brand assets, images, and database setup**.
+## — Images & Database
+
+- Created a **Neon PostgreSQL** project with a development branch.
+- Designed and implemented the relational database schema with **Drizzle ORM**.
+- Created database migrations and applied them to Neon.
+- Seeded the database with:
+  - 25 products
+  - 90 product variants
+  - Variant prices
+  - Inventory records
+  - Product/category relationships
+  - Product sets and bundle relationships
+  - Award Winners collection
+- Created additional tables for future features including:
+  - Users
+  - Addresses
+  - Carts
+  - Cart items
+  - Orders
+  - Order items
+  - Subscribers
+  - Campaigns
+  - Stock alerts
+  - Product images
+- Uploaded the collected Rhode product assets to **Cloudinary** instead of storing image files inside the repository.
+- Added a shared `@rhode-shop/schemas` package with **Zod** installed for application-level data validation. Detailed input schemas will be introduced alongside the features that consume them, such as authentication, checkout, and API validation.
+
+### Database Architecture
+
+The database is organized around several related areas:
+
+**Catalog**
+- `products`
+- `product_variants`
+- `variant_prices`
+- `inventory`
+- `product_images`
+- `categories`
+- `product_categories`
+- `collections`
+- `collection_products`
+
+**Product Sets**
+- `bundle_items`
+
+**Users & Orders**
+- `users`
+- `addresses`
+- `carts`
+- `cart_items`
+- `orders`
+- `order_items`
+
+**Marketing**
+- `subscribers`
+- `campaigns`
+- `stock_alerts`
+
+### Tools Used
+
+| Tool | Purpose |
+|---|---|
+| **Neon** | Hosted PostgreSQL database and development branching |
+| **Drizzle ORM** | Database schema definition, migrations, queries, and JavaScript-to-SQL translation |
+| **Drizzle Kit** | Generating and applying database migrations |
+| **Postgres.js** | PostgreSQL connection used by the database package and seed scripts |
+| **Cloudinary** | External product image storage and CDN delivery |
+| **Zod** | Application-level data validation |
+| **dotenv** | Loading database and Cloudinary environment variables |
+| **pnpm** | Managing dependencies across the monorepo |
+
