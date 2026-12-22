@@ -51,20 +51,35 @@ export const productVariants = pgTable('product_variants', {
   isActive: boolean('is_active').notNull().default(true),
 })
 
-export const variantPrices = pgTable('variant_prices', {
-  variantId: integer('variant_id')
-    .notNull()
-    .references(() => productVariants.id),
-  currency: varchar('currency', { length: 3 }).notNull(),
-  amount: integer('amount').notNull(),
-})
+export const variantPrices = pgTable(
+  'variant_prices',
+  {
+    variantId: integer('variant_id')
+      .notNull()
+      .references(() => productVariants.id),
+    currency: varchar('currency', { length: 3 }).notNull(),
+    amount: integer('amount').notNull(),
+  },
+  (table) => [
+    unique().on(table.variantId, table.currency),
+  ]
+)
 
-export const inventory = pgTable('inventory', {
-  variantId: integer('variant_id')
-    .notNull()
-    .references(() => productVariants.id),
-  quantity: integer('quantity').notNull().default(0),
-})
+export const inventory = pgTable(
+  'inventory',
+  {
+    variantId: integer('variant_id')
+      .notNull()
+      .references(() => productVariants.id),
+    quantity: integer('quantity').notNull().default(0),
+  },
+  (table) => [
+    unique().on(table.variantId),
+  ]
+) //Each variant can have only one inventory row.
+// variant 5 → quantity 20
+// variant 5 → quantity 30  ❌
+
 
 export const productImages = pgTable('product_images', {
   id: serial('id').primaryKey(),
@@ -93,15 +108,21 @@ export const collectionProducts = pgTable('collection_products', {
   position: integer('position').notNull().default(0),
 })
 
-export const bundleItems = pgTable('bundle_items', {
-  bundleProductId: integer('bundle_product_id')
-    .notNull()
-    .references(() => products.id),
-  childProductId: integer('child_product_id')
-    .notNull()
-    .references(() => products.id),
-  quantity: integer('quantity').notNull().default(1),
-})
+export const bundleItems = pgTable(
+  'bundle_items',
+  {
+    bundleProductId: integer('bundle_product_id')
+      .notNull()
+      .references(() => products.id),
+    childProductId: integer('child_product_id')
+      .notNull()
+      .references(() => products.id),
+    quantity: integer('quantity').notNull().default(1),
+  },
+  (table) => [
+    unique().on(table.bundleProductId, table.childProductId),
+  ]
+)
 
 // Bundle: "Lip Set"
 //    ↓

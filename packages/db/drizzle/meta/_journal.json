@@ -15,6 +15,13 @@
       "when": 1797852372469,
       "tag": "0001_shallow_giant_girl",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797932467089,
+      "tag": "0002_polite_supreme_intelligence",
+      "breakpoints": true
     }
   ]
 }

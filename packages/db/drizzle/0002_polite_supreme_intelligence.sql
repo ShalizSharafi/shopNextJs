@@ -1,0 +1,3 @@
+ALTER TABLE "bundle_items" ADD CONSTRAINT "bundle_items_bundle_product_id_child_product_id_unique" UNIQUE("bundle_product_id","child_product_id");--> statement-breakpoint
+ALTER TABLE "inventory" ADD CONSTRAINT "inventory_variant_id_unique" UNIQUE("variant_id");--> statement-breakpoint
+ALTER TABLE "variant_prices" ADD CONSTRAINT "variant_prices_variant_id_currency_unique" UNIQUE("variant_id","currency");

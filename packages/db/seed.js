@@ -247,7 +247,66 @@ const lipCheekProducts = [
     isExclusive: false,
     isActive: true,
   },
-  
+  {
+    slug: 'pocket-bronze',
+    name: 'Pocket Bronze',
+    tagline: 'Cream bronzer for face',
+    description: 'A creamy, buildable bronzer designed to warm and define the complexion.',
+    type: 'single',
+    badge: 'New',
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'peptide-lip-tint',
+    name: 'Peptide Lip Tint',
+    tagline: 'A tinted peptide lip treatment',
+    description: 'A nourishing lip treatment with a sheer wash of color.',
+    type: 'single',
+    badge: null,
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'pocket-pearl',
+    name: 'Pocket Pearl',
+    tagline: 'Cream highlighter',
+    description: 'A creamy highlighter designed to add a soft, luminous finish.',
+    type: 'single',
+    badge: 'New',
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'pocket-plush',
+    name: 'Pocket Plush',
+    tagline: 'Cream blush',
+    description: 'A creamy blush designed to add buildable color to the cheeks.',
+    type: 'single',
+    badge: 'New',
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'peptide-lip-treatment',
+    name: 'Peptide Lip Treatment',
+    tagline: 'The nourishing lip layer',
+    description: 'A nourishing peptide lip treatment for soft, hydrated lips.',
+    type: 'single',
+    badge: null,
+    isExclusive: false,
+    isActive: true,
+  },
+  {
+    slug: 'peptide-lip-boost',
+    name: 'Peptide Lip Boost',
+    tagline: 'Plumping lip mask',
+    description: 'A rich peptide lip treatment designed to hydrate and visibly plump lips.',
+    type: 'single',
+    badge: null,
+    isExclusive: false,
+    isActive: true,
+  },
 ]
 
 // /skin products variant 
@@ -1028,7 +1087,7 @@ const cheekLipVariants = [
 
 
 /////variant price rows 
-const variantPriceRows = [
+const variantPrice = [
   // The Winter Skin Set
   { variantId: 1, currency: 'EUR', amount: 11200 },
 
@@ -1168,9 +1227,9 @@ const variantPriceRows = [
 
 
 
-///// inventory rows varianbt
+///// inventory rows varianbt (quantity)
 
-const inventoryRows = [
+const inventories = [
   { variantId: 1, quantity: 18 },
   { variantId: 2, quantity: 42 },
   { variantId: 3, quantity: 15 },
@@ -1211,10 +1270,67 @@ const inventoryRows = [
   { variantId: 38, quantity: 24 },
   { variantId: 39, quantity: 14 },
   { variantId: 40, quantity: 32 },
+  // Pocket Bronze
+{ variantId: 441, quantity: 50 },
+{ variantId: 442, quantity: 50 },
+{ variantId: 443, quantity: 50 },
+{ variantId: 444, quantity: 50 },
+{ variantId: 445, quantity: 50 },
+{ variantId: 446, quantity: 50 },
+{ variantId: 447, quantity: 50 },
+{ variantId: 448, quantity: 50 },
+
+// Pocket Blush
+{ variantId: 489, quantity: 50 },
+{ variantId: 490, quantity: 50 },
+{ variantId: 491, quantity: 50 },
+{ variantId: 492, quantity: 50 },
+{ variantId: 493, quantity: 50 },
+{ variantId: 494, quantity: 50 },
+{ variantId: 495, quantity: 50 },
+{ variantId: 496, quantity: 50 },
+{ variantId: 497, quantity: 50 },
+{ variantId: 498, quantity: 50 },
+{ variantId: 499, quantity: 50 },
+{ variantId: 500, quantity: 50 },
+{ variantId: 501, quantity: 50 },
+
+// Peptide Lip Shape
+{ variantId: 502, quantity: 50 },
+{ variantId: 503, quantity: 50 },
+{ variantId: 504, quantity: 50 },
+{ variantId: 505, quantity: 50 },
+{ variantId: 506, quantity: 50 },
+{ variantId: 507, quantity: 50 },
+{ variantId: 508, quantity: 50 },
+{ variantId: 509, quantity: 50 },
+{ variantId: 510, quantity: 50 },
+{ variantId: 511, quantity: 50 },
+{ variantId: 512, quantity: 50 },
+{ variantId: 513, quantity: 50 },
+{ variantId: 514, quantity: 50 },
+{ variantId: 515, quantity: 50 },
+
+// Peptide Lip Tint
+{ variantId: 524, quantity: 50 },
+{ variantId: 525, quantity: 50 },
+{ variantId: 526, quantity: 50 },
+{ variantId: 527, quantity: 50 },
+{ variantId: 528, quantity: 50 },
+{ variantId: 529, quantity: 50 },
+{ variantId: 530, quantity: 50 },
+{ variantId: 531, quantity: 50 },
+{ variantId: 532, quantity: 50 },
+{ variantId: 533, quantity: 50 },
+{ variantId: 534, quantity: 50 },
+{ variantId: 535, quantity: 50 },
+{ variantId: 536, quantity: 50 },
+{ variantId: 537, quantity: 50 },
+{ variantId: 538, quantity: 50 },
 ]
 
 //////// bundled items rows
-const bundleItemRows = [
+const bundles = [
   // The Winter Skin Set → Glazing Milk + Peptide Lip Treatment + Barrier Butter
   { bundleProductId: 1, childProductId: 2, quantity: 1 },
   { bundleProductId: 1, childProductId: 5, quantity: 1 },
@@ -1248,6 +1364,8 @@ const bundleItemRows = [
   { bundleProductId: 19, childProductId: 5, quantity: 1 },
   { bundleProductId: 19, childProductId: 8, quantity: 1 },
   { bundleProductId: 19, childProductId: 10, quantity: 1 },
+
+  
 ]
 
 
@@ -1276,16 +1394,15 @@ await db
        )
   )
 
-//   const lipCheekProductRows = await db.select().from(products).where(
-//        inArray(
-//               products.slug,
-//               [
-//                      ...lipCheekProducts.map((p)=>p.slug),
-//                     'peptide-lip-treatment',
-//                     'peptide-lip-boost', //these two are added to lipcheek slugs too alongside others. 
-//               ]
-//        )
-//   )
+  const lipCheekProductRows = await db
+  .select()
+  .from(products)
+  .where(
+    inArray(
+       products.slug,
+       lipCheekProducts.map((val)=>val.slug)
+    )
+  )
 
 
 
@@ -1326,11 +1443,13 @@ const setProductSlugs = [
 
   /////gettign all the product rows we're gonna use to fill in the productcategories table and then for the seond parameter we use category table rows
   const categoryRows = [
-       ...createCategoryRows(skinProdoductRows,skinCategory),
-        ...createCategoryRows(setProductRows, setsCategory),
+  ...createCategoryRows(skinProdoductRows, skinCategory),
+  ...createCategoryRows(setProductRows, setsCategory),
+  ...createCategoryRows(lipCheekProductRows, lipCheekCategory),
   ]
 
-  /////productcategories table 
+
+  /////productcategories table inserting
 
 
 await db.insert(productCategories).values(categoryRows).onConflictDoNothing()
@@ -1351,16 +1470,16 @@ await db
 /////add variantPrices to thw database
 
 await db.insert(variantPrices)
-.values(variantPriceRows)
+.values(variantPrice)
 .onConflictDoNothing()
 
 
 ///// add inventoryRows to inventory table
-await db.insert(inventory).values(inventoryRows).onConflictDoNothing()
+await db.insert(inventory).values(inventories).onConflictDoNothing()
 
 ////// add bundled items rows to bundled_item table
 
-await db.insert(bundleItems).values(bundleItemRows).onConflictDoNothing()
+await db.insert(bundleItems).values(bundles).onConflictDoNothing()
 
 
 
