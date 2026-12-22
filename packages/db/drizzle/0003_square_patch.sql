@@ -1,0 +1,1 @@
+ALTER TABLE "collection_products" ADD CONSTRAINT "collection_products_collection_id_product_id_unique" UNIQUE("collection_id","product_id");

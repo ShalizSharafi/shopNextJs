@@ -98,15 +98,21 @@ export const collections = pgTable('collections', {
   name: varchar('name', { length: 255 }).notNull(),
 })
 
-export const collectionProducts = pgTable('collection_products', {
-  collectionId: integer('collection_id')
-    .notNull()
-    .references(() => collections.id),
-  productId: integer('product_id')
-    .notNull()
-    .references(() => products.id),
-  position: integer('position').notNull().default(0),
-})
+export const collectionProducts = pgTable(
+  'collection_products',
+  {
+    collectionId: integer('collection_id')
+      .notNull()
+      .references(() => collections.id),
+    productId: integer('product_id')
+      .notNull()
+      .references(() => products.id),
+    position: integer('position').notNull().default(0),
+  },
+  (table) => [
+    unique().on(table.collectionId, table.productId),
+  ]
+)
 
 export const bundleItems = pgTable(
   'bundle_items',

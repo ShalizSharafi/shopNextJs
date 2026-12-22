@@ -1,7 +1,7 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems, collectionProducts} from './schema.js'
+import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems, collections,collectionProducts} from './schema.js'
 import { inArray } from 'drizzle-orm'
 
 
