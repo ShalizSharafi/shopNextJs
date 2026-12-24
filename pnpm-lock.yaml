@@ -217,6 +217,9 @@ importers:
       '@rhode-shop/ui':
         specifier: workspace:*
         version: link:../../packages/ui
+      drizzle-orm:
+        specifier: ^0.45.4
+        version: 0.45.4(postgres@4.3.0)
       next:
         specifier: 16.5.3
         version: 16.5.3(@babel/core@7.29.20)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
