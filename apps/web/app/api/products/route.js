@@ -15,9 +15,15 @@ export async function GET(request){
        ///filter categories by slug
 
        productsRows = await db.select({
-              id:products.id,
-              slug:products.slug,
-              name:products.name,    
+              id: products.id,
+              slug: products.slug,
+              name: products.name,
+              tagline: products.tagline,
+              description: products.description,
+              type: products.type,
+              badge: products.badge,
+              isExclusive: products.isExclusive,
+              isActive: products.isActive,  
        }).from(products).innerJoin(
               productCategories,
               eq(products.id,productCategories.productId)
