@@ -1,8 +1,8 @@
 import { db } from '@rhode-shop/db/db'
 import { products,  categories,
-  productCategories, } from '@rhode-shop/db/schema'
-  import { eq } from 'drizzle-orm'
-  import { asc, desc } from 'drizzle-orm'
+  productCategories,  productVariants,
+  variantPrices,} from '@rhode-shop/db/schema'
+  import { asc, desc, eq, min, sql} from 'drizzle-orm'
 
 
   
@@ -17,7 +17,14 @@ export async function GET(request){
        orderBy = asc(products.name)
       }else if(sort === 'name-desc'){
        orderBy = desc(products.name)
-      } //This doesn't query the database yet. It simply builds the sorting instruction that we'll give to Drizzle
+      } 
+      
+      if(sort === 'price-asc'){
+       orderBy = asc(min(variantPrices.amount))
+      }else if(sort === 'price-desc'){
+       orderBy = desc(min(variantPrices.amount))
+      }//This doesn't query the database yet. It simply builds the sorting instruction that we'll give to Drizzle
+
 
       
       if(category){
@@ -33,13 +40,32 @@ export async function GET(request){
               badge: products.badge,
               isExclusive: products.isExclusive,
               isActive: products.isActive,  
+              price: min(variantPrices.amount),
        }).from(products).innerJoin(
               productCategories,
               eq(products.id,productCategories.productId)
        ).innerJoin(
               categories,
               eq(productCategories.categoryId, categories.id)
-       ).where(eq(categories.slug, category))
+       ).innerJoin(
+              productVariants,
+              eq(products.id, productVariants.productId)
+       ).innerJoin(
+              variantPrices,
+              eq(productVariants.id, variantPrices.variantId)
+       )
+       .where(eq(categories.slug, category)).groupBy(
+              products.id,
+              products.slug,
+              products.name,
+              products.description,
+              products.tagline,
+              products.isExclusive,
+              products.isActive,
+              products.badge,
+              products.type
+       )
+/////////group by: SQL needs to know which product each minimum price belongs to.
 
       }else{
 
@@ -55,6 +81,7 @@ export async function GET(request){
               badge: products.badge,
               isExclusive: products.isExclusive,
               isActive: products.isActive,
+              price: min(variantPrices.amount),
        }).from(products)
       }
 
@@ -78,3 +105,5 @@ export async function GET(request){
 // 1. Find the category whose slug is skin.
 // 2. Find the product IDs associated with that category.
 // 3. Return those products.
+
+

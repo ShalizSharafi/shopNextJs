@@ -8,7 +8,7 @@ const currentDir = path.dirname(fileURLToPath(import.meta.url))
 
 dotenv.config({
   path: path.resolve(currentDir, '../../.env'),
-})
+}) //loads the neon connection string from the root .env
 
 if (!process.env.DATABASE_URL) {
   throw new Error('DATABASE_URL is missing')
@@ -17,3 +17,6 @@ if (!process.env.DATABASE_URL) {
 const client = postgres(process.env.DATABASE_URL)
 
 export const db = drizzle(client)
+
+
+/////connecting drizzle to neon
