@@ -82,7 +82,23 @@ export async function GET(request){
               isExclusive: products.isExclusive,
               isActive: products.isActive,
               price: min(variantPrices.amount),
-       }).from(products)
+       }).from(products).innerJoin(
+              productVariants,
+              eq(products.id, productVariants.productId)
+       ).innerJoin(
+              variantPrices,
+              eq(productVariants.id, variantPrices.variantId)
+            ).groupBy(
+            products.id,
+            products.slug,
+            products.name,
+            products.tagline,
+            products.description,
+            products.type,
+            products.badge,
+            products.isExclusive,
+            products.isActive
+         )
       }
 
       if(orderBy) query = await query.orderBy(orderBy) // so if there was no orderby we wouldn't face a problem. this basically means if there was any order by then assign it to the query
