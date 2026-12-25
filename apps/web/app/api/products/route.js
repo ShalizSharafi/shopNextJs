@@ -2,19 +2,28 @@ import { db } from '@rhode-shop/db/db'
 import { products,  categories,
   productCategories, } from '@rhode-shop/db/schema'
   import { eq } from 'drizzle-orm'
+  import { asc, desc } from 'drizzle-orm'
 
 
   
 export async function GET(request){
       const {searchParams} = new URL(request.url)
       const category = searchParams.get('category')
+      const sort = searchParams.get('sort')
+      let orderBy
+      let query
 
-      let productsRows
+      if(sort === 'name-asc'){
+       orderBy = asc(products.name)
+      }else if(sort === 'name-desc'){
+       orderBy = desc(products.name)
+      } //This doesn't query the database yet. It simply builds the sorting instruction that we'll give to Drizzle
 
+      
       if(category){
        ///filter categories by slug
 
-       productsRows = await db.select({
+       query =  db.select({
               id: products.id,
               slug: products.slug,
               name: products.name,
@@ -33,11 +42,25 @@ export async function GET(request){
        ).where(eq(categories.slug, category))
 
       }else{
-       ///all products
 
-       productsRows = await db.select().from(products)
+       ///all products and unfiltered
+
+       query =  db.select({
+              id: products.id,
+              slug: products.slug,
+              name: products.name,
+              tagline: products.tagline,
+              description: products.description,
+              type: products.type,
+              badge: products.badge,
+              isExclusive: products.isExclusive,
+              isActive: products.isActive,
+       }).from(products)
       }
 
+      if(orderBy) query = await query.orderBy(orderBy) // so if there was no orderby we wouldn't face a problem. this basically means if there was any order by then assign it to the query
+      
+      const productsRows = await query
       return Response.json(productsRows)
 }
 
