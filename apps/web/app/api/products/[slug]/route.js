@@ -10,7 +10,7 @@ import { eq, inArray } from 'drizzle-orm'
 export async function GET(_,{params}){
        const {slug} = await params
         const product = await db.select().from(products).where(
-              eq(product.slug,slug)
+              eq(products.slug,slug)
         )
 
         if(product.length === 0){
@@ -39,12 +39,16 @@ export async function GET(_,{params}){
              eq(productImages.productId, productData.id)
         )
 
+        const variantsWithPrices = variants.map((v)=>({
+              ...v, //keeping all the variant existing fields
+              prices:prices.filter((p)=> p.variantId === v.id)
+        }))
+
         return Response.json({
               ...productData, //it's array we need to flat it,...productData spreads the product's fields into the response object
-              variants,
-              prices,
+              variants: variantsWithPrices,
               images
-        })
+        }) // this is the json data 
 }
 
 
@@ -56,5 +60,54 @@ export async function GET(_,{params}){
 //   "name": "Glazing Milk",
 //   "variants": [],
 //   "prices": [],
+//   "images": []
+// }
+
+// then with variantsWithPrices we'll combine the variants and the price so it will looks like this, we keep all the variant and create that price field inside it too, which is the price of that varient with the same variantid
+
+// {
+//   "id": 2,
+//   "slug": "glazing-milk",
+//   "name": "Glazing Milk",
+//   "tagline": "Ceramide facial essence",
+//   "description": null,
+//   "type": "single",
+//   "badge": null,
+//   "isExclusive": false,
+//   "isActive": true,
+//   "variants": [
+//     {
+//       "id": 2,
+//       "productId": 2,
+//       "sku": "RH-GLAZING-MILK-BIG",
+//       "shadeName": null,
+//       "scent": null,
+//       "size": "Big",
+//       "isActive": true,
+//       "prices": [
+//         {
+//           "variantId": 2,
+//           "currency": "EUR",
+//           "amount": 4200
+//         }
+//       ]
+//     },
+//     {
+//       "id": 3,
+//       "productId": 2,
+//       "sku": "RH-GLAZING-MILK-LITTLE",
+//       "shadeName": null,
+//       "scent": null,
+//       "size": "Little",
+//       "isActive": true,
+//       "prices": [
+//         {
+//           "variantId": 3,
+//           "currency": "EUR",
+//           "amount": 2600
+//         }
+//       ]
+//     }
+//   ],
 //   "images": []
 // }
