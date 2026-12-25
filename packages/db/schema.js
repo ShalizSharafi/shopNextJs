@@ -112,7 +112,7 @@ export const collectionProducts = pgTable(
   (table) => [
     unique().on(table.collectionId, table.productId),
   ]
-)
+) //tells us which products belong to which collections.
 
 export const bundleItems = pgTable(
   'bundle_items',
