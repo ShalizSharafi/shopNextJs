@@ -1,13 +1,29 @@
 import { db } from '@rhode-shop/db/db'
 import { products } from '@rhode-shop/db/schema'
 import { ilike } from 'drizzle-orm'
+import { searchQuerySchema } from '@rhode-shop/schemas/product'
 
 // //- LIKE → case-sensitive matching.
 // - ILIKE → case-insensitive matching.
 
 export async function GET(request){
        const {searchParams} = new URL(request.url)
-       const search = searchParams.get('q')
+     //   const search = searchParams.get('q')
+
+     const validation = searchQuerySchema.safeParse({
+          q : searchParams.get('q')
+     })
+
+     if(!validation.success){
+          return Response.json(
+               {
+      message: 'Invalid search query',
+      errors: validation.error.issues,
+    },
+    { status: 400 }
+          )
+     }
+     const {q} = validation.data
 
        const searchResults = await db.select({
               id: products.id,
@@ -15,8 +31,10 @@ export async function GET(request){
               slug: products.slug,
               tagline: products.tagline,
          }).from(products).where(
-              ilike(products.name,`%${search}%`)//matches the search term anywhere in the name.
+              ilike(products.name,`%${q}%`)//matches the search term anywhere in the name.
          ).limit(5) // returns at most 5 suggestions
 
          return Response.json(searchResults)
 }
+
+//safeParse() checks the query without throwing an exception.
