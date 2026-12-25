@@ -3,13 +3,28 @@ import { products,  categories,
   productCategories,  productVariants,
   variantPrices,} from '@rhode-shop/db/schema'
   import { asc, desc, eq, min, sql} from 'drizzle-orm'
-
+import { productQuerySchema } from '@rhode-shop/schemas/product'
 
   
 export async function GET(request){
       const {searchParams} = new URL(request.url)
-      const category = searchParams.get('category')
-      const sort = searchParams.get('sort')
+       // const category = searchParams.get('category')
+       // const sort = searchParams.get('sort')
+       const validation = productQuerySchema.safeParse({
+              category : searchParams.get('category') || undefined ,
+              sort: searchParams.get('sort') || undefined ,
+       })
+
+       if(!validation.success){
+              return Response.json(
+                     { message: 'Invalid query parameters', errors: validation.error.issues },
+                      { status: 400 }
+              )
+       }
+
+       const {category, sort} = validation.data
+
+
       let orderBy
       let query
 

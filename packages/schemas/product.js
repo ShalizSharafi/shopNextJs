@@ -1,0 +1,29 @@
+
+//product query validation.
+
+import {z} from "zod";
+
+//
+export const productQuerySchema = z.object({
+       category : z.string().optional(),
+       //optional string because the customer doesn't have to filter by category.
+       sort: z
+       .enum([
+              'name-asc',
+      'name-desc',
+      'price-asc',
+      'price-desc',
+       ]).optional(),
+       //sort: optional, but if provided, it must match one of our four supported sorting options.
+
+})
+
+export const searchQuerySchema = z.object({
+       q : z.string().trim().min(1).max(100)
+})
+
+
+/////What Zod does
+// We define the rules once:
+// - category must be a valid string.
+// - sort must be one of our supported sorting options.
