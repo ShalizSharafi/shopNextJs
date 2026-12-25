@@ -1,0 +1,60 @@
+import { db } from '@rhode-shop/db/db'
+import {
+  products,
+  productVariants,
+  variantPrices,
+  productImages,
+} from '@rhode-shop/db/schema'
+import { eq, inArray } from 'drizzle-orm'
+
+export async function GET(_,{params}){
+       const {slug} = await params
+        const product = await db.select().from(products).where(
+              eq(product.slug,slug)
+        )
+
+        if(product.length === 0){
+              return Response.json(
+                     {message: 'Product not found'},
+                     {status : 404}
+              )
+        }
+
+        //selected product
+        const productData = product[0] //drizzle select returns an array
+
+        const variants = await db.select().from(productVariants).where(
+              eq(productVariants.productId, productData.id)
+        )//etrieving every variant belonging to the selected product.
+
+        ///fetching the prices for the variants
+
+        const prices = await db.select().from(variantPrices).where(
+               inArray(variantPrices.variantId, variants.map((v)=>v.id))
+        ) //used drizzle's inArray since variants is an array and we can't say eq(varaints.id), we need to map to get each varaint ids
+
+        ///product images
+
+        const images = await db.select().from(productImages).where(
+             eq(productImages.productId, productData.id)
+        )
+
+        return Response.json({
+              ...productData, //it's array we need to flat it,...productData spreads the product's fields into the response object
+              variants,
+              prices,
+              images
+        })
+}
+
+
+
+
+//////the response will have this structure {
+//   "id": 2,
+//   "slug": "glazing-milk",
+//   "name": "Glazing Milk",
+//   "variants": [],
+//   "prices": [],
+//   "images": []
+// }
