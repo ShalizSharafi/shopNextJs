@@ -6,6 +6,31 @@ import { searchQuerySchema } from '@rhode-shop/schemas/product'
 // //- LIKE → case-sensitive matching.
 // - ILIKE → case-insensitive matching.
 
+
+/**
+ * @swagger
+ * /api/search:
+ *   get:
+ *     summary: Search products
+ *     description: Search products by name and return up to 5 matching results.
+ *     tags:
+ *       - Search
+ *     parameters:
+ *       - in: query
+ *         name: q
+ *         required: true
+ *         schema:
+ *           type: string
+ *           minLength: 1
+ *           maxLength: 100
+ *         description: Search term used to find products by name.
+ *     responses:
+ *       200:
+ *         description: Search results retrieved successfully.
+ *       400:
+ *         description: Invalid or missing search query.
+ */
+
 export async function GET(request){
        const {searchParams} = new URL(request.url)
      //   const search = searchParams.get('q')
