@@ -11,12 +11,19 @@ const navLinks = [
 const linkClass = "underline-offset-4";
 const iconClass = "flex size-8 items-center justify-center";
 
-export default function MainNavigation({setShopMenuOpen}) {
+export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen}) {
   return (
     <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-2 text-sm font-bold uppercase tracking-wide lg:px-7">
           <div>
-            <button type="button" aria-label="Open menu" className={`${iconClass} lg:hidden`}>
-              <Menu aria-hidden="true" className="size-5" />
+            {/* /////hamburger button */}
+
+            <button 
+            onClick={()=>{
+              setMobileMenuOpen((isOpen)=> !isOpen)
+              setShopMenuOpen(false)
+            }}
+            type="button" aria-label="Open menu" className={`${iconClass} lg:hidden`}>
+              <Menu aria-hidden="true" className="size-5 cursor-pointer" />
             </button>
 
             <nav aria-label="Main" className="hidden lg:block">
