@@ -3,7 +3,6 @@ import { useState } from "react"
 import AnnouncementBar from "./AnnouncementBar"
 import ShopMenu from "./ShopMenu/ShopMenu"
 import MainNavigation from "./MainNavigation"
-import MobileNavigation from "./MobileNavigation"
 
 export default function Header() {
   const [shopMenuOpen,setShopMenuOpen] = useState(false)
@@ -20,16 +19,16 @@ export default function Header() {
         }`}
       >
         <MainNavigation setShopMenuOpen={setShopMenuOpen} setMobileMenuOpen={setMobileMenuOpen}/>
-        <MobileNavigation isOpen={mobileMenuOpen} setMobileMenuOpen={setShopMenuOpen}/>
+      
 
         {/* {shopMenuOpen && <ShopMenu />} */}
         <div
   className={`grid transition-[grid-template-rows] duration-400 ease-in-out ${
-    shopMenuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+    shopMenuOpen || mobileMenuOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
   }`}
 >
   <div className="min-h-0 overflow-hidden">
-    <ShopMenu />
+    <ShopMenu setMobileMenuOpen={setMobileMenuOpen} />
   </div>
 </div>
       </div>

@@ -1,6 +1,7 @@
 
+export const tabs = ["Holiday", "Skin", "Lip+Cheek", "Sets", "On the go", "Award winners"];
 export default function ShopMenuTabs() {
-       const tabs = ["Holiday", "Skin", "Lip+Cheek", "Sets", "On the go", "Award winners"];
+       
   return (
     <ul className="flex justify-center gap-11 text-sm font-bold uppercase tracking-wide">
         {tabs.map((tab, index) => (
@@ -8,7 +9,7 @@ export default function ShopMenuTabs() {
             <button
               type="button"
               aria-pressed={index === 0}
-              className={`border-b pb-2 font-bold uppercase tracking-wide ${
+              className={`border-b pb-2 cursor-pointer font-bold uppercase tracking-wide ${
                 index === 0 ? "border-current" : "border-transparent text-[#a9a7a2]"
               }`}
             >
