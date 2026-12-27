@@ -8,10 +8,10 @@ const navLinks = [
   { label: "Futures", href: "/futures" },
 ];
 
-const linkClass = "underline-offset-4 hover:underline";
+const linkClass = "underline-offset-4";
 const iconClass = "flex size-8 items-center justify-center";
 
-export default function MainNavigation() {
+export default function MainNavigation({setShopMenuOpen}) {
   return (
     <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-2 text-sm font-bold uppercase tracking-wide lg:px-7">
           <div>
@@ -23,7 +23,14 @@ export default function MainNavigation() {
               <ul className="flex gap-11">
                 {navLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href} className={linkClass}>
+                    <Link href={href}
+                     className={linkClass}
+                     onMouseEnter={()=>{
+                      if(label === 'Shop'){
+                        setShopMenuOpen(true)
+                      }
+                     }}
+                     >
                       {label}
                     </Link>
                   </li>
