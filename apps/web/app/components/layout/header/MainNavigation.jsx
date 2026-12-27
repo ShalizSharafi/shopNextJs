@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import Link from 'next/link';
@@ -11,7 +12,7 @@ const navLinks = [
 const linkClass = "underline-offset-4";
 const iconClass = "flex size-8 items-center justify-center";
 
-export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen}) {
+export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSearchOpen}) {
   return (
     <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-2 text-sm font-bold uppercase tracking-wide lg:px-7">
           <div>
@@ -56,7 +57,8 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen}) {
 
           {/* Mobile: icons */}
           <div className="flex justify-end lg:hidden">
-            <button type="button" aria-label="Search" className={iconClass}>
+            <button  onClick={()=>setSearchOpen(true)}
+            type="button" aria-label="Search" className={iconClass}>
               <Search aria-hidden="true" className="size-5" />
             </button>
             <Link href="/account" aria-label="Account" className={iconClass}>
@@ -70,7 +72,9 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen}) {
           {/* Desktop: text, as in the screenshot */}
           <ul className="hidden justify-end gap-11 lg:flex">
             <li>
-              <button type="button" className={`font-bold uppercase tracking-wide ${linkClass}`}>
+              <button 
+              onClick={()=>setSearchOpen(true)}
+              type="button" className={`font-bold uppercase tracking-wide ${linkClass}`}>
                 Search
               </button>
             </li>

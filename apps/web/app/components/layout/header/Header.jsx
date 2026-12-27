@@ -4,13 +4,17 @@ import { motion, useScroll, useMotionValueEvent } from "motion/react"
 import AnnouncementBar from "./AnnouncementBar"
 import ShopMenu from "./ShopMenu/ShopMenu"
 import MainNavigation from "./MainNavigation"
+import Search from "./Search"
 
 export default function Header() {
   const [isHidden,setIsHidden] = useState(false)
+  const [searchOpen,setSearchOpen] = useState(false)
+
   const {scrollY} = useScroll()
   useMotionValueEvent(scrollY, 'change',(lastest)=>{
     //useMotionValueEvent runs when the scroll value changes.
     const previous = scrollY.getPrevious()
+     
 
     if(lastest < 60){
       setIsHidden(false) //latest is the current vertical scroll position in pixels.
@@ -25,6 +29,8 @@ export default function Header() {
   const [shopMenuOpen,setShopMenuOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
+    <>
+     
     <motion.header
      animate={{ y: isHidden ? "-100%" : "0%" }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
@@ -38,7 +44,7 @@ export default function Header() {
           shopMenuOpen ? "" : "rounded-b-[10px]"
         }`}
       >
-        <MainNavigation setShopMenuOpen={setShopMenuOpen} setMobileMenuOpen={setMobileMenuOpen}/>
+        <MainNavigation setShopMenuOpen={setShopMenuOpen} setMobileMenuOpen={setMobileMenuOpen} setSearchOpen={setSearchOpen} />
       
 
         {/* {shopMenuOpen && <ShopMenu />} */}
@@ -53,5 +59,9 @@ export default function Header() {
 </div>
       </div>
     </motion.header>
+    {searchOpen  && (
+      <Search onClose={()=>setSearchOpen(false)}/>
+    )}
+    </>
   );
 }
