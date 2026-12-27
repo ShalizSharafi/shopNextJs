@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from 'next/font/google'
 import './globals.css'
 import Header from './components/layout/header/Header'
+import Providers from './providers'
 
 const geistSans = Geist({
   variable: '--font-geist-sans',
@@ -23,10 +24,12 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body>
-        <Header/>
-        {children}
-        </body>
+     <body>
+  <Providers>
+    <Header />
+    {children}
+  </Providers>
+</body>
     </html>
   )
 }

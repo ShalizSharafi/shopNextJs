@@ -4,6 +4,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { X } from "lucide-react";
+import { useQuery } from '@tanstack/react-query'
+import { searchProducts } from "@/lib/api/searchProducts";
+import useDebounce from "@/hooks/useDebounce";
 
 // Placeholder data until /api/search is connected.
 const suggestions = [
@@ -34,6 +37,14 @@ export default function Search({ onClose }) {
   const dialogRef = useRef(null);
   const closeTimer = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [searchTerm, setSearchTerm] = useState('')
+  const debouncedSearchTerm = useDebounce(searchTerm)
+
+  const {data: searchResults= [],isLoading,isError} = useQuery({
+       queryKey: ['products', debouncedSearchTerm],
+       queryFn : () => searchProducts(debouncedSearchTerm),
+       enabled : debouncedSearchTerm.trim().length > 0, //prevents the request from running while the input is empty
+  })
 
   // A modal <dialog> traps focus and makes the rest of the page inert.
   useLayoutEffect(() => {
@@ -69,6 +80,7 @@ export default function Search({ onClose }) {
     closeTimer.current = setTimeout(onClose, TRANSITION_MS);
   }
 
+   
 
   return (
     <dialog
@@ -113,6 +125,8 @@ export default function Search({ onClose }) {
 
         <div className="flex-1 overflow-y-auto overscroll-contain px-4 pb-4 lg:px-8">
           <input
+            value={searchTerm}
+              onChange={(event)=>setSearchTerm(event.target.value)}
             type="search"
             aria-label="Search products"
             placeholder="Type here"
@@ -137,6 +151,30 @@ export default function Search({ onClose }) {
               ))}
             </ul>
           </section>
+
+              {debouncedSearchTerm.trim() && (
+  <section className="mt-4">
+    <h3 className="font-bold">search results:</h3>
+
+    {isLoading && <p>Searching...</p>}
+
+    {isError && <p>Something went wrong. Please try again.</p>}
+
+    {!isLoading && !isError && searchResults.length === 0 && (
+      <p>No products found.</p>
+    )}
+
+    {searchResults.map((product) => (
+      <Link
+        key={product.id}
+        href={`/products/${product.slug}`}
+        className="block py-2 underline-offset-4 hover:underline"
+      >
+        {product.name}
+      </Link>
+    ))}
+  </section>
+)}
 
           <ul aria-label="Recommended products" className="mt-3.5 border-t border-[#dbdad6] lg:mt-6">
             {recommendedProducts.map(({ name, image }) => (
