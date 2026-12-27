@@ -1,14 +1,34 @@
 'use client'
 import { useState } from "react"
+import { motion, useScroll, useMotionValueEvent } from "motion/react"
 import AnnouncementBar from "./AnnouncementBar"
 import ShopMenu from "./ShopMenu/ShopMenu"
 import MainNavigation from "./MainNavigation"
 
 export default function Header() {
+  const [isHidden,setIsHidden] = useState(false)
+  const {scrollY} = useScroll()
+  useMotionValueEvent(scrollY, 'change',(lastest)=>{
+    //useMotionValueEvent runs when the scroll value changes.
+    const previous = scrollY.getPrevious()
+
+    if(lastest < 60){
+      setIsHidden(false) //latest is the current vertical scroll position in pixels.
+    }else if(lastest > previous){
+      setIsHidden(true)
+       //- latest: current scroll position.
+      // - previous: previous scroll position.
+    }else{
+      setIsHidden(false)
+    }
+  })
   const [shopMenuOpen,setShopMenuOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   return (
-    <header className="px-3 pt-3 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:px-7">
+    <motion.header
+     animate={{ y: isHidden ? "-100%" : "0%" }}
+      transition={{ duration: 0.3, ease: "easeInOut" }}
+    className="fixed inset-x-0 top-0 z-50 px-3 pt-3 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:px-7 ">
       <AnnouncementBar/>
 
       {/* The nav and mega-menu share one panel */}
@@ -32,6 +52,6 @@ export default function Header() {
   </div>
 </div>
       </div>
-    </header>
+    </motion.header>
   );
 }
