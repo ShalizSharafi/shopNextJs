@@ -1,4 +1,3 @@
-import React from 'react'
 
 export default function ShopMenuTabs() {
        const tabs = ["Holiday", "Skin", "Lip+Cheek", "Sets", "On the go", "Award winners"];

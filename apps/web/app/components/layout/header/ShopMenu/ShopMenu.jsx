@@ -4,21 +4,18 @@ import ShopMenuTabs from "./ShopMenuTabs";
 import ShopMenuProductCard from "./ShopMenuProductCard";
 
 
-
-// Set `image` to a path or an allowed remote URL when you have the photos.
-
-
-export default function ShopMenu() {
-       const products = [
+const products = [
   { name: "The Winter Skin Set", description: "Holiday edition gift", badge: "only at rhode", image: null },
   { name: "Peptide Presents", description: "Four mini lip ornaments", badge: "only at rhode", image: null },
   { name: "Glazing Milk", description: "Ceramide facial essence", award: "2024", image: null },
   { name: "Peptide Lip Tint", description: "The tinted lip layer", badge: "scented", image: null },
 ]
+
+export default function ShopMenu() {
+       
   return (
     <div className="hidden pb-[47px] pt-5 lg:block">
 
-       {/* ///tabs */}
       <ShopMenuTabs/>
 
       <div className="relative mx-auto mt-11 max-w-[1044px] px-16">

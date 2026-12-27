@@ -1,4 +1,3 @@
-import React from "react";
 import AnnouncementBar from "./AnnouncementBar";
 import MainNavigation from "./MainNavigation";
 import ShopMenu from "./ShopMenu/ShopMenu";
