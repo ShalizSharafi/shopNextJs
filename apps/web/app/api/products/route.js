@@ -5,6 +5,39 @@ import { products,  categories,
   import { asc, desc, eq, min, sql} from 'drizzle-orm'
 import { productQuerySchema } from '@rhode-shop/schemas/product'
 
+
+/**
+ * @swagger
+ * /api/products:
+ *   get:
+ *     summary: Get all products
+ *     description: Retrieve products with optional category filtering and sorting.
+ *     tags:
+ *       - Products
+ *     parameters:
+ *       - in: query
+ *         name: category
+ *         required: false
+ *         schema:
+ *           type: string
+ *         description: Filter products by category slug (e.g. skin).
+ *       - in: query
+ *         name: sort
+ *         required: false
+ *         schema:
+ *           type: string
+ *           enum:
+ *             - name-asc
+ *             - name-desc
+ *             - price-asc
+ *             - price-desc
+ *         description: Sort products by name or minimum variant price.
+ *     responses:
+ *       200:
+ *         description: Products retrieved successfully.
+ *       400:
+ *         description: Invalid query parameters.
+ */
   
 export async function GET(request){
       const {searchParams} = new URL(request.url)
