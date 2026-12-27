@@ -7,6 +7,28 @@ import {
 } from '@rhode-shop/db/schema'
 import { eq, inArray } from 'drizzle-orm'
 
+/**
+ * @swagger
+ * /api/products/{slug}:
+ *   get:
+ *     summary: Get a single product
+ *     description: Retrieve a product by its slug, including its variants, prices, and images.
+ *     tags:
+ *       - Products
+ *     parameters:
+ *       - in: path
+ *         name: slug
+ *         required: true
+ *         schema:
+ *           type: string
+ *         description: The unique slug of the product (e.g. glazing-milk).
+ *     responses:
+ *       200:
+ *         description: Product retrieved successfully.
+ *       404:
+ *         description: Product not found.
+ */
+
 export async function GET(_,{params}){
        const {slug} = await params
         const product = await db.select().from(products).where(

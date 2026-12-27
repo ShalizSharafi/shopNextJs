@@ -3,13 +3,13 @@
 
 import {z} from "zod";
 
-//
+//Swagger's enum informs the API user of valid values; Zod actually validates incoming requests.
 export const productQuerySchema = z.object({
        category : z.string().optional(),
        //optional string because the customer doesn't have to filter by category.
        sort: z
        .enum([
-              'name-asc',
+       'name-asc',
       'name-desc',
       'price-asc',
       'price-desc',
