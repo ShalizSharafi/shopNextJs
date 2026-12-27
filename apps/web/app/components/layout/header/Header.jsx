@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import ShopMenu from "./shop-menu";
+import AnnouncementBar from "./AnnouncementBar";
 
 const navLinks = [
   { label: "Shop", href: "/shop" },
@@ -15,9 +16,7 @@ const iconClass = "flex size-8 items-center justify-center";
 export default function Header({ shopMenuOpen = false }) {
   return (
     <header className="px-3 pt-3 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:px-7">
-      <p className="flex min-h-9 items-center justify-center rounded-[10px] bg-[#f1f0ec] px-4 text-center text-[11px] font-bold uppercase tracking-[0.01em]">
-        Free EU shipping on orders over €70
-      </p>
+      <AnnouncementBar/>
 
       {/* The nav and mega-menu share one panel */}
       <div
