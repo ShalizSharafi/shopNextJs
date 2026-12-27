@@ -1,8 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import ShopMenuTabs from "./ShopMenuTabs";
 
-const tabs = ["Holiday", "Skin", "Lip+Cheek", "Sets", "On the go", "Award winners"];
+
 
 // Set `image` to a path or an allowed remote URL when you have the photos.
 const products = [
@@ -15,21 +16,9 @@ const products = [
 export default function ShopMenu() {
   return (
     <div className="hidden pb-[47px] pt-5 lg:block">
-      <ul className="flex justify-center gap-11 text-sm font-bold uppercase tracking-wide">
-        {tabs.map((tab, index) => (
-          <li key={tab}>
-            <button
-              type="button"
-              aria-pressed={index === 0}
-              className={`border-b pb-2 font-bold uppercase tracking-wide ${
-                index === 0 ? "border-current" : "border-transparent text-[#a9a7a2]"
-              }`}
-            >
-              {tab}
-            </button>
-          </li>
-        ))}
-      </ul>
+       
+       {/* ///tabs */}
+      <ShopMenuTabs/>
 
       <div className="relative mx-auto mt-11 max-w-[1044px] px-16">
         <ul className="grid grid-cols-4 gap-3.5">
