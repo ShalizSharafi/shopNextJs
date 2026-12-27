@@ -13,6 +13,7 @@
     "@rhode-shop/db": "workspace:*",
     "@rhode-shop/schemas": "workspace:*",
     "@rhode-shop/ui": "workspace:*",
+    "axios": "^1.23.0",
     "drizzle-orm": "^0.45.4",
     "lucide-react": "^1.96.0",
     "motion": "^15.0.3",

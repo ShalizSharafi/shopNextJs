@@ -29,6 +29,8 @@ const recommendedProducts = [
 const TRANSITION_MS = 300;
 
 export default function Search({ onClose }) {
+
+      
   const dialogRef = useRef(null);
   const closeTimer = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -66,6 +68,7 @@ export default function Search({ onClose }) {
     clearTimeout(closeTimer.current);
     closeTimer.current = setTimeout(onClose, TRANSITION_MS);
   }
+
 
   return (
     <dialog
