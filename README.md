@@ -100,3 +100,60 @@ The database is organized around several related areas:
 | **dotenv** | Loading database and Cloudinary environment variables |
 | **pnpm** | Managing dependencies across the monorepo |
 
+
+# API Development
+
+## Overview
+
+Implemented five GET API endpoints using Next.js Route Handlers, Drizzle ORM, and Neon PostgreSQL.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/products` | Retrieve products with category filtering and sorting. |
+| GET | `/api/products/[slug]` | Retrieve a product with variants, prices, and images. |
+| GET | `/api/categories` | Retrieve all categories. |
+| GET | `/api/collections` | Retrieve collections with associated products. |
+| GET | `/api/search?q=` | Search products by name (maximum 5 results). |
+
+## Validation
+
+Integrated **Zod** for backend query parameter validation.
+
+- `productQuerySchema`: validates category and sorting parameters.
+- `searchQuerySchema`: validates search queries (1–100 characters).
+- Invalid requests return `400` responses with validation errors.
+
+## API Documentation
+
+Integrated **Swagger UI** and **OpenAPI** using:
+
+- `next-swagger-doc`
+- `swagger-ui-react`
+
+Documented all five endpoints, including their parameters and response status codes.
+
+Access the interactive API documentation at:
+
+```text
+/api-doc
+```
+
+## Concepts & Technologies
+
+- Next.js Route Handlers and dynamic routes
+- Drizzle ORM and SQL joins
+- Filtering, sorting, grouping, and aggregate functions
+- Zod validation
+- OpenAPI and Swagger UI
+- HTTP status codes and JSON responses
+
+## Status
+
+- [x] Five GET endpoints implemented and tested.
+- [x] Backend query validation with Zod.
+- [x] Swagger documentation for all endpoints.
+- [x] Interactive API testing through Swagger UI.
+
+
