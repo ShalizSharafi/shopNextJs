@@ -7,6 +7,19 @@ import {
 } from '@rhode-shop/db/schema'
 import { eq } from 'drizzle-orm'
 
+/**
+ * @swagger
+ * /api/collections:
+ *   get:
+ *     summary: Get all collections
+ *     description: Retrieve all collections with their associated products.
+ *     tags:
+ *       - Collections
+ *     responses:
+ *       200:
+ *         description: Collections retrieved successfully.
+ */
+
 export async function GET(){
        const collectionRows = await db.select().from(collections)
 
