@@ -1,8 +1,7 @@
 import React from "react";
-import ShopMenu from "./shop-menu";
 import AnnouncementBar from "./AnnouncementBar";
 import MainNavigation from "./MainNavigation";
-
+import ShopMenu from "./ShopMenu/ShopMenu";
 
 
 // shopMenuOpen only controls what is rendered. Open/close logic comes later.
