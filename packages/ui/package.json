@@ -2,7 +2,8 @@
   "name": "@rhode-shop/ui",
   "version": "0.0.0",
   "private": true,
+  "main": "./components/Button.jsx",
   "exports": {
-    "./components/*": "./components/*.jsx"
-  }
+  "./components/*": "./components/*.jsx"
+}
 }

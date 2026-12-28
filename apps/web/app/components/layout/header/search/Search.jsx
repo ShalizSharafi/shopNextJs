@@ -1,8 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+
 import { X } from "lucide-react";
 import { useQuery } from '@tanstack/react-query'
 import { searchProducts } from "@/lib/api/searchProducts";
@@ -10,8 +9,6 @@ import useDebounce from "@/hooks/useDebounce";
 import SearchSuggestions from "./SearchSuggestions";
 import SearchResults from "./SearchResults";
 import RecommendedProducts from "./RecommendedProducts";
-
-// Placeholder data until /api/search is connected.
 
 
 const recommendedProducts = [
@@ -38,7 +35,6 @@ export default function Search({ onClose }) {
        enabled : debouncedSearchTerm.trim().length > 0, //prevents the request from running while the input is empty
   })
 
-  // A modal <dialog> traps focus and makes the rest of the page inert.
   useLayoutEffect(() => {
     const dialog = dialogRef.current;
     const previousOverflow = document.body.style.overflow;
@@ -131,9 +127,6 @@ export default function Search({ onClose }) {
     {debouncedSearchTerm.trim() && <SearchResults isLoading={isLoading} isError={isError} searchResults={searchResults}/>}
 
     <RecommendedProducts recommendedProducts={recommendedProducts}/>
-
-
-          
         </div>
       </div>
     </dialog>

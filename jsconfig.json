@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "allowJs": true,
+    "checkJs": false,
+    "jsx": "preserve",
+    "moduleResolution": "bundler",
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["apps/web/*"]
+    }
+  },
+  "include": [
+    "apps/web/**/*.js",
+    "apps/web/**/*.jsx",
+    "packages/**/*.js",
+    "packages/**/*.jsx"
+  ],
+  "exclude": ["node_modules"]
+}
