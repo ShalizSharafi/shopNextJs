@@ -134,7 +134,7 @@ export default function Search({ onClose }) {
             className="h-[51px] w-full rounded-[10px] bg-white px-3 text-base placeholder:text-[#bdbcb9] lg:h-[53px] lg:text-[19px]"
           />
 
-          <section
+        { !searchTerm.trim() &&( <section
             aria-labelledby="suggestions-title"
             className="mt-[19px] text-base leading-[25.6px] lg:mt-[18px] lg:text-[19px] lg:leading-[29.5px]"
           >
@@ -150,7 +150,7 @@ export default function Search({ onClose }) {
                 </li>
               ))}
             </ul>
-          </section>
+          </section>)}
 
               {debouncedSearchTerm.trim() && (
   <section className="mt-4">
