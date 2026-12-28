@@ -7,20 +7,12 @@ import { X } from "lucide-react";
 import { useQuery } from '@tanstack/react-query'
 import { searchProducts } from "@/lib/api/searchProducts";
 import useDebounce from "@/hooks/useDebounce";
+import SearchSuggestions from "./SearchSuggestions";
+import SearchResults from "./SearchResults";
+import RecommendedProducts from "./RecommendedProducts";
 
 // Placeholder data until /api/search is connected.
-const suggestions = [
-  "peptide present",
-  "the winter skin set",
-  "the refresh set",
-  "glazing milk",
-  "peptide lip boost",
-  "peptide eye prep",
-  "spotwear",
-  "snap-on lip case",
-  "contact us",
-  "faq",
-];
+
 
 const recommendedProducts = [
   { name: "Pineapple Refresh", image: null },
@@ -134,64 +126,14 @@ export default function Search({ onClose }) {
             className="h-[51px] w-full rounded-[10px] bg-white px-3 text-base placeholder:text-[#bdbcb9] lg:h-[53px] lg:text-[19px]"
           />
 
-        { !searchTerm.trim() &&( <section
-            aria-labelledby="suggestions-title"
-            className="mt-[19px] text-base leading-[25.6px] lg:mt-[18px] lg:text-[19px] lg:leading-[29.5px]"
-          >
-            <h3 id="suggestions-title" className="font-bold">
-              suggestions:
-            </h3>
-            <ul>
-              {suggestions.map((suggestion) => (
-                <li key={suggestion}>
-                  <button type="button" className="underline-offset-4 hover:underline">
-                    {suggestion}
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </section>)}
+     {!searchTerm.trim() &&  <SearchSuggestions/>}
 
-              {debouncedSearchTerm.trim() && (
-  <section className="mt-4">
-    <h3 className="font-bold">search results:</h3>
+    {debouncedSearchTerm.trim() && <SearchResults isLoading={isLoading} isError={isError} searchResults={searchResults}/>}
 
-    {isLoading && <p>Searching...</p>}
+    <RecommendedProducts recommendedProducts={recommendedProducts}/>
 
-    {isError && <p>Something went wrong. Please try again.</p>}
 
-    {!isLoading && !isError && searchResults.length === 0 && (
-      <p>No products found.</p>
-    )}
-
-    {searchResults.map((product) => (
-      <Link
-        key={product.id}
-        href={`/products/${product.slug}`}
-        className="block py-2 underline-offset-4 hover:underline"
-      >
-        {product.name}
-      </Link>
-    ))}
-  </section>
-)}
-
-          <ul aria-label="Recommended products" className="mt-3.5 border-t border-[#dbdad6] lg:mt-6">
-            {recommendedProducts.map(({ name, image }) => (
-              <li key={name}>
-                <Link href="/shop" className="flex h-[81px] items-center gap-1 lg:h-[100px] lg:gap-[38px]">
-                  <span className="relative block h-[60px] w-[68px] shrink-0 lg:h-[85px] lg:w-[110px]">
-                    {image ? (
-                      <Image src={image} alt="" fill sizes="(min-width: 1024px) 110px, 68px" className="object-contain" />
-                    ) : (
-                      <span aria-hidden="true" className="mx-auto block h-full w-1/2 rounded bg-white" />
-                    )}
-                  </span>
-                  <span className="text-sm font-bold uppercase tracking-wide">{name}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          
         </div>
       </div>
     </dialog>

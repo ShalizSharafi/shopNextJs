@@ -4,7 +4,7 @@ import { motion, useScroll, useMotionValueEvent } from "motion/react"
 import AnnouncementBar from "./AnnouncementBar"
 import ShopMenu from "./ShopMenu/ShopMenu"
 import MainNavigation from "./MainNavigation"
-import Search from "./Search"
+import Search from "./search/Search"
 
 export default function Header() {
   const [isHidden,setIsHidden] = useState(false)

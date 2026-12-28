@@ -1,5 +1,6 @@
 
 export const tabs = ["Holiday", "Skin", "Lip+Cheek", "Sets", "On the go", "Award winners"];
+
 export default function ShopMenuTabs() {
        
   return (
