@@ -5,6 +5,8 @@ import ShopMenuTabs from "./ShopMenuTabs";
 import ShopMenuProductCard from "./ShopMenuProductCard";
 import MobileShopMenu from "./MobileShopMenu";
 import { useEffect, useRef, useState } from "react";
+import { getCategoryProducts } from "@/lib/api/getCategoryProducts";
+import { useQuery } from "@tanstack/react-query";
 
 const products = [
   { name: "The Winter Skin Set", description: "Holiday edition gift", badge: "only at rhode", image: null },
@@ -19,6 +21,7 @@ const products = [
 export default function ShopMenu({setMobileMenuOpen}) {
        const productsRef = useRef(null)
        const [canScrollNext,setCanScrollNext] = useState(false)
+       const [activeTab, setActiveTab] = useState('Holiday')
 
        const handleNextProducts = ()=>{
         productsRef.current?.scrollBy({
@@ -52,13 +55,24 @@ export default function ShopMenu({setMobileMenuOpen}) {
         resizeObserver.disconnect()
       }
      },[])
+
+     const categorySlug ={
+       Skin: 'skin',
+       'Lip+Cheek': 'lip-cheek',
+       Sets: 'sets',
+     }
+     const {data : products =[], isError, isLoading}= useQuery({
+      queryKey : ['shop-menu-products',activeTab],
+      queryFn : () =>getCategoryProducts(categorySlug[activeTab]),
+       enabled: Boolean(categorySlug[activeTab]),
+     })
   return (
 
     <>
     <MobileShopMenu setMobileMenuOpen={setMobileMenuOpen} products={products}/>
 
     <div className="hidden pb-[47px] pt-5 lg:block">
-      <ShopMenuTabs/>
+      <ShopMenuTabs activeTab={activeTab} setActiveTab={setActiveTab}/>
 
       <div className="relative mx-auto mt-11 max-w-[1044px] px-16">
         <ul ref={productsRef}  id="shop-menu-products" className="flex gap-3.5 overflow-x-auto scroll-smooth [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

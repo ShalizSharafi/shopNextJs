@@ -1,10 +1,9 @@
 import Link from 'next/link'
-
-export default function Button({borderBg, hoverBg,hoverText, focusText, focusBg,label,href }) {
+export default function Button({borderBg, hoverBg,hoverText, focusText,focusBg,label,href }) {
   return (
     <Link
           href={href}
-          className={`flex px-2.5 py-1  items-center justify-center rounded-full border ${borderBg} ${hoverBg} ${hoverText} ${focusText} ${focusBg} font-[Helvetica,Arial,sans-serif] duration-400 text-base uppercase transition-colors`}
+          className={`mt-1.5 flex items-center justify-center rounded-full border font-[Helvetica,Arial,sans-serif] text-base uppercase transition-colors duration-400 lg:mt-5.5  w-fit px-1.5 ${borderBg} ${hoverBg} ${hoverText} ${focusText} ${focusBg}`}
         >
           {label}
         </Link>
