@@ -1,6 +1,7 @@
 {
   "compilerOptions": {
-      "jsx": "preserve",
+    "moduleResolution": "bundler",
+    "jsx": "preserve",
     "paths": {
       "@/*": ["./*"]
     }

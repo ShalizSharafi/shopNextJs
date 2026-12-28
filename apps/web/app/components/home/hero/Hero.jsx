@@ -1,8 +1,10 @@
 import Link from "next/link";
-import HeroMedia from "./HeroMedia";
-import HeroContent from "./HeroContent";
+import HeroMedia from "./HeroMedia"
+import HeroContent from "./HeroContent"
+// import Button from '@rhode-shop/ui/components/Button'
+import Button from "@rhode-shop/ui/components/Button";
 
-
+const HERO_MEDIA = { type: "image", src: "" }
 
 export default function Hero() {
   const { src} = HERO_MEDIA 
@@ -17,6 +19,7 @@ export default function Hero() {
         <HeroMedia src={src}/>
 
        <HeroContent/>
+       <Button/>
 
         <Link
           href="/shop"

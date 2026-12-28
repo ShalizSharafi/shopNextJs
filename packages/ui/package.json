@@ -4,6 +4,6 @@
   "private": true,
   "main": "./components/Button.jsx",
   "exports": {
-  "./components/*": "./components/*.jsx"
-}
+    "./components/Button": "./components/Button.jsx"
+  }
 }
