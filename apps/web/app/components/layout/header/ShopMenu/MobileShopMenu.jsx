@@ -10,24 +10,28 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
     <div className="pb-[60px] pt-[5px] lg:hidden">
       <ul className="mx-4 flex gap-[34px] overflow-x-auto text-sm font-bold uppercase tracking-wide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab) => {
-           const isClickable = !nonClickableTabs.includes(tab);
-          (
-          <li key={tab} className="shrink-0" >
-            <button
-            onClick={()=>isClickable && setActiveTab(tab)}
-              type="button"
-              disabled={!isClickable}
-              aria-pressed={activeTab === tab}
-              className={`whitespace-nowrap border-b pb-px font-bold uppercase tracking-wide cursor-pointer ${
-                activeTab === tab
-                  ? "border-current"
-                  : "border-transparent text-[#a9a7a2]"
-              }`}
-            >
-              {tab}
-            </button>
-          </li>
-        )})}
+  const isClickable = !nonClickableTabs.includes(tab);
+
+  return (
+    <li key={tab} className="shrink-0">
+      <button
+        onClick={() => isClickable && setActiveTab(tab)}
+        type="button"
+        disabled={!isClickable}
+        aria-pressed={activeTab === tab}
+        className={`whitespace-nowrap border-b pb-px font-bold uppercase tracking-wide ${
+          isClickable ? "cursor-pointer" : "cursor-default"
+        } ${
+          activeTab === tab
+            ? "border-current"
+            : "border-transparent text-[#a9a7a2]"
+        }`}
+      >
+        {tab}
+      </button>
+    </li>
+  );
+})}
       </ul>
 
       <div className="mx-auto mt-[31px] max-w-[1044px] px-4">
