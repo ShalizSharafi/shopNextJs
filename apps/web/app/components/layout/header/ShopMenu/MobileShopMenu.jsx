@@ -8,7 +8,7 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
   return (
     <div className="pb-[60px] pt-[5px] lg:hidden">
       <ul className="mx-4 flex gap-[34px] overflow-x-auto text-sm font-bold uppercase tracking-wide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {tabs.map((tab, index) => (
+        {tabs.map((tab) => (
           <li key={tab} className="shrink-0" >
             <button
             onClick={()=>setActiveTab(tab)}
@@ -28,7 +28,7 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
 
       <div className="mx-auto mt-[31px] max-w-[1044px] px-4">
         <ul className="flex flex-col gap-2.5">
-          {products.map(({ name, description, badge, award, image }) => (
+          {products.map(({ name, tagline, badge, image }) => (
             <li key={name}>
               <Link
                onClick={()=>setMobileMenuOpen(false)}
@@ -41,12 +41,12 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
                   </span>
                 )}
 
-                {award && (
+                {/* {award && (
                   <span className="absolute right-2 top-1.5 z-10 flex size-9 items-center justify-center rounded-full bg-[#d63638] text-[10px] font-bold text-white">
                     <span className="sr-only">Award winner </span>
                     {award}
                   </span>
-                )}
+                )} */}
 
                 <div className="relative mx-3 h-16 w-[76px] shrink-0">
                   {image ? (
@@ -69,7 +69,7 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
                   <h3 className="text-sm font-bold uppercase leading-[21px] tracking-wide">
                     {name}
                   </h3>
-                  <p className="text-sm leading-[21px]">{description}</p>
+                  <p className="text-sm leading-[21px]">{tagline}</p>
                 </div>
               </Link>
             </li>
