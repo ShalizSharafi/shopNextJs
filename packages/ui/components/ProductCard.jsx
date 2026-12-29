@@ -4,24 +4,12 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { Card, CardContent, CardFooter } from "./Card";
+import { Card, CardContent, CardFooter } from "./Card"
 
 const imageClass =
   "object-cover transition-opacity duration-500 ease-in-out motion-reduce:transition-none";
 
-export default function ProductCard({
-  href,
-  category,
-  badge,
-  primaryImage,
-  secondaryImage,
-  name,
-  description,
-  price,
-  rating,
-  reviewCount,
-  cta,
-  className = "",
+export default function ProductCard({href,category,badge,primaryImage,secondaryImage,name,description,price,rating,reviewCount,cta,className = "",
 }) {
   return (
     <Card

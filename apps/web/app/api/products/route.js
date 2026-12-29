@@ -140,6 +140,13 @@ price: min(variantPrices.amount),
               isExclusive: products.isExclusive,
               isActive: products.isActive,
               price: min(variantPrices.amount),
+              image: sql`(
+  SELECT ${productImages.url}
+  FROM ${productImages}
+  WHERE ${productImages.productId} = ${products.id}
+  ORDER BY ${productImages.position}
+  LIMIT 1
+)`
        }).from(products).innerJoin(
               productVariants,
               eq(products.id, productVariants.productId)
