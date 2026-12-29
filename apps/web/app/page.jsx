@@ -1,6 +1,8 @@
 import React from 'react'
-import Hero from './components/home/hero/Hero'
+import HomepageLayout from './components/HomepageLayout/HomepageLayout'
 
 export default function page() {
-  return <Hero/>
+  return (
+    <HomepageLayout/>
+  )
 }
