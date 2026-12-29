@@ -1,7 +1,8 @@
 import { db } from '@rhode-shop/db/db'
 import { products,  categories,
   productCategories,  productVariants,
-  variantPrices,} from '@rhode-shop/db/schema'
+  variantPrices,  productImages,
+} from '@rhode-shop/db/schema'
   import { asc, desc, eq, min, sql} from 'drizzle-orm'
 import { productQuerySchema } from '@rhode-shop/schemas/product'
 
@@ -88,6 +89,15 @@ export async function GET(request){
               badge: products.badge,
               isExclusive: products.isExclusive,
               isActive: products.isActive,  
+              isActive: products.isActive,
+image: sql`(
+  SELECT ${productImages.url}
+  FROM ${productImages}
+  WHERE ${productImages.productId} = ${products.id}
+  ORDER BY ${productImages.position}
+  LIMIT 1
+)`,
+price: min(variantPrices.amount),
               price: min(variantPrices.amount),
        }).from(products).innerJoin(
               productCategories,

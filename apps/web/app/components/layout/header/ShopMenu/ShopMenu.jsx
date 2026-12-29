@@ -8,15 +8,6 @@ import { useEffect, useRef, useState } from "react";
 import { getCategoryProducts } from "@/lib/api/getCategoryProducts";
 import { useQuery } from "@tanstack/react-query";
 
-const products = [
-  { name: "The Winter Skin Set", description: "Holiday edition gift", badge: "only at rhode", image: null },
-  { name: "Peptide Presents", description: "Four mini lip ornaments", badge: "only at rhode", image: null },
-  { name: "Glazing Milk", description: "Ceramide facial essence", award: "2024", image: null },
-  { name: "Peptide Lip Tint", description: "The tinted lip layer", badge: "scented", image: null },
-  { name: "Peptide Eye Prep", description: "Depuffing eye patches", image: null },
-  
-]
-
 
 export default function ShopMenu({setMobileMenuOpen}) {
        const productsRef = useRef(null)
