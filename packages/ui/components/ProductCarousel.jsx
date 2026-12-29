@@ -1,12 +1,12 @@
 
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { ChevronRight } from "lucide-react";
-import ProductCard from "./ProductCard";
+import { useEffect, useRef, useState } from "react"
+import { ChevronRight } from "lucide-react"
+import ProductCard from "./ProductCard"
 
 export default function ProductCarousel({ products, label }) {
-  const listRef = useRef(null);
+  const listRef = useRef(null)
   const [hasOverflow, setHasOverflow] = useState(false);
 
   useEffect(() => {
@@ -44,7 +44,7 @@ export default function ProductCarousel({ products, label }) {
   return (
     <section
       aria-label={label}
-      className="relative isolate w-full min-w-0"
+      className="relative mt-10 isolate w-full min-w-0"
     >
       <ul
         ref={listRef}
