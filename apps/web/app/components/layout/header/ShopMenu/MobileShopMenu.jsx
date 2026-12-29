@@ -2,17 +2,21 @@
 import Image from "next/image";
 import Link from "next/link";
 import { tabs } from "./ShopMenuTabs";
+import { nonClickableTabs } from "./ShopMenuTabs";
 
 export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
   setActiveTab }) {
   return (
     <div className="pb-[60px] pt-[5px] lg:hidden">
       <ul className="mx-4 flex gap-[34px] overflow-x-auto text-sm font-bold uppercase tracking-wide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-        {tabs.map((tab) => (
+        {tabs.map((tab) => {
+           const isClickable = !nonClickableTabs.includes(tab);
+          (
           <li key={tab} className="shrink-0" >
             <button
-            onClick={()=>setActiveTab(tab)}
+            onClick={()=>isClickable && setActiveTab(tab)}
               type="button"
+              disabled={!isClickable}
               aria-pressed={activeTab === tab}
               className={`whitespace-nowrap border-b pb-px font-bold uppercase tracking-wide cursor-pointer ${
                 activeTab === tab
@@ -23,7 +27,7 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
               {tab}
             </button>
           </li>
-        ))}
+        )})}
       </ul>
 
       <div className="mx-auto mt-[31px] max-w-[1044px] px-4">

@@ -14,6 +14,7 @@ export default function ShopMenu({setMobileMenuOpen}) {
        const productsRef = useRef(null)
        const [canScrollNext,setCanScrollNext] = useState(false)
        const [activeTab, setActiveTab] = useState('Skin')
+       
 
        const handleNextProducts = ()=>{
         productsRef.current?.scrollBy({
