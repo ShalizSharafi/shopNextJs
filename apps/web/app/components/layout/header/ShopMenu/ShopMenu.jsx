@@ -73,7 +73,8 @@ export default function ShopMenu({setMobileMenuOpen}) {
   return (
 
     <>
-    <MobileShopMenu setMobileMenuOpen={setMobileMenuOpen} products={products}/>
+    <MobileShopMenu setMobileMenuOpen={setMobileMenuOpen} products={displayedProducts}  activeTab={activeTab}
+  setActiveTab={setActiveTab}/>
 
     <div className="hidden pb-[47px] pt-5 lg:block">
       <ShopMenuTabs activeTab={activeTab} setActiveTab={setActiveTab}/>

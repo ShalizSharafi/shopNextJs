@@ -3,18 +3,19 @@ import Image from "next/image";
 import Link from "next/link";
 import { tabs } from "./ShopMenuTabs";
 
-export default function MobileShopMenu({ products,setMobileMenuOpen }) {
+export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
+  setActiveTab }) {
   return (
     <div className="pb-[60px] pt-[5px] lg:hidden">
       <ul className="mx-4 flex gap-[34px] overflow-x-auto text-sm font-bold uppercase tracking-wide [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {tabs.map((tab, index) => (
           <li key={tab} className="shrink-0" >
             <button
-            onClick={()=>setMobileMenuOpen(false)}
+            onClick={()=>setActiveTab(tab)}
               type="button"
-              aria-pressed={index === 0}
+              aria-pressed={activeTab === tab}
               className={`whitespace-nowrap border-b pb-px font-bold uppercase tracking-wide cursor-pointer ${
-                index === 0
+                activeTab === tab
                   ? "border-current"
                   : "border-transparent text-[#a9a7a2]"
               }`}
