@@ -156,4 +156,28 @@ Access the interactive API documentation at:
 - [x] Swagger documentation for all endpoints.
 - [x] Interactive API testing through Swagger UI.
 
+# Homepage
 
+The homepage of a Rhode Skin storefront recreation built with Next.js, React, and Tailwind CSS.
+
+## Features
+
+- **Responsive Header:** Desktop mega menu with category tabs, product previews, and mobile navigation.
+- **Hero Section:** Full-screen autoplaying background video with gradient overlay.
+- **Featured Sections:** Glazed Faves and Tinted Tidings promotional banners.
+- **Product Cards:** Primary and secondary product images with hover transitions.
+- **Dynamic Data:** Product and collection data fetched through API routes using TanStack Query.
+
+## Tech Stack
+
+- Next.js & React
+- JavaScript (JSX)
+- Tailwind CSS
+- TanStack Query
+- Drizzle ORM
+- Neon PostgreSQL
+- Cloudinary
+
+## Media
+
+Product images, promotional banners, and the hero video are hosted on Cloudinary.
