@@ -14,22 +14,28 @@ const CATEGORY_HERO =
 export default function CategoryLayout({ category }) {
          const [sortBy, setSortBy] = useState("featured");
          const isAwardWinners = category === 'award-winners'
-         const {data : products = [],isLoading, isError,} = useQuery({
-          queryKey:[isAwardWinners ? 'award-winners' :'category-products', category],
-          queryFn : async()=>{
-            if(isAwardWinners){
-              const collections = await getCollectionProducts();
-              return(
-                collections.find((c)=>c.slug === 'award-winners')?.products ?? []
-              )
-            }
-            return getCategoryProducts(category)
-          },
-         })
-console.log("Category:", category);
-console.log("Products:", products);
-console.log("Loading:", isLoading);
-console.log("Error:", isError);
+         ////use query for products
+         const {
+  data,
+  isLoading,
+  isError,
+} = useQuery({
+  queryKey: [
+    isAwardWinners ? "award-winners" : "category-products",
+    category,
+  ],
+  queryFn: async () => {
+    if (isAwardWinners) {
+      return getCollectionProducts("award-winners", 1, 9);
+    }
+
+    return getCategoryProducts(category, 1, 9);
+  },
+});
+
+
+const products = data?.products ?? [];
+
   return (
     <main className="w-full">
       <Hero

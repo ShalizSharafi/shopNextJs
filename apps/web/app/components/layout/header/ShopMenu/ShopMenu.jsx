@@ -1,5 +1,4 @@
 'use client'
-import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import ShopMenuTabs from "./ShopMenuTabs";
 import ShopMenuProductCard from "./ShopMenuProductCard";
@@ -52,20 +51,21 @@ export default function ShopMenu({setMobileMenuOpen}) {
      },[])
 
     
-     const {data : products =[]}= useQuery({
+     const {data : productsData }= useQuery({
       queryKey : ['shop-menu-products',activeTab],
       queryFn : () =>getCategoryProducts(categorySlug[activeTab]),
-       enabled: Boolean(categorySlug[activeTab]),
+       enabled: Boolean(categorySlug[activeTab]) && activeTab !== "Award winners",
      })
+     const products = productsData?.products ?? [];
 
-     const {data : collections = []} = useQuery({
-      queryKey:['shop-menu-collections'],
-      queryFn: getCollectionProducts,
-     })//collections is just a name you could name it babana, you name the data whatever you want but you decide what you want to assign to that data in the usequery({}) itself. 
+     const { data: awardCollectionData } = useQuery({
+  queryKey: ["shop-menu-award-winners"],
+  queryFn: () => getCollectionProducts("award-winners", 1, 9),
+   enabled: activeTab === "Award winners",
+});//collections is just a name you could name it babana, you name the data whatever you want but you decide what you want to assign to that data in the usequery({}) itself. 
 
-     const awardCollection = collections.find((val)=>val.slug === 'award-winners')
-
-     const awardProducts = awardCollection?.products?.slice(0,5) ?? []
+    //  const awardProducts = awardCollection?.products?.slice(0,5) ?? []
+    const awardProducts = awardCollectionData?.products?.slice(0, 5) ?? [];
 
      const displayedProducts = activeTab === 'Award winners' ?  awardProducts : products.slice(0,5)
 
@@ -100,7 +100,7 @@ export default function ShopMenu({setMobileMenuOpen}) {
       
         <div className="mt-8 flex justify-center">
   <Button
-    href={`/shop/${categorySlug[activeTab]}`}
+    href={`/shop/${categorySlug[activeTab] ?? "award-winners"}`}
     label={`shop ${activeTab}`}
   />
       </div>
