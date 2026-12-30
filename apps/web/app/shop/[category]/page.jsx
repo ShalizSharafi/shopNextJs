@@ -1,4 +1,9 @@
-export default async function CategoryPage({ params }) {
+import { connection } from "next/server";
+import { Suspense } from "react";
+
+
+export async function CategoryPage({ params }) {
+       await connection()
   const { category } = await params;
 
   return (
@@ -7,3 +12,13 @@ export default async function CategoryPage({ params }) {
     </main>
   );
 }
+
+
+export default function page({params}) {
+  return (
+    <Suspense>
+       <CategoryPage params={params}/>
+    </Suspense>
+  )
+}
+
