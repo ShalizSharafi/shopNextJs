@@ -6,7 +6,7 @@ export default function ShopMenuProductCard({name, tagline, badge, image, second
     <li>
       <Link
         href="/shop"
-        className="relative flex h-[277px] flex-col rounded-md bg-white p-[21px]"
+        className="relative group flex h-[277px] flex-col rounded-md bg-white p-[21px]"
       >
         {badge && (
           <span className="absolute left-[21px] top-3.5 rounded-full bg-[#67645f] px-2 text-[9px] font-bold leading-[14px] text-white">
