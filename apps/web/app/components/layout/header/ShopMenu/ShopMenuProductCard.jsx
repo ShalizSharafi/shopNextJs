@@ -1,7 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 
-export default function ShopMenuProductCard({name, tagline, badge}) {
+export default function ShopMenuProductCard({name, tagline, badge, image, secondaryImage}) {
   return (
     <li>
       <Link
@@ -22,20 +22,27 @@ export default function ShopMenuProductCard({name, tagline, badge}) {
         )} */}
 
         <div className="relative my-4 flex-1">
-          {/* {image ? (
+          {image && (
             <Image
               src={image}
               alt=""
               fill
               sizes="220px"
-              className="object-contain"
+               className={`object-contain transition-opacity duration-300 ${
+                secondaryImage ? "group-hover:opacity-0" : ""
+              }`}
             />
-          ) : ( */}
-            <div
-              aria-hidden="true"
-              className="mx-auto h-full w-1/2 rounded bg-[#f1f0ec]"
+          ) }
+
+          {secondaryImage && (
+            <Image 
+             src={secondaryImage}
+              alt=""
+              fill
+              sizes="220px"
+              className="absolute inset-0 object-contain opacity-0 transition-opacity duration-300 group-hover:opacity-100"
             />
-          {/* )} */}
+          )}
         </div>
 
         <h3 className="text-[13px] font-bold uppercase leading-5 tracking-wide">
