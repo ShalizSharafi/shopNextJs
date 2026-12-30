@@ -5,6 +5,7 @@ import ProductCarousel from '@rhode-shop/ui/components/ProductCarousel'
 import { useQuery } from '@tanstack/react-query'
 import { getProducts } from '@/lib/api/getProducts'
 import { mapToCard } from '@/lib/utils/mapToCard'
+import PromoFeatures from '../home/PromoFeatures/PromoFeatures'
 
 export default function HomepageLayout({label}) {
        const {data:products=[],isError, isLoading,error} = useQuery({
@@ -18,6 +19,7 @@ export default function HomepageLayout({label}) {
     {isLoading && <p>Loading products...</p>}
     {isError && <p>{error.message}</p>}
     { !isLoading && !isError &&<ProductCarousel products={products.map((p)=>mapToCard(p,'products'))} label={label}/>}
+      <PromoFeatures/>
     </section>
   )
 }

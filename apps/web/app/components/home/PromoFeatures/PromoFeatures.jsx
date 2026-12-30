@@ -1,4 +1,7 @@
-import Link from "next/link";
+import Link from "next/link"
+import PromoImage from "./PromoImage"
+import PromoContent from "./PromoContent";
+////this component is only here for home page, other components weill not use it 
 
 export default function PromoFeatures() {
   return (
@@ -6,57 +9,36 @@ export default function PromoFeatures() {
       aria-label="Featured collections"
       className="grid gap-5 px-3 py-5 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:gap-8 lg:px-7 lg:py-8"
     >
-      {/* Glazed Faves: image and text share one grid cell */}
+      {/* Glazed Faves */}
       <article className="grid overflow-hidden rounded-xl *:col-start-1 *:row-start-1">
-        {/*
-          Image placeholder. To add the photo, import Image from "next/image"
-          and put this inside the div:
-          <Image src="..." alt="..." fill sizes="100vw" className="object-cover" />
-        */}
-        <div className="relative aspect-[79/123] w-full bg-[#e9e6e2] sm:aspect-[4/3] lg:aspect-[212/100]" />
+        <PromoImage
+          src={null}
+          alt="Glazed Faves collection"
+          aspectRatio="aspect-[79/123] sm:aspect-[4/3] lg:aspect-[212/100]"
+          sizes="100vw"
+          background="bg-[#e9e6e2]"
+        />
 
-        {/* Soft veil keeps the grey text readable over a photo */}
+        {/* Soft veil keeps the text readable over the image */}
         <div aria-hidden="true" className="relative bg-white/15" />
 
-        <div className="relative flex flex-col items-center self-center px-8 py-8 text-center">
-          <h2 className="text-2xl font-bold lowercase leading-8">glazed faves</h2>
-          <p className="mt-6 max-w-[390px] text-base leading-[21px] lg:max-w-[660px] lg:leading-[25px]">
-            Five efficacious skincare staples for instant glow and lasting hydration.{" "}
-            <br className="hidden lg:block" />
-            Take the mini sizes on your travels or try them out as your intro to the rhode routine.
-          </p>
-          <Link
-            href="/shop"
-            className="mt-7 rounded-full border border-current px-[30px] py-1 text-base uppercase leading-5 lg:mt-8 lg:py-1.5"
-          >
-            Winter skin set
-          </Link>
-        </div>
+       
+          <PromoContent title='glazed faves' description='Five efficacious skincare staples for instant glow and lasting hydration. Take the mini sizes on your travels or try them out as your intro to the rhode routine.' href='/shop' linkLabel='Winter skin set' className={`relative flex flex-col items-center self-center px-8 py-8 text-center [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:lowercase [&_h2]:leading-8 [&_p]:mt-6 [&_p]:max-w-[390px] [&_p]:text-base [&_p]:leading-[21px] [&_a]:mt-7 [&_a]:rounded-full [&_a]:border [&_a]:border-current [&_a]:px-[30px] [&_a]:py-1 [&_a]:text-base [&_a]:uppercase [&_a]:leading-5`}/>
       </article>
 
-      {/* Tinted Tidings: stacked on mobile, two columns from md */}
+      {/* Tinted Tidings */}
       <article className="grid overflow-hidden rounded-xl bg-[#f1f0ec] md:grid-cols-2">
-        {/*
-          Image placeholder. Add inside the div:
-          <Image src="..." alt="..." fill sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
-        */}
-        <div className="relative aspect-[79/83] w-full bg-[#fafafa] md:aspect-[90/98]" />
+        <PromoImage
+          src={null}
+          alt="Tinted Tidings collection"
+          aspectRatio="aspect-[79/83] md:aspect-[90/98]"
+          sizes="(min-width: 768px) 50vw, 100vw"
+          background="bg-[#fafafa]"
+        />
 
-        <div className="flex flex-col items-start justify-center px-4 pb-7 pt-4 md:p-10">
-          <h2 className="text-[28px] font-bold lowercase leading-[34px] lg:text-[38px] lg:leading-[46px]">
-            tinted tidings
-          </h2>
-          <p className="mt-4 text-base leading-[21px] md:max-w-[440px] lg:mt-6 lg:leading-6">
-            Tiny versions of your most-loved lips to slip in your purse for little touch-ups. Our
-            signature formula melts on for sheer-but-buildable color and yummy, decadent scent.
-          </p>
-          <Link
-            href="/shop"
-            className="mt-7 rounded-full border border-current px-[30px] py-1 text-base uppercase leading-5 lg:mt-6 lg:py-1.5"
-          >
-            Peptide presents
-          </Link>
-        </div>
+       
+          <PromoContent title='tinted tidings' description=' Tiny versions of your most-loved lips to slip in your purse for little touch-ups. Our
+            signature formula melts on for sheer-but-buildable color and yummy, decadent scent.' href='/shop' linkLabel=' Peptide presents' className={`[&_p]:mt-4 md:[&_p]:w-2/3 *:w-full [&_h2]:self-start md:[&_h2]:self-auto [&_h2]:text-start md:[&_h2]:text-center [&_p]:text-start md:[&_p]:text-center [&_p]:text-base relative flex flex-col items-center self-center px-8 py-8 text-center [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:lowercase [&_h2]:leading-8  [&_p]:leading-[21px] [&_a]:mt-7 [&_a]:rounded-full [&_a]:border [&_a]:border-current  [&_a]:py-1 [&_a]:text-base [&_a]:self-start md:[&_a]:self-auto [&_a]:w-fit [&_a]:uppercase [&_a]:leading-5`}/>
       </article>
     </section>
   );
