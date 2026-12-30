@@ -2,8 +2,10 @@ import HeroMedia from "./HeroMedia"
 import HeroContent from "./HeroContent"
 import Button from "@rhode-shop/ui/components/Button";
 
-const HERO_MEDIA = { type: "image",
-  src: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b" }
+const HERO_MEDIA = {
+  type: "image",
+  src: null,
+}
 
 export default function Hero() {
   const { src} = HERO_MEDIA 

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronRight } from "lucide-react"
 import ProductCard from "./ProductCard"
 
-export default function ProductCarousel({ products, label }) {
+export default function ProductCarousel({ products = [], label }) {
   const listRef = useRef(null)
   const [hasOverflow, setHasOverflow] = useState(false);
 
