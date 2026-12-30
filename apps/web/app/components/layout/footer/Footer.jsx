@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Camera, ChevronDown, Music2, Pin, Play } from "lucide-react";
+import ScrollLogo from "@rhode-shop/ui/components/ScrollLogo";
 
 const navigate = [
   ["Shop", "/shop"],
@@ -49,6 +50,7 @@ function LinkColumn({ title, links }) {
 
 export default function Footer() {
  const copyright = "© rhode 2026";
+ 
 
   return (
     <footer className="px-3 mt-8 font-[Helvetica,Arial,sans-serif] text-sm leading-5 tracking-wide text-[#67645f] lg:px-7  lg:text-base lg:leading-6">
@@ -56,11 +58,7 @@ export default function Footer() {
        {/* rhode big text */}
         <div className="border-b border-[#85827d] px-3.5 py-5 lg:px-[3.5%] lg:pb-[2.5%] lg:pt-[2%]">
           <Link href="/" aria-label="rhode home" className="block">
-            <svg viewBox="0 0 1000 300" aria-hidden="true" className="h-auto w-full fill-current">
-              <text x="0" y="292" textLength="1000" lengthAdjust="spacingAndGlyphs" fontSize="400" fontWeight="700">
-                rhode
-              </text>
-            </svg>
+            <ScrollLogo />
           </Link>
         </div>
 

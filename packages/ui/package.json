@@ -8,7 +8,8 @@
     "./components/ProductCard": "./components/ProductCard.jsx",
     "./components/ProductCarousel": "./components/ProductCarousel.jsx",
     "./components/Card": "./components/Card.jsx",
-    "./components/RevealSection": "./components/RevealSection.jsx"
+    "./components/RevealSection": "./components/RevealSection.jsx",
+    "./components/ScrollLogo": "./components/ScrollLogo.jsx"
   },
   "dependencies": {
     "cn": "^0.5.2",
