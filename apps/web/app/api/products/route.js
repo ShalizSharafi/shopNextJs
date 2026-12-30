@@ -6,6 +6,13 @@ import { products,  categories,
   import { asc, desc, eq, min, sql} from 'drizzle-orm'
 import { productQuerySchema } from '@rhode-shop/schemas/product'
 
+const getProductImage = (imageIndex) => sql`(
+  SELECT ${productImages.url}
+  FROM ${productImages}
+  WHERE ${productImages.productId} = ${products.id}
+  ORDER BY ${productImages.position}
+  LIMIT 1 OFFSET ${imageIndex}
+)`
 
 /**
  * @swagger
@@ -90,13 +97,8 @@ export async function GET(request){
               isExclusive: products.isExclusive,
               isActive: products.isActive,  
               isActive: products.isActive,
-image: sql`(
-  SELECT ${productImages.url}
-  FROM ${productImages}
-  WHERE ${productImages.productId} = ${products.id}
-  ORDER BY ${productImages.position}
-  LIMIT 1
-)`,
+image: getProductImage(0),
+secondaryImage: getProductImage(1),
 price: min(variantPrices.amount),
               price: min(variantPrices.amount),
        }).from(products).innerJoin(
@@ -140,13 +142,8 @@ price: min(variantPrices.amount),
               isExclusive: products.isExclusive,
               isActive: products.isActive,
               price: min(variantPrices.amount),
-              image: sql`(
-  SELECT ${productImages.url}
-  FROM ${productImages}
-  WHERE ${productImages.productId} = ${products.id}
-  ORDER BY ${productImages.position}
-  LIMIT 1
-)`
+              image: getProductImage(0),
+secondaryImage: getProductImage(1),
        }).from(products).innerJoin(
               productVariants,
               eq(products.id, productVariants.productId)

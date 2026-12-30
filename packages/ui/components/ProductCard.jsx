@@ -8,7 +8,7 @@ import { Card, CardContent, CardFooter } from "./Card";
 
 const imageClass =
   "object-cover transition-opacity duration-500 ease-in-out motion-reduce:transition-none";
-
+  
 export default function ProductCard({slug,name,tagline,badge,price,image,secondaryImage,rating,reviewCount,cta,className = "",
 }) {
   return (
