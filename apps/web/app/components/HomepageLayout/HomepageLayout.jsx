@@ -13,12 +13,12 @@ export default function HomepageLayout({label}) {
        })
       
   return (
-    <>
+    <section className=' flex flex-wrap gap-8 w-full *:w-full'>
     <Hero/>
     {isLoading && <p>Loading products...</p>}
     {isError && <p>{error.message}</p>}
     { !isLoading && !isError &&<ProductCarousel products={products.map((p)=>mapToCard(p,'products'))} label={label}/>}
-    </>
+    </section>
   )
 }
 

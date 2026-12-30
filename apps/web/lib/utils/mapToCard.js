@@ -13,6 +13,7 @@ const cardTypes = {
     description: "description",
     price: "price",
     badge: "badge",
+    id: "id",
        },
        // we'll add other types here 
 }

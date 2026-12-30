@@ -44,11 +44,11 @@ export default function ProductCarousel({ products, label }) {
   return (
     <section
       aria-label={label}
-      className="relative mt-10 isolate w-full min-w-0"
+      className="relative isolate w-full min-w-0"
     >
       <ul
         ref={listRef}
-        className="flex snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto overscroll-x-contain px-3 [scrollbar-width:none] motion-safe:scroll-smooth sm:gap-9 lg:scroll-px-7 lg:px-7 [&::-webkit-scrollbar]:hidden"
+        className="flex  snap-x snap-mandatory scroll-px-3 gap-3 overflow-x-auto overscroll-x-contain px-3 [scrollbar-width:none] motion-safe:scroll-smooth sm:gap-9 lg:scroll-px-7 lg:px-7 [&::-webkit-scrollbar]:hidden"
       >
         {products.map((product) => (
           <li
