@@ -1,8 +1,8 @@
-
 "use client";
 
 import Hero from "../home/hero/Hero";
 import ProductCarousel from "@rhode-shop/ui/components/ProductCarousel";
+import RevealSection from "@rhode-shop/ui/components/RevealSection";
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "@/lib/api/getProducts";
 import PromoFeatures from "../home/PromoFeatures/PromoFeatures";
@@ -19,24 +19,24 @@ export default function HomepageLayout({ label }) {
   });
 
   return (
-    <section className="flex w-full flex-wrap gap-8 *:w-full">
-      <Hero />
+    <main className="flex w-full flex-wrap gap-8 *:w-full">
+      <RevealSection>
+        <Hero />
+      </RevealSection>
 
-      {isLoading && <p>Loading products...</p>}
+      <RevealSection>
+        {isLoading && <p>Loading products...</p>}
 
-      {isError && <p>{error.message}</p>}
+        {isError && <p>{error.message}</p>}
 
-      {!isLoading && !isError && (
-        <ProductCarousel products={products} label={label} />
-      )}
+        {!isLoading && !isError && (
+          <ProductCarousel products={products} label={label} />
+        )}
+      </RevealSection>
 
-      <PromoFeatures />
-    </section>
+      <RevealSection>
+        <PromoFeatures />
+      </RevealSection>
+    </main>
   );
 }
-
-
-
-// 1. .map() loops through the API products.
-// 2. mapToCard() transforms each product.
-// 3. ProductCarousel receives an array with the exact props ProductCard expects.

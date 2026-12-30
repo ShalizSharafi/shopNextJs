@@ -34,6 +34,7 @@ export default function Header() {
     <motion.header
      animate={{ y: isHidden ? "-100%" : "0%" }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
+      style={{ "--nav-top": "calc(24px + var(--announcement-height))" }}
     className="fixed inset-x-0 top-0 z-50 px-3 pt-3 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:px-7 ">
       <AnnouncementBar/>
 
