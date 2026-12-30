@@ -1,7 +1,13 @@
 import dotenv from 'dotenv'
 import { v2 as cloudinary } from 'cloudinary'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-dotenv.config({ path: '../../.env' })
+const currentDir = path.dirname(fileURLToPath(import.meta.url))
+
+dotenv.config({
+  path: path.resolve(currentDir, '../../.env'),
+})
 
 cloudinary.config({
   cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
