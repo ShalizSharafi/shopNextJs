@@ -2,7 +2,7 @@
 @source "../../../packages/ui";
 
 :root {
- 
+ --nav-top: calc(24px + var(--announcement-height));
 }
 
 @theme inline {

@@ -1,9 +1,20 @@
-export default function HeroMedia({ src }) {
+import Image from "next/image";
+
+export default function HeroMedia({ src, type = "video", alt = ""} ) {
   return (
     <div className="absolute inset-0 -z-10">
       {!src ? (
         <div className="h-full w-full absolute inset-0 bg-gradient-to-t from-black/70 via-black/40 to-black/25" />
-      ) : (
+      ) :   type === "image" ? (
+          <Image
+          src={src}
+          alt={alt}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      ) :(
         <video
           autoPlay
           muted
@@ -14,9 +25,12 @@ export default function HeroMedia({ src }) {
         >
           <source src={src} type="video/mp4" />
         </video>
+       
       )}
 
-      <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/10" />
+        {type === "video" && (
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/25 to-black/10" />
+      )}
     </div>
   )
 }

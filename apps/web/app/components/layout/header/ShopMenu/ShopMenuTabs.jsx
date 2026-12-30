@@ -15,7 +15,7 @@ export default function ShopMenuTabs({ activeTab, setActiveTab }) {
 
   return (
     <ul className="flex justify-center gap-11 text-sm font-bold uppercase tracking-wide">
-      {[...tabs, ...nonClickableTabs].map((tab) => {
+      {tabs.map((tab) => {
         const isClickable = !nonClickableTabs.includes(tab);
 
         return (
@@ -39,7 +39,7 @@ export default function ShopMenuTabs({ activeTab, setActiveTab }) {
                <button
                type="button"
                 disabled
-                className="border-b pb-2 font-bold uppercase tracking-wide text-[#a9a7a2] cursor-not-allowed"
+                className=" pb-2 font-bold uppercase tracking-wide text-[#a9a7a2] cursor-not-allowed"
             >
               {tab}
             </button>

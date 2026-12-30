@@ -9,6 +9,11 @@ const images = [
     name: 'tinted-tidings',
     url: 'https://www.rhodeskin.com/cdn/shop/files/duo-datecake-pbj-hero1-desktop_2000x.jpg?v=1775519491',
   },
+  {
+  name: 'category-hero',
+  url: 'https://www.rhodeskin.com/cdn/shop/files/holiday-2026-collection-page-desktop_2480x.jpg?v=1795070452',
+},
+ 
 ]
 
 for (const image of images) {
