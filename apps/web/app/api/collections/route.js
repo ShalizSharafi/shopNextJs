@@ -4,8 +4,18 @@ import {
   collections,
   collectionProducts,
   products,
+  productImages,
 } from '@rhode-shop/db/schema'
-import { eq } from 'drizzle-orm'
+
+import { eq, sql } from 'drizzle-orm'
+
+const getProductImage = (imageIndex) => sql`(
+  SELECT ${productImages.url}
+  FROM ${productImages}
+  WHERE ${productImages.productId} = ${products.id}
+  ORDER BY ${productImages.position}
+  LIMIT 1 OFFSET ${imageIndex}
+)`
 
 /**
  * @swagger
@@ -31,6 +41,8 @@ export async function GET(){
               name: products.name,
               tagline: products.tagline,
               type: products.type,
+             image: getProductImage(0),
+secondaryImage: getProductImage(1),
        }).from(collectionProducts).innerJoin(
               products,
               eq(collectionProducts.productId,products.id)
