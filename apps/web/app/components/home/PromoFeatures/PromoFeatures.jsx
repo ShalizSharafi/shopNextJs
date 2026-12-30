@@ -7,7 +7,7 @@ export default function PromoFeatures() {
   return (
     <section
       aria-label="Featured collections"
-      className="grid gap-5 px-3 py-5 font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:gap-8 lg:px-7 lg:py-8"
+      className="grid gap-5 px-3  font-[Helvetica,Arial,sans-serif] text-[#67645f] lg:gap-8 lg:px-7 "
     >
       {/* Glazed Faves */}
       <article className="grid overflow-hidden rounded-xl *:col-start-1 *:row-start-1">

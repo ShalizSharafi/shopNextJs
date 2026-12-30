@@ -1,8 +1,18 @@
-import React from 'react'
+import React, { Suspense } from 'react'
 import HomepageLayout from './components/HomepageLayout/HomepageLayout'
+import { connection } from 'next/server'
+
+export async function HomePage() {
+  await connection()
+  return (
+    <HomepageLayout/>
+  )
+}
 
 export default function page() {
   return (
-    <HomepageLayout/>
+    <Suspense fallback={null}>
+      <HomePage/>
+    </Suspense>
   )
 }
