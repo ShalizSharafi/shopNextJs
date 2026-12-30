@@ -9,14 +9,16 @@ import PromoFeatures from "../home/PromoFeatures/PromoFeatures";
 
 export default function HomepageLayout({ label }) {
   const {
-    data: products = [],
-    isError,
-    isLoading,
-    error,
-  } = useQuery({
-    queryKey: ["carousel-products"],
-    queryFn: getProducts,
-  });
+  data,
+  isError,
+  isLoading,
+  error,
+} = useQuery({
+  queryKey: ["carousel-products"],
+  queryFn: getProducts,
+});
+
+const products = data?.products ?? [];
 
   return (
     <main className="flex w-full flex-wrap gap-8 *:w-full">
