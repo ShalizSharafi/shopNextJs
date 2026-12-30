@@ -177,6 +177,7 @@ The homepage of a Rhode Skin storefront recreation built with Next.js, React, an
 - Drizzle ORM
 - Neon PostgreSQL
 - Cloudinary
+- Chadcn/UI
 
 ## Media
 
