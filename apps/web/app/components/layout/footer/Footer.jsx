@@ -3,10 +3,9 @@ import { Camera, ChevronDown, Music2, Pin, Play } from "lucide-react";
 import ScrollLogo from "@rhode-shop/ui/components/ScrollLogo";
 
 const navigate = [
-  ["Shop", "/shop"],
+  ["Shop", "/"],
   ["About", "/about"],
-  ["Futures", "/futures"],
-  ["Search", "/search"],
+  ["Features", "/features"],
   ["Account", "/account"],
 ];
 

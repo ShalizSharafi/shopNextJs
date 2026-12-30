@@ -4,9 +4,9 @@ import { Menu, Search, ShoppingBag, User } from "lucide-react";
 import Link from 'next/link';
 
 const navLinks = [
-  { label: "Shop", href: "/shop" },
+  { label: "Shop", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Futures", href: "/futures" },
+  { label: "Features", href: "/features" },
 ];
 
 const linkClass = "underline-offset-4";

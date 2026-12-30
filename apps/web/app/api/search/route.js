@@ -1,7 +1,15 @@
 import { db } from '@rhode-shop/db/db'
-import { products } from '@rhode-shop/db/schema'
-import { ilike } from 'drizzle-orm'
+import { products, productImages } from '@rhode-shop/db/schema'
+import { ilike, sql } from 'drizzle-orm'
 import { searchQuerySchema } from '@rhode-shop/schemas/product'
+
+const getProductImage = (imageIndex) => sql`(
+  SELECT ${productImages.url}
+  FROM ${productImages}
+  WHERE ${productImages.productId} = ${products.id}
+  ORDER BY ${productImages.position}
+  LIMIT 1 OFFSET ${imageIndex}
+)`
 
 // //- LIKE → case-sensitive matching.
 // - ILIKE → case-insensitive matching.
@@ -55,6 +63,8 @@ export async function GET(request){
               name: products.name,
               slug: products.slug,
               tagline: products.tagline,
+                image: getProductImage(0),
+      secondaryImage: getProductImage(1),
          }).from(products).where(
               ilike(products.name,`%${q}%`)//matches the search term anywhere in the name.
          ).limit(5) // returns at most 5 suggestions

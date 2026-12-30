@@ -9,19 +9,25 @@ import useDebounce from "@/hooks/useDebounce";
 import SearchSuggestions from "./SearchSuggestions";
 import SearchResults from "./SearchResults";
 import RecommendedProducts from "./RecommendedProducts";
+import { getProducts } from "@/lib/api/getProducts";
 
 
-const recommendedProducts = [
-  { name: "Pineapple Refresh", image: null },
-  { name: "The Edits", image: null },
-  { name: "Peptide Eye Prep Rhode Logo", image: null },
-  { name: "Caffeine Reset", image: null },
-];
+// const recommendedProducts = [
+//   { name: "Pineapple Refresh", image: null },
+//   { name: "The Edits", image: null },
+//   { name: "Peptide Eye Prep Rhode Logo", image: null },
+//   { name: "Caffeine Reset", image: null },
+// ];
 
 const TRANSITION_MS = 300;
 
 export default function Search({ onClose }) {
+const { data: productsData } = useQuery({
+  queryKey: ["search-recommended-products"],
+  queryFn: getProducts,
+});
 
+const recommendedProducts = productsData?.products?.slice(0, 4) ?? [];
       
   const dialogRef = useRef(null);
   const closeTimer = useRef(null);
@@ -68,7 +74,9 @@ export default function Search({ onClose }) {
     closeTimer.current = setTimeout(onClose, TRANSITION_MS);
   }
 
-   
+   console.log("Recommended:", productsData);
+console.log("Search:", searchResults);
+console.log("Search term:", debouncedSearchTerm);
 
   return (
     <dialog
