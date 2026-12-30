@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
+    "@radix-ui/react-select": "^2.5.3",
     "@rhode-shop/config": "workspace:*",
     "@rhode-shop/db": "workspace:*",
     "@rhode-shop/schemas": "workspace:*",
