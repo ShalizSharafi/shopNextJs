@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from "react";
 import { getCategoryProducts } from "@/lib/api/getCategoryProducts";
 import { useQuery } from "@tanstack/react-query";
 import { getCollectionProducts } from "@/lib/api/getCollectionProducts";
+import { categorySlug } from "./ShopMenuTabs";
+import Button from "@rhode-shop/ui/components/Button";
 
 
 export default function ShopMenu({setMobileMenuOpen}) {
@@ -49,11 +51,7 @@ export default function ShopMenu({setMobileMenuOpen}) {
       }
      },[])
 
-     const categorySlug ={
-       Skin: 'skin',
-       'Lip+Cheek': 'lip-cheek',
-       Sets: 'sets',
-     }
+    
      const {data : products =[]}= useQuery({
       queryKey : ['shop-menu-products',activeTab],
       queryFn : () =>getCategoryProducts(categorySlug[activeTab]),
@@ -99,13 +97,12 @@ export default function ShopMenu({setMobileMenuOpen}) {
         </button>)}
       </div>
 
-      <div className="mt-8 flex justify-center">
-        <Link
-          href="/shop"
-          className="flex h-[30px] w-[156px] items-center justify-center rounded-full border border-current text-base uppercase"
-        >
-          Shop rhode
-        </Link>
+      
+        <div className="mt-8 flex justify-center">
+  <Button
+    href={`/shop/${categorySlug[activeTab]}`}
+    label={`shop ${activeTab}`}
+  />
       </div>
     </div>
     </>
