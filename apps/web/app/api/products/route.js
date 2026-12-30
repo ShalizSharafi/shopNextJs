@@ -3,7 +3,7 @@ import { products,  categories,
   productCategories,  productVariants,
   variantPrices,  productImages,
 } from '@rhode-shop/db/schema'
-  import { asc, desc, eq, min, sql} from 'drizzle-orm'
+  import { asc, desc, eq, min, sql, countDistinct} from 'drizzle-orm'
 import { productQuerySchema } from '@rhode-shop/schemas/product'
 
 const getProductImage = (imageIndex) => sql`(
@@ -54,6 +54,8 @@ export async function GET(request){
        const validation = productQuerySchema.safeParse({
               category : searchParams.get('category') || undefined ,
               sort: searchParams.get('sort') || undefined ,
+               page: searchParams.get('page') || undefined,
+              limit: searchParams.get('limit') || undefined,
        })
 
        if(!validation.success){
@@ -63,11 +65,13 @@ export async function GET(request){
               )
        }
 
-       const {category, sort} = validation.data
+       const {category, sort, page, limit} = validation.data
+       const offset = (page - 1) * limit
 
 
       let orderBy
       let query
+      let countQuery
 
       if(sort === 'name-asc'){
        orderBy = asc(products.name)
@@ -96,11 +100,9 @@ export async function GET(request){
               badge: products.badge,
               isExclusive: products.isExclusive,
               isActive: products.isActive,  
-              isActive: products.isActive,
 image: getProductImage(0),
 secondaryImage: getProductImage(1),
 price: min(variantPrices.amount),
-              price: min(variantPrices.amount),
        }).from(products).innerJoin(
               productCategories,
               eq(products.id,productCategories.productId)
@@ -126,6 +128,26 @@ price: min(variantPrices.amount),
               products.type
        )
 /////////group by: SQL needs to know which product each minimum price belongs to.
+countQuery = db
+    .select({ total: countDistinct(products.id) })
+    .from(products)
+    .innerJoin(
+      productCategories,
+      eq(products.id, productCategories.productId)
+    )
+    .innerJoin(
+      categories,
+      eq(productCategories.categoryId, categories.id)
+    )
+    .innerJoin(
+      productVariants,
+      eq(products.id, productVariants.productId)
+    )
+    .innerJoin(
+      variantPrices,
+      eq(productVariants.id, variantPrices.variantId)
+    )
+    .where(eq(categories.slug, category))
 
       }else{
 
@@ -161,12 +183,38 @@ secondaryImage: getProductImage(1),
             products.isExclusive,
             products.isActive
          )
+
+           countQuery = db
+    .select({ total: countDistinct(products.id) })
+    .from(products)
+    .innerJoin(
+      productVariants,
+      eq(products.id, productVariants.productId)
+    )
+    .innerJoin(
+      variantPrices,
+      eq(productVariants.id, variantPrices.variantId)
+    )
       }
 
-      if(orderBy) query = await query.orderBy(orderBy) // so if there was no orderby we wouldn't face a problem. this basically means if there was any order by then assign it to the query
+
+
+
+
+
+      if(orderBy) query = query.orderBy(orderBy) // so if there was no orderby we wouldn't face a problem. this basically means if there was any order by then assign it to the query
       
-      const productsRows = await query
-      return Response.json(productsRows)
+      const productsRows = await query.limit(limit).offset(offset)
+      const [countResult] = await countQuery
+      const totalProducts = countResult.total
+      const totalPages = Math.ceil(totalProducts / limit)
+
+      return Response.json({
+        products: productsRows,
+       totalProducts,
+        totalPages,
+        currentPage: page,
+      })
 }
 
 

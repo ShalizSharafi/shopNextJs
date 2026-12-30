@@ -53,7 +53,7 @@ export default function Footer() {
  
 
   return (
-    <footer className="px-3 mt-8 font-[Helvetica,Arial,sans-serif] text-sm leading-5 tracking-wide text-[#67645f] lg:px-7  lg:text-base lg:leading-6">
+    <footer className="px-3 mt-8 font-[Helvetica,Arial,sans-serif] text-sm leading-5 tracking-wide text-[#67645f] lg:px-7  lg:text-base lg:leading-6 ">
       <div className="overflow-hidden rounded-xl bg-[#f1f0ec]">
        {/* rhode big text */}
         <div className="border-b border-[#85827d] px-3.5 py-5 lg:px-[3.5%] lg:pb-[2.5%] lg:pt-[2%]">

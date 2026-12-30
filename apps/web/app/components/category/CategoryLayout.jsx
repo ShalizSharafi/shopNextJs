@@ -6,6 +6,7 @@ import CategoryGrid from "./CategoryGrid";
 import { useQuery } from "@tanstack/react-query";
 import { getCategoryProducts } from "@/lib/api/getCategoryProducts";
 import { getCollectionProducts } from "@/lib/api/getCollectionProducts";
+import RevealSection from "@rhode-shop/ui/components/RevealSection";
 
 const CATEGORY_HERO =
   "https://res.cloudinary.com/iwrg4tym/image/upload/v1798634922/rhode-shop/promos/category-hero.jpg";
@@ -24,10 +25,11 @@ export default function CategoryLayout({ category }) {
             }
             return getCategoryProducts(category)
           },
-
-
          })
-
+console.log("Category:", category);
+console.log("Products:", products);
+console.log("Loading:", isLoading);
+console.log("Error:", isError);
   return (
     <main className="w-full">
       <Hero
@@ -44,7 +46,9 @@ export default function CategoryLayout({ category }) {
       ) : isError ? (
        <p>Couldn&apos;t load products.</p>
       ) : (
-        <CategoryGrid products={products} />
+       <RevealSection>
+         <CategoryGrid products={products} />
+       </RevealSection>
       )}
     </main>
   );

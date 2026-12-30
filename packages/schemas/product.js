@@ -16,6 +16,10 @@ export const productQuerySchema = z.object({
        ]).optional(),
        //sort: optional, but if provided, it must match one of our four supported sorting options.
 
+         page: z.coerce.number().int().positive().default(1),
+
+  limit: z.coerce.number().int().positive().max(50).default(9),
+
 })
 
 export const searchQuerySchema = z.object({
