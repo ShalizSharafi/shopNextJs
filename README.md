@@ -182,3 +182,17 @@ The homepage of a Rhode Skin storefront recreation built with Next.js, React, an
 ## Media
 
 Product images, promotional banners, and the hero video are hosted on Cloudinary.
+
+# Category Pages
+
+Dynamic product category pages built with Next.js and React Query.
+
+### Features
+- Dynamic category routing using category slugs.
+- Product fetching through API routes.
+- Pagination with 9 products per page.
+- Sorting controls.
+- Dedicated Award Winners collection.
+- Loading and error states.
+- Responsive product grid.
+
