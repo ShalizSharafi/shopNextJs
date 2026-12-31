@@ -1,37 +1,49 @@
 
-import Choice from "./Choice";
+// import Choice from "./Choice";
 const rule = "border-[#c9c7c3]";
 
 export default function ProductVariants({ variants,selectedVariant,
   onVariantChange, }) {
+   console.table(
+  variants.map((val) => ({
+    shadeName: val.shadeName,
+    shadeColor: val.shadeColor,
+  }))
+);
   return (
     <div>
       {variants.some((val) => val.shadeName)  && (
         <div className={`mt-6 border-t pt-6 ${rule}`}>
           <div className="flex flex-wrap items-center gap-x-2">
-            Color:{" "}
-            <Choice
+            Color:{selectedVariant?.shadeName}
+            {/* <Choice
               label="Shade"
               options={["toasted teddy - bronze terracotta"]}
-            />
+            /> */}
           </div>
 
           <ul className="mt-4 flex flex-wrap gap-3">
             {variants
            .filter((val) => val.shadeName).map((val,i) => (
-              <li
-                key={val.id}
-                className={`rounded-full border p-0.5 ${
-                  i === 8 ? "border-current" : "border-transparent"
-                }`}
-              >
-                <span
-                  role="img"
-                   aria-label={val.shadeName}
-                  className="block size-8 rounded-full"
-                  style={{ background: val.shadeColor }}
-                />
-              </li>
+              <li key={val.id}>
+  <button
+    type="button"
+    aria-label={val.shadeName}
+    aria-pressed={selectedVariant?.id === val.id}
+    onClick={() => onVariantChange(val)}
+    className={`rounded-full border p-0.5 ${
+      selectedVariant?.id === val.id
+        ? "border-current"
+        : "border-transparent"
+    }`}
+  >
+    <span
+      aria-hidden="true"
+      className="block size-8 rounded-full"
+      style={{ background: val.shadeColor }}
+    />
+  </button>
+</li>
             ))}
           </ul>
         </div>

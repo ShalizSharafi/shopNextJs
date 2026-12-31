@@ -46,6 +46,8 @@ export const productVariants = pgTable('product_variants', {
     .references(() => products.id),
   sku: varchar('sku', { length: 100 }).notNull().unique(),
   shadeName: varchar('shade_name', { length: 100 }),
+  shadeColor: varchar('shade_color', { length: 50 }),
+scent: varchar('scent', { length: 100 }),
   scent: varchar('scent', { length: 100 }),
   size: varchar('size', { length: 100 }),
   isActive: boolean('is_active').notNull().default(true),

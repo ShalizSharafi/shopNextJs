@@ -573,39 +573,42 @@ const skinVariants = [
   },
 
   // Highlight Milk
-  {
-    productId: 13,
-    sku: 'RH-HIGHLIGHT-MILK-01',
-    size: null,
-    shadeName: '01',
-    scent: null,
-    isActive: true,
-  },
-  {
-    productId: 13,
-    sku: 'RH-HIGHLIGHT-MILK-02',
-    size: null,
-    shadeName: '02',
-    scent: null,
-    isActive: true,
-  },
-  {
-    productId: 13,
-    sku: 'RH-HIGHLIGHT-MILK-03',
-    size: null,
-    shadeName: '03',
-    scent: null,
-    isActive: true,
-  },
-  {
-    productId: 13,
-    sku: 'RH-HIGHLIGHT-MILK-04',
-    size: null,
-    shadeName: '04',
-    scent: null,
-    isActive: true,
-  },
-
+{
+  productId: 13,
+  sku: 'RH-HIGHLIGHT-MILK-01',
+  size: null,
+  shadeName: '01',
+  shadeColor: '#E8C1C9',
+  scent: null,
+  isActive: true,
+},
+{
+  productId: 13,
+  sku: 'RH-HIGHLIGHT-MILK-02',
+  size: null,
+  shadeName: '02',
+  shadeColor: '#E8D2A9',
+  scent: null,
+  isActive: true,
+},
+{
+  productId: 13,
+  sku: 'RH-HIGHLIGHT-MILK-03',
+  size: null,
+  shadeName: '03',
+  shadeColor: '#C99A70',
+  scent: null,
+  isActive: true,
+},
+{
+  productId: 13,
+  sku: 'RH-HIGHLIGHT-MILK-04',
+  size: null,
+  shadeName: '04',
+  shadeColor: '#A87550',
+  scent: null,
+  isActive: true,
+},
   // Barrier Restore Cream
   {
     productId: 14,
@@ -687,110 +690,124 @@ const skinVariants = [
 ///// cheek lip variants
 const cheekLipVariants = [
   // Pocket Blush
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-PIGGY',
-    shadeName: 'Piggy',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-SPRINKLE',
-    shadeName: 'Sprinkle',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-JUICE-BOX',
-    shadeName: 'Juice Box',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-SPICY-MARG',
-    shadeName: 'Spicy Marg',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-FRECKLE',
-    shadeName: 'Freckle',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-TAN-LINE',
-    shadeName: 'Tan Line',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-TEACUP',
-    shadeName: 'Teacup',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-SLEEPY-GIRL',
-    shadeName: 'Sleepy Girl',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-TOASTED-TEDDY',
-    shadeName: 'Toasted Teddy',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-SUN-SOAK',
-    shadeName: 'Sun Soak',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-PLUM',
-    shadeName: 'Plum',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-DATE-CAKE',
-    shadeName: 'Date Cake',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
-  {
-    productId: 210,
-    sku: 'RH-POCKET-BLUSH-CANDY-APPLE',
-    shadeName: 'Candy Apple',
-    scent: null,
-    size: null,
-    isActive: true,
-  },
+  // Pocket Blush
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-PIGGY',
+  shadeName: 'Piggy',
+  shadeColor: '#E8A6B5',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-SPRINKLE',
+  shadeName: 'Sprinkle',
+  shadeColor: '#D995A8',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-JUICE-BOX',
+  shadeName: 'Juice Box',
+  shadeColor: '#E83F78',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-SPICY-MARG',
+  shadeName: 'Spicy Marg',
+  shadeColor: '#EF765E',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-FRECKLE',
+  shadeName: 'Freckle',
+  shadeColor: '#D99578',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-TAN-LINE',
+  shadeName: 'Tan Line',
+  shadeColor: '#B97970',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-TEACUP',
+  shadeName: 'Teacup',
+  shadeColor: '#B83268',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-SLEEPY-GIRL',
+  shadeName: 'Sleepy Girl',
+  shadeColor: '#A87991',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-TOASTED-TEDDY',
+  shadeName: 'Toasted Teddy',
+  shadeColor: '#A85D3E',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-SUN-SOAK',
+  shadeName: 'Sun Soak',
+  shadeColor: '#D96B36',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-PLUM',
+  shadeName: 'Plum',
+  shadeColor: '#783D65',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-DATE-CAKE',
+  shadeName: 'Date Cake',
+  shadeColor: '#A83F50',
+  scent: null,
+  size: null,
+  isActive: true,
+},
+{
+  productId: 210,
+  sku: 'RH-POCKET-BLUSH-CANDY-APPLE',
+  shadeName: 'Candy Apple',
+  shadeColor: '#C94B55',
+  scent: null,
+  size: null,
+  isActive: true,
+},
 
   // Peptide Lip Shape
   {
@@ -1096,6 +1113,44 @@ const cheekLipVariants = [
   },
 ]
 
+const shadeColorByName = {
+  // Pocket Bronze
+  Pebble: '#B98770',
+  Sip: '#B77B55',
+  Sunbed: '#A96D49',
+  Bake: '#956044',
+  Shade: '#82503D',
+  Drench: '#704333',
+  Anklet: '#59352B',
+  Plunge: '#452B25',
+
+  // Peptide Lip Shape
+  Lift: '#C98D91',
+  Push: '#B99A83',
+  Press: '#A8757D',
+  Bend: '#C49A7E',
+  Squeeze: '#897568',
+  Lunge: '#B58A7C',
+  Twist: '#98715D',
+  Balance: '#95664B',
+  Lean: '#81533D',
+  Jump: '#603A2E',
+  Stretch: '#79513F',
+  Flex: '#684333',
+  Spin: '#684052',
+  Move: '#503A38',
+
+  // Peptide Lip Tint
+  'Sweet Pea': '#D99BA9',
+  'Jelly Bean': '#E7A0B2',
+  Ribbon: '#D99AA8',
+  Pretzel: '#A9787C',
+  Toast: '#A87570',
+  'Salty Tan': '#B58A91',
+  'Raspberry Jelly': '#9C405A',
+  PBJ: '#875044',
+  Espresso: '#56382F',
+};
 
 
 /////variant price rows 
@@ -1483,6 +1538,17 @@ await db.insert(productCategories).values(categoryRows).onConflictDoNothing()
 
 
 ////add the variants to the database
+// await db
+//   .insert(productVariants)
+//   .values([
+//     ...skinVariants,
+//     ...cheekLipVariants,
+//   ])
+//   .onConflictDoNothing({
+//     target: productVariants.sku,
+//   }) //sku is the variant's identifier 
+
+////add the variants to the database
 await db
   .insert(productVariants)
   .values([
@@ -1491,7 +1557,21 @@ await db
   ])
   .onConflictDoNothing({
     target: productVariants.sku,
-  }) //sku is the variant's identifier 
+  }) // sku is the variant's identifier
+
+// Update existing Pocket Blush variants with their shade colors
+// Update existing variants with their shade colors
+for (const variant of [...skinVariants, ...cheekLipVariants]) {
+  const shadeColor =
+    variant.shadeColor ?? shadeColorByName[variant.shadeName];
+
+  if (!shadeColor) continue;
+
+  await db
+    .update(productVariants)
+    .set({ shadeColor })
+    .where(eq(productVariants.sku, variant.sku));
+}
 
 /////add variantPrices to thw database
 

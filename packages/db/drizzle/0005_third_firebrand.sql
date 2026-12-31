@@ -1,0 +1,1 @@
+ALTER TABLE "product_variants" ADD COLUMN "shade_color" varchar(50);
