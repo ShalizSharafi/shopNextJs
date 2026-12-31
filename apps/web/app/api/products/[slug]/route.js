@@ -4,6 +4,7 @@ import {
   productVariants,
   variantPrices,
   productImages,
+    productDetails,
 } from '@rhode-shop/db/schema'
 import { eq, inArray } from 'drizzle-orm'
 
@@ -66,10 +67,15 @@ export async function GET(_,{params}){
               prices:prices.filter((p)=> p.variantId === v.id)
         }))
 
+        const details = await db.select().from(productDetails).where(
+            eq(productDetails.productId, productData.id)
+        ).orderBy(productDetails.position)
+
         return Response.json({
               ...productData, //it's array we need to flat it,...productData spreads the product's fields into the response object
               variants: variantsWithPrices,
-              images
+              images,
+              details
         }) // this is the json data 
 }
 

@@ -1,8 +1,8 @@
 import dotenv from 'dotenv'
 import postgres from 'postgres'
 import { drizzle } from 'drizzle-orm/postgres-js'
-import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems, collections,collectionProducts} from './schema.js'
-import { inArray } from 'drizzle-orm'
+import { categories, products ,productCategories, productVariants, variantPrices,inventory , bundleItems, collections,collectionProducts, productDetails} from './schema.js'
+import { inArray, eq } from 'drizzle-orm'
 
 
 dotenv.config({ path: '../../.env' })
@@ -1510,12 +1510,294 @@ await db.insert(bundleItems).values(bundles).onConflictDoNothing()
 //// insert into collectionproducts
 
 await db.insert(collectionProducts).values(
-       awardWinnersRows.map((val,index)=>({
-       collectionId: awardWinnersCollection.id,
-       productId: val.id,
-       position: index,
-       }))
-)
+  awardWinnersRows.map((val, index) => ({
+    collectionId: awardWinnersCollection.id,
+    productId: val.id,
+    position: index,
+  }))
+).onConflictDoNothing()
+
+
+
+
+const accordionContent = {
+  'the-winter-skin-set': [
+    {
+      title: 'The set',
+      content: 'A curated collection of skincare essentials designed to bring together hydration, nourishment, and everyday skin comfort. This limited-edition set makes it easy to build a simple routine or discover several products in one collection.',
+    },
+    {
+      title: 'How to use',
+      content: 'Start with your lightweight skincare products and gradually layer richer formulas. Apply each product according to its individual use, allowing it to settle before moving on to the next step.',
+    },
+  ],
+  'glazing-milk': [
+    {
+      title: 'About the product',
+      content: 'A lightweight facial essence created to add a layer of hydration to your daily skincare routine. Its milky texture spreads easily across the skin and works as a comfortable first step before applying serums and moisturizers.',
+    },
+    {
+      title: 'How to use',
+      content: 'After cleansing, dispense an appropriate amount into your hands and gently press it onto your face and neck. Allow it to absorb before continuing with your serum, moisturizer, and sunscreen.',
+    },
+  ],
+  'glazing-mist': [
+    {
+      title: 'About the product',
+      content: 'A refreshing facial spray designed to provide a quick boost of hydration throughout the day. Its convenient spray format makes it easy to incorporate into your morning routine or use whenever your skin needs a refreshing layer.',
+    },
+    {
+      title: 'How to use',
+      content: 'Hold the bottle at a comfortable distance from your face and mist evenly over clean skin. You can also use it throughout the day whenever you want to refresh your skin. Allow the mist to settle before applying other products.',
+    },
+  ],
+  'barrier-butter': [
+    {
+      title: 'About the product',
+      content: 'A rich moisturizing balm designed for moments when your skin needs an extra layer of comfort. Its more substantial texture makes it a suitable final step in a skincare routine, helping leave skin feeling soft and nourished.',
+    },
+    {
+      title: 'How to use',
+      content: 'Warm a small amount between your fingertips and gently apply it to areas that need additional moisture. Use it as the final step of your skincare routine, adjusting the amount depending on your skin’s needs.',
+    },
+  ],
+  'peptide-lip-treatment': [
+    {
+      title: 'About the product',
+      content: 'A nourishing lip treatment designed to keep lips feeling soft, smooth, and comfortable. Available in different scent options, it can be worn as part of your everyday routine or whenever your lips need an extra layer of care.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply directly to clean lips whenever needed. Wear it alone for a comfortable, glossy finish or layer it over your favorite lip color for additional shine.',
+    },
+  ],
+  'caffeine-reset': [
+    {
+      title: 'About the product',
+      content: 'A sculpting cream mask created as a dedicated step in your skincare routine. Its creamy format makes application easy and gives your routine a more focused, treatment-style moment.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply an even layer to the desired areas of clean skin, following the product directions. Avoid the immediate eye area unless the product instructions specifically allow it. Remove or leave on as directed on the packaging.',
+    },
+  ],
+  'peptide-eye-prep': [
+    {
+      title: 'About the product',
+      content: 'A convenient eye-care treatment featuring individually shaped eye patches. Designed to make your skincare routine feel a little more intentional, these patches offer an easy way to incorporate an additional care step.',
+    },
+    {
+      title: 'How to use',
+      content: 'Place the patches beneath clean, dry eyes and adjust them until comfortable. Leave them on for the duration specified on the packaging, then remove and gently pat any remaining product into the skin.',
+    },
+  ],
+  'peptide-glazing-fluid': [
+    {
+      title: 'About the product',
+      content: 'A lightweight gel serum designed to add hydration and a dewy-looking finish to the skin. Its fluid texture makes it easy to layer with other skincare products without making your routine feel unnecessarily heavy.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a small amount to clean skin after your essence. Gently spread across the face and allow it to absorb before following with moisturizer. Use in your morning or evening routine.',
+    },
+  ],
+  'spotwear': [
+    {
+      title: 'About the product',
+      content: 'A collection of hydrocolloid pimple patches designed to cover individual blemishes. The different shapes add a playful element to a practical skincare step while providing a convenient option for targeted coverage.',
+    },
+    {
+      title: 'How to use',
+      content: 'Start with clean, completely dry skin. Select a patch that comfortably covers the desired area and press it gently into place. Follow the packaging directions for wear time and removal.',
+    },
+  ],
+  'peptide-lip-boost': [
+    {
+      title: 'About the product',
+      content: 'A rich lip mask designed to give lips a more conditioned and comfortable feel. Its treatment-focused format makes it a useful addition to an evening routine or whenever you want a more intensive lip-care step.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a generous layer directly to clean lips. Wear it as part of your nighttime routine or use a smaller amount throughout the day whenever your lips need additional moisture.',
+    },
+  ],
+  'the-refresh-set': [
+    {
+      title: 'The set',
+      content: 'A collection of three hydrating skincare essentials brought together for a streamlined daily routine. The combination makes it easier to build a consistent sequence of skincare steps without having to select each product separately.',
+    },
+    {
+      title: 'How to use',
+      content: 'Begin with the lightest product and work toward richer textures. Follow the individual directions for each item and finish your morning routine with sunscreen.',
+    },
+  ],
+  'the-rhode-kit': [
+    {
+      title: 'The set',
+      content: 'Four everyday skincare essentials collected into one convenient kit. Designed around a simple routine, the selection brings together different skincare steps that can be used together or incorporated into an existing routine.',
+    },
+    {
+      title: 'How to use',
+      content: 'Use the products in order of texture, beginning with lighter formulas and finishing with richer moisturizing products. Follow each product’s individual instructions and adjust the routine to suit your preferences.',
+    },
+  ],
+  'highlight-milk': [
+    {
+      title: 'About the product',
+      content: 'A multipurpose luminizer designed to add a luminous finish to the complexion. Its different shade options make it easy to explore a range of looks, from a subtle highlight to a more noticeable glow.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a small amount to the high points of the face, such as the cheekbones, brow bones, or bridge of the nose. Blend gently with your fingertips and build gradually until you reach your preferred finish.',
+    },
+  ],
+  'barrier-restore-cream': [
+    {
+      title: 'About the product',
+      content: 'A daily moisturizer designed to provide a comfortable final layer in your skincare routine. Its creamy format makes it easy to distribute across the face, leaving skin feeling moisturized and ready for the next part of your day.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply evenly to clean skin after your serum or essence. Gently massage across the face and neck until absorbed. Use morning and evening, and follow your morning routine with sunscreen.',
+    },
+  ],
+  'the-spotwear-trio': [
+    {
+      title: 'The set',
+      content: 'A three-piece collection of Spotwear patches that lets you choose your preferred shapes. It offers a convenient way to keep different patch styles together so you can select the one that best fits the area you want to cover.',
+    },
+    {
+      title: 'How to use',
+      content: 'Choose a patch from the set and apply it to clean, dry skin. Press gently around the edges to help it stay in place. Follow the individual product directions for wear time and removal.',
+    },
+  ],
+  'pineapple-refresh': [
+    {
+      title: 'About the product',
+      content: 'A daily facial cleanser designed to be the starting point of a skincare routine. Its cleanser format makes it suitable for a simple morning or evening cleansing step before applying your other skincare products.',
+    },
+    {
+      title: 'How to use',
+      content: 'Wet your face with lukewarm water and apply the cleanser according to the packaging directions. Gently massage over the face, avoiding the eye area, and rinse thoroughly before continuing with your routine.',
+    },
+  ],
+  'the-barrier-set': [
+    {
+      title: 'The set',
+      content: 'A three-product skincare collection focused on moisturizing and everyday skin comfort. The products are brought together to create a simple routine with different textures and steps that complement one another.',
+    },
+    {
+      title: 'How to use',
+      content: 'Begin with the lighter skincare formulas and follow with the richer moisturizing products. Use each product according to its individual instructions and finish your morning routine with sunscreen.',
+    },
+  ],
+  'the-lip-boost-set': [
+    {
+      title: 'The set',
+      content: 'A lip-care collection bringing together peptide lip treatments in a convenient set. It is designed for anyone who enjoys keeping lip-care essentials close at hand and incorporating them into both daytime and nighttime routines.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply the lip treatment directly whenever needed. Use a comfortable layer during the day or apply a more generous amount as part of your evening routine.',
+    },
+  ],
+  'the-travel-set': [
+    {
+      title: 'The set',
+      content: 'A collection of six travel-friendly essentials designed to make your skincare routine easier to take along. The compact selection brings together different product types in one convenient kit for everyday use and travel.',
+    },
+    {
+      title: 'How to use',
+      content: 'Incorporate the products into your usual routine, following the directions for each individual item. Keep the products organized together so your skincare essentials are easy to access while travelling.',
+    },
+  ],
+  'pocket-blush': [
+    {
+      title: 'About the product',
+      content: 'A creamy, buildable color product designed for both lips and cheeks. Its compact format makes it easy to carry around, while the range of shades offers options for creating soft everyday color or a more noticeable finish.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a small amount to the cheeks and blend with your fingertips. Build the color gradually until you reach your preferred intensity. It can also be applied to the lips for a coordinated look.',
+    },
+  ],
+  'peptide-lip-shape': [
+    {
+      title: 'About the product',
+      content: 'A lip liner and treatment designed to define the shape of the lips while fitting naturally into a makeup routine. The range of shades offers different options for creating subtle definition or a more structured lip look.',
+    },
+    {
+      title: 'How to use',
+      content: 'Trace along the natural lip line, starting at the center and working outward. Blend slightly inward for a softer look or use it to define the edges before applying your preferred lip product.',
+    },
+  ],
+  'pocket-bronze': [
+    {
+      title: 'About the product',
+      content: 'A creamy bronzer designed to add warmth and dimension to the complexion. Its buildable format allows you to create a subtle sun-warmed effect or gradually develop more definition using your preferred shade.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a small amount to areas where you naturally want warmth and dimension, such as the cheeks and forehead. Blend with your fingertips or a makeup brush and build gradually.',
+    },
+  ],
+  'peptide-lip-tint': [
+    {
+      title: 'About the product',
+      content: 'A tinted lip treatment that combines a wash of color with a comfortable lip-care step. Available in a selection of shades and scent options, it offers an easy way to add color without making your routine complicated.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply directly to clean lips and spread evenly. Add another layer to build the color intensity or wear a single layer for a softer finish. Reapply whenever desired.',
+    },
+  ],
+  'pocket-pearl': [
+    {
+      title: 'About the product',
+      content: 'A creamy highlighter designed to add a soft, luminous finish to the skin. Its compact format makes it convenient for quick application, while its buildable texture allows you to control how subtle or noticeable the glow appears.',
+    },
+    {
+      title: 'How to use',
+      content: 'Dab a small amount onto the high points of your face, including the cheekbones and brow bones. Blend gently with your fingertips and layer gradually to achieve your preferred level of luminosity.',
+    },
+  ],
+  'pocket-plush': [
+    {
+      title: 'About the product',
+      content: 'A creamy blush designed to add buildable color to the cheeks. Its compact format makes it easy to carry and apply throughout the day, with the option to create anything from a subtle flush to a more expressive color look.',
+    },
+    {
+      title: 'How to use',
+      content: 'Apply a small amount to the apples of your cheeks and blend outward. Build the color in light layers until you achieve your preferred intensity. Blend the edges for a seamless finish.',
+    },
+  ],
+}
+
+const shippingDetails = {
+  title: 'Shipping & returns',
+  content: 'Orders are processed according to the store’s current fulfillment schedule. Shipping availability, delivery estimates, and applicable charges are confirmed at checkout. For returns, items must meet the store’s return conditions and be submitted within the stated return period. Please refer to the store’s shipping and returns policy for complete information.',
+}
+
+const productRows = await db.select().from(products)
+
+const accordionRows = productRows.flatMap((product) => {
+  const sections = accordionContent[product.slug]
+
+  if (!sections) return []
+
+  return [...sections, shippingDetails].map((section, index) => ({
+    productId: product.id,
+    title: section.title,
+    content: section.content,
+    position: index,
+  }))
+})
+
+await db.delete(productDetails)
+
+if (accordionRows.length > 0) {
+  await db.insert(productDetails).values(accordionRows)
+}
 
 
 

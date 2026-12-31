@@ -20,16 +20,16 @@ export default function ProductVariants({ variants,selectedVariant,
             {variants
            .filter((val) => val.shadeName).map((val,i) => (
               <li
-                key={color}
+                key={val.id}
                 className={`rounded-full border p-0.5 ${
                   i === 8 ? "border-current" : "border-transparent"
                 }`}
               >
                 <span
                   role="img"
-                  aria-label={`Shade ${i + 1}`}
+                   aria-label={val.shadeName}
                   className="block size-8 rounded-full"
-                  style={{ background: color }}
+                  style={{ background: val.shadeColor }}
                 />
               </li>
             ))}

@@ -10,7 +10,7 @@ const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 export default function ProductInfo({ product }) {
 
 
-  const {name,description,tagline,badge,variants,
+  const {name,description,tagline,badge,variants,details
   } = product //destructuring product obj
   const [selectedVariant, setSelectedVariant] = useState(variants[0])
 
@@ -58,7 +58,7 @@ export default function ProductInfo({ product }) {
 
       {/* <ProductRoutine routine={routine} /> */}
 
-      {/* <ProductAccordion sections={sections} /> */}
+     {details?.length > 0 && <ProductAccordion sections={details} />}
     </div>
   );
 }
