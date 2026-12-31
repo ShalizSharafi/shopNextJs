@@ -1,23 +1,7 @@
 
-import { ChevronDown } from "lucide-react";
+import Choice from "./Choice";
 
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
-
-function Choice({ label, options }) {
-  return (
-    <span className="relative inline-flex max-w-full items-center border-b border-current">
-      <select aria-label={label} className="max-w-full appearance-none truncate bg-transparent pr-5">
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 size-4"
-      />
-    </span>
-  );
-}
 
 export default function ProductRoutine({ routine }) {
   return (

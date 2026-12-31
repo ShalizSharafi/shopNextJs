@@ -7,8 +7,14 @@ import MobileProgressBar from "./MobileProgressBar";
 
 
 
-export default function ProductGallery({ slides }) {
+export default function ProductGallery() {
   const [active, setActive] = useState(0);
+  const slides = [
+  { label: "Model", tone: "#a9745c" },
+  { label: "Second model", tone: "#4a342c" },
+  { label: "Product video", tone: "#b9a99a", video: true },
+  { label: "Product", tone: "#8d8884" },
+]
 
   return (
     // Desktop: clipped at the panel's far edge, so incoming slides pass behind the panel

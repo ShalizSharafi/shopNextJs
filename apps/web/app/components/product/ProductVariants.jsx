@@ -1,31 +1,12 @@
 
-import { ChevronDown } from "lucide-react";
-
+import Choice from "./Choice";
 const rule = "border-[#c9c7c3]";
 
-function Choice({ label, options }) {
-  return (
-    <span className="relative inline-flex max-w-full items-center border-b border-current">
-      <select
-        aria-label={label}
-        className="max-w-full appearance-none truncate bg-transparent pr-5"
-      >
-        {options.map((option) => (
-          <option key={option}>{option}</option>
-        ))}
-      </select>
-      <ChevronDown
-        aria-hidden="true"
-        className="pointer-events-none absolute right-0 size-4"
-      />
-    </span>
-  );
-}
-
-export default function ProductVariants({ shades, sizes }) {
+export default function ProductVariants({ variants,selectedVariant,
+  onVariantChange, }) {
   return (
     <div>
-      {shades && (
+      {variants.some((val) => val.shadeName)  && (
         <div className={`mt-6 border-t pt-6 ${rule}`}>
           <div className="flex flex-wrap items-center gap-x-2">
             Color:{" "}
@@ -36,7 +17,8 @@ export default function ProductVariants({ shades, sizes }) {
           </div>
 
           <ul className="mt-4 flex flex-wrap gap-3">
-            {shades.map((color, i) => (
+            {variants
+           .filter((val) => val.shadeName).map((val,i) => (
               <li
                 key={color}
                 className={`rounded-full border p-0.5 ${
@@ -55,24 +37,25 @@ export default function ProductVariants({ shades, sizes }) {
         </div>
       )}
 
-      {sizes && (
+      {variants.some((val) => val.size) && (
         <fieldset className="mt-5">
           <legend>Select Size:</legend>
 
           <div className="mt-3 flex flex-wrap gap-2">
-            {sizes.map(([label, note], i) => (
+            {variants.map((val, i) => (
               <label
-                key={label}
+                key={val.id}
                 className="cursor-pointer rounded-full border border-current px-5 py-1.5 text-center text-sm leading-tight has-[:checked]:bg-white"
               >
                 <input
                   type="radio"
                   name="size"
-                  defaultChecked={i === 0}
+                 value={val.id}
+                 checked={selectedVariant?.id === val.id}
+                 onChange={() => onVariantChange(val)}
                   className="sr-only"
                 />
-                <strong className="block">{label}</strong>
-                {note}
+                <strong className="block">{val.size}</strong>
               </label>
             ))}
           </div>
@@ -81,3 +64,30 @@ export default function ProductVariants({ shades, sizes }) {
     </div>
   );
 }
+
+// export default function ProductVariants({ variants, selectedVariant, onVariantChange }) {
+//   return (
+//     <fieldset className="mt-5">
+//       <legend>Select Size:</legend>
+
+//       <div className="mt-3 flex flex-wrap gap-2">
+//         {variants.map((variant) => (
+//           <label
+//             key={variant.id}
+//             className="cursor-pointer rounded-full border border-current px-5 py-1.5 text-center text-sm leading-tight has-[:checked]:bg-white"
+//           >
+//             <input
+//               type="radio"
+//               name="size"
+//               value={variant.id}
+//               checked={selectedVariant?.id === variant.id}
+//               onChange={() => onVariantChange(variant)}
+//               className="sr-only"
+//             />
+//             <strong className="block">{variant.size}</strong>
+//           </label>
+//         ))}
+//       </div>
+//     </fieldset>
+//   );
+// }

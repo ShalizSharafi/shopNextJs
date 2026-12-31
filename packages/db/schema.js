@@ -92,6 +92,16 @@ export const productImages = pgTable('product_images', {
   position: integer('position').notNull().default(0),
 })
 
+export const productDetails = pgTable('product_details', {
+  id: serial('id').primaryKey(),
+  productId: integer('product_id')
+    .notNull()
+    .references(() => products.id),
+  title: varchar('title', { length: 100 }).notNull(),
+  content: text('content').notNull(),
+  position: integer('position').notNull().default(0),
+})
+
 export const collections = pgTable('collections', {
   id: serial('id').primaryKey(),
   slug: varchar('slug', { length: 255 }).notNull().unique(),
