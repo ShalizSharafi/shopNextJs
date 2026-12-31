@@ -44,7 +44,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
 
       {/* Makes the card clickable */}
       <Link
-        href={`/shop/${slug}`}
+        href={`/shop/product/${slug}`}
         aria-label={name}
         className="absolute inset-0 z-10 rounded-[10px]"
       />

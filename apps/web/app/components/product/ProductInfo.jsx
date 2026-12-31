@@ -7,19 +7,8 @@ import ProductAccordion from "./ProductAccordion";
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 
 export default function ProductInfo({ product }) {
-  const {
-    name,
-    subtitle,
-    description,
-    price,
-    reviews,
-    award,
-    sizes,
-    size,
-    shades,
-    routine,
-    sections,
-  } = product;
+  const {name,subtitle,description,price,reviews,award,sizes,size,shades,routine,sections,
+  } = product; //destructuring product obj
 
   return (
     <div className="relative z-10 min-w-0 rounded-xl bg-[#f1f0ec] px-3 py-6 lg:px-[clamp(1.25rem,2.5vw,3rem)] lg:py-8">

@@ -1,13 +1,7 @@
 import ProductGallery from "@/app/components/product/ProductGallery";
 import ProductInfo from "@/app/components/product/ProductInfo";
 
-// UI placeholders only. Replace with real data later.
-const slides = [
-  { label: "Model", tone: "#a9745c" },
-  { label: "Second model", tone: "#4a342c" },
-  { label: "Product video", tone: "#b9a99a", video: true },
-  { label: "Product", tone: "#8d8884" },
-];
+
 
 const skincare = {
   name: "glazing milk",
