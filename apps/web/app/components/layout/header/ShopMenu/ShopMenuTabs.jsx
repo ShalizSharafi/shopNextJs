@@ -23,7 +23,7 @@ export default function ShopMenuTabs({ activeTab, setActiveTab }) {
             {/* */}
             {isClickable ? (
               <Link 
-              href={`/shop/${categorySlug[tab]}`}
+              href={`/shop/category/${categorySlug[tab]}`}
               onClick={()=>setActiveTab(tab)}
               className={`block border-b pb-2 cursor-pointer font-bold uppercase tracking-wide ${
                   activeTab === tab

@@ -1,11 +1,11 @@
 import Image from "next/image"
 import Link from "next/link"
 
-export default function ShopMenuProductCard({name, tagline, badge, image, secondaryImage}) {
+export default function ShopMenuProductCard({name, tagline, badge, image, secondaryImage, slug}) {
   return (
     <li>
       <Link
-        href="/shop"
+        href={`/shop/product/${slug}`}
         className="relative group flex h-[277px] flex-col rounded-md bg-white p-[21px]"
       >
         {badge && (

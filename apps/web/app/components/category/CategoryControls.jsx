@@ -24,7 +24,7 @@ export default function CategoryControls({
   {Object.entries(categorySlug).map(([label, slug]) => (
     <Button
       key={slug}
-      href={`/shop/${slug}`}
+      href={`/shop/category/${slug}`}
       label={label}
       borderBg="border-[#67645f]"
       hoverBg="hover:bg-[#67645f]"

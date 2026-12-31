@@ -100,7 +100,7 @@ export default function ShopMenu({setMobileMenuOpen}) {
       
         <div className="mt-8 flex justify-center">
   <Button
-    href={`/shop/${categorySlug[activeTab] ?? "award-winners"}`}
+    href={`/shop/category/${categorySlug[activeTab] ?? "award-winners"}`}
     label={`shop ${activeTab}`}
   />
       </div>

@@ -36,11 +36,11 @@ export default function MobileShopMenu({ products,setMobileMenuOpen,activeTab,
 
       <div className="mx-auto mt-[31px] max-w-[1044px] px-4">
         <ul className="flex flex-col gap-2.5">
-          {products.map(({ name, tagline, badge, image }) => (
+          {products.map(({slug ,name, tagline, badge, image }) => (
             <li key={name}>
               <Link
                onClick={()=>setMobileMenuOpen(false)}
-                href="/shop"
+                href={`/shop/product/${slug}`}
                 className="relative flex h-[84px] items-center rounded-lg bg-white"
               >
                 {badge && (
