@@ -195,4 +195,19 @@ Dynamic product category pages built with Next.js and React Query.
 - Dedicated Award Winners collection.
 - Loading and error states.
 - Responsive product grid.
+## Product Page
+
+A dynamic product detail page inspired by Rhode Skin, built with **Next.js** and **Tailwind CSS**.
+
+### Features
+- Dynamic product pages using URL slugs.
+- Product image gallery.
+- Variant and shade selection.
+- Dynamic price updates based on the selected variant.
+- Product information and accordion sections.
+- Product data fetched through API routes using **TanStack Query**.
+- Product variants and pricing managed with **PostgreSQL** and **Drizzle ORM**.
+
+### Tech Stack
+Next.js · React · Tailwind CSS · TanStack Query · PostgreSQL · Drizzle ORM
 
