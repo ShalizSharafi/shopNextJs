@@ -80,7 +80,7 @@ export default function ProductInfo({ product }) {
       <button
       onClick={handleAddToBag}
       type="button"
-     className={`${pill} mt-5 cursor-pointer bg-white`}>
+    className={`${pill} mt-5 cursor-pointer bg-white text-[#67645f] transition-colors duration-400 hover:scale-95 hover:bg-[#67645f] hover:text-white`}>
         Buy {name} - <strong> €{selectedPrice ? (selectedPrice.amount / 100).toFixed(2) : "--"}</strong>
       </button>
 

@@ -94,7 +94,7 @@ const totalItems = items.reduce(
               </button>
             </li>
             <li>
-                <span className={linkClass}>Account</span>
+                <span className={`${linkClass} cursor-not-allowed`}>Account</span>
             </li>
             <li>
               <button

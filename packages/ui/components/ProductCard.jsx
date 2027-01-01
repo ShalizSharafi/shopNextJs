@@ -133,7 +133,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
   })
 }
       type="button"
-      className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer pointer-events-auto hover:scale-95 duration-400"
+      className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer pointer-events-auto hover:scale-95 duration-400 text-[#67645f] hover:bg-[#67645f] hover:text-white"
     >
       <span>Add to Bag</span>
     </button>
