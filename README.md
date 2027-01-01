@@ -300,5 +300,5 @@ Implemented **Redux Toolkit** to manage shopping bag interactions across differe
 
 ### Tech Stack
 
-Next.js · React · JavaScript (JSX) · Tailwind CSS · TanStack Query · Redux Toolkit · Redux Persist · PostgreSQL · Drizzle ORM · Neon · Cloudinary · Material UI (MUI)
+Next.js · React · JavaScript (JSX) · Tailwind CSS · TanStack Query · Redux Toolkit · Redux Persist · PostgreSQL · Drizzle ORM · Neon · Cloudinary · Material UI (MUI).
 
