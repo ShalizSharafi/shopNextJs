@@ -1,3 +1,14 @@
+# Rhode Skin — Full-Stack E-Commerce Store
+
+A **full-stack e-commerce recreation of Rhode Skin**, built to practice and demonstrate modern web development across both the frontend and backend.
+
+The project recreates the core shopping experience of a modern beauty storefront, including a responsive homepage, dynamic category pages, product detail pages, product variants, API-driven data, and a persistent shopping bag.
+
+The frontend is built with **Next.js and React**, while the backend uses **Next.js Route Handlers, Node.js, PostgreSQL, and Drizzle ORM**. Product data, variants, pricing, inventory, categories, and collections are stored in a relational database and exposed through custom API endpoints.
+
+The project also implements **Redux Toolkit** for global shopping bag state, **Redux Persist** for cart persistence, and **TanStack Query** for server-state management and data fetching. Product and bag interactions are supported by responsive UI, loading states, animations, and custom notifications.
+
+This project was built as a learning-focused full-stack application to gain practical experience with **frontend development, backend APIs, relational databases, state management, data validation, monorepo architecture, and modern development tooling**.
 
 ## Tools & Technologies
 
