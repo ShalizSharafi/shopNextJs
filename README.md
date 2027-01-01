@@ -1,3 +1,40 @@
+
+## Tools & Technologies
+
+| Tool / Technology | Purpose |
+|---|---|
+| **Next.js** | Full-stack React framework for the web application, routing, server-side functionality, and API Route Handlers |
+| **React** | Building the application's UI and reusable components |
+| **JavaScript (JSX)** | Primary programming language for the web application |
+| **Node.js** | JavaScript runtime used for server-side code, API functionality, database scripts, and development tooling |
+| **Tailwind CSS** | Utility-first styling and responsive UI development |
+| **shadcn/ui** | Reusable UI components and interface foundations |
+| **Material UI (MUI)** | Loading skeletons, Snackbar, and Alert components |
+| **Motion** | Animations and transitions throughout the interface |
+| **Lucide React** | Icons used throughout the application |
+| **TanStack Query** | Client-side data fetching, caching, and server-state management |
+| **Redux Toolkit** | Global shopping bag/cart state management |
+| **Redux Persist** | Persisting shopping bag state in browser local storage |
+| **Redux Middleware** | Triggering product add/remove notifications based on Redux actions |
+| **Neon PostgreSQL** | Hosted PostgreSQL database |
+| **PostgreSQL** | Relational database for products, variants, pricing, inventory, categories, collections, and other application data |
+| **Drizzle ORM** | Database schema definition, queries, joins, and database interaction |
+| **Drizzle Kit** | Database migration generation and management |
+| **Postgres.js** | PostgreSQL client used for database connections and seed scripts |
+| **Cloudinary** | Product image storage, optimization, and CDN delivery |
+| **Zod** | Runtime validation for API inputs and application data |
+| **next-swagger-doc** | OpenAPI documentation generation for API routes |
+| **Swagger UI React** | Interactive API documentation and testing interface |
+| **dotenv** | Loading environment variables for database and external services |
+| **pnpm** | Package manager and workspace dependency management |
+| **pnpm Workspaces** | Managing the monorepo and shared packages |
+| **Turborepo** | Monorepo task orchestration and build management |
+| **ESLint** | JavaScript and React code linting |
+| **Prettier** | Code formatting |
+| **Husky** | Git hooks for automated development checks |
+| **lint-staged** | Running checks only on staged files before commits |
+| **GitHub Actions** | Continuous integration for automated linting and builds |
+| **GitHub** | Source control and repository hosting |
 # — Project Setup
 
 The foundation of the Rhode shop project was created as a **JavaScript monorepo**.
