@@ -1,13 +1,35 @@
 'use client'
-import ProductRoutine from "./ProductRoutine";
 import ProductVariants from "./ProductVariants";
 import ProductAccordion from "./ProductAccordion";
 import AfterPay from "./AfterPay";
 import { useState } from "react";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { addToCart } from "@/lib/store/cartSlice";
 
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 
 export default function ProductInfo({ product }) {
+
+  const dispatch = useDispatch()
+  const items = useSelector((state)=>state.bag.items)
+  console.log('items:', items)
+  const handleAddToBag = ()=>{
+    if (!selectedVariant || !selectedPrice) return
+
+    dispatch(
+      addToCart({
+      productId: product.id,
+      variantId: selectedVariant.id,
+      name,
+      size: selectedVariant.size,
+      shadeName: selectedVariant.shadeName,
+      scent: selectedVariant.scent,
+      price: selectedPrice.amount,
+      currency: selectedPrice.currency,
+      })
+    )
+  }
 
 
   const {name,description,tagline,badge,variants,details
@@ -50,7 +72,9 @@ export default function ProductInfo({ product }) {
 
       <ProductVariants variants={variants}   onVariantChange={setSelectedVariant} selectedVariant={selectedVariant} />
 
-      <button type="button" className={`${pill} mt-5 bg-white`}>
+      <button
+      onClick={handleAddToBag}
+      type="button" className={`${pill} mt-5 cursor-pointer bg-white`}>
         Buy {name} - <strong> €{selectedPrice ? (selectedPrice.amount / 100).toFixed(2) : "--"}</strong>
       </button>
 

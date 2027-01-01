@@ -3,7 +3,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { Provider } from 'react-redux'
 import { useState } from 'react'
-import { store } from '@/lib/store'
+import { store } from '@/lib/store/store'
 
 export default function Providers({ children }) {
   const [queryClient] = useState(() => new QueryClient())
