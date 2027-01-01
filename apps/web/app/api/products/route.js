@@ -14,6 +14,27 @@ const getProductImage = (imageIndex) => sql`(
   LIMIT 1 OFFSET ${imageIndex}
 )`
 
+const getDefaultVariant = (column) => sql`(
+  SELECT ${column}
+  FROM ${productVariants}
+  WHERE ${productVariants.productId} = ${products.id}
+    AND ${productVariants.isActive} = true
+  ORDER BY ${productVariants.id} ASC
+  LIMIT 1
+)`
+
+const getDefaultVariantPrice = sql`(
+  SELECT ${variantPrices.amount}
+  FROM ${productVariants}
+  INNER JOIN ${variantPrices}
+    ON ${productVariants.id} = ${variantPrices.variantId}
+  WHERE ${productVariants.productId} = ${products.id}
+    AND ${productVariants.isActive} = true
+    AND ${variantPrices.currency} = 'EUR'
+  ORDER BY ${productVariants.id} ASC
+  LIMIT 1
+)`
+
 /**
  * @swagger
  * /api/products:
@@ -103,6 +124,8 @@ export async function GET(request){
 image: getProductImage(0),
 secondaryImage: getProductImage(1),
 price: min(variantPrices.amount),
+variantId: getDefaultVariant(productVariants.id),
+variantPrice: getDefaultVariantPrice,
        }).from(products).innerJoin(
               productCategories,
               eq(products.id,productCategories.productId)
@@ -166,6 +189,8 @@ countQuery = db
               price: min(variantPrices.amount),
               image: getProductImage(0),
 secondaryImage: getProductImage(1),
+variantId: getDefaultVariant(productVariants.id),
+variantPrice: getDefaultVariantPrice,
        }).from(products).innerJoin(
               productVariants,
               eq(products.id, productVariants.productId)

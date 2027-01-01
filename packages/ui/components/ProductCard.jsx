@@ -4,13 +4,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
-import { Card, CardContent, CardFooter } from "./Card";
+import { Card, CardContent, CardFooter } from "./Card"
+import { useDispatch } from "react-redux";
+
 
 const imageClass =
   "object-cover transition-opacity duration-500 ease-in-out motion-reduce:transition-none";
-  
-export default function ProductCard({slug,name,tagline,badge,price,image,secondaryImage,rating,reviewCount,cta,className = "",
+export default function ProductCard({slug,name,tagline,badge,price,image,secondaryImage,rating,id,reviewCount,variantId,variantPrice,className = "",
 }) {
+  const dispatch = useDispatch();
   return (
     <Card
       className={`group relative flex aspect-[386/468] w-full min-w-0 flex-col justify-between overflow-hidden rounded-[10px] !gap-0 !bg-[#f5f5f5] !py-0 !ring-0 font-[Helvetica,Arial,sans-serif] text-[#67645f] ${className}`}
@@ -113,18 +115,30 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
       </CardContent>
 
       {/* Optional CTA */}
-      {cta && (
-        <CardFooter className="relative z-20 !border-0 !bg-transparent !p-0 !px-[11px] !pb-[14px]">
-          <Link
-            href={cta.href}
-            className="flex min-h-11 w-full items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase sm:text-base"
-          >
-            <span>
-              {cta.label} - <strong>{cta.price}</strong>
-            </span>
-          </Link>
-        </CardFooter>
-      )}
+      {/* Add to Bag CTA */}
+
+  <CardFooter className="relative  z-20 !border-0 !bg-transparent !p-0 !px-[11px] !pb-[14px]">
+    <button
+    onClick={() =>
+  dispatch({
+    type: "cart/addToCart",
+    payload: {
+      productId: id,
+      variantId,
+      name,
+      price: variantPrice,
+      currency: "EUR",
+      image,
+    },
+  })
+}
+      type="button"
+      className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer hover:scale-95 duration-400"
+    >
+      <span>Add to Bag</span>
+    </button>
+  </CardFooter>
+
     </Card>
   );
 }
