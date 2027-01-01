@@ -8,6 +8,7 @@ import { getCategoryProducts } from "@/lib/api/getCategoryProducts";
 import { getCollectionProducts } from "@/lib/api/getCollectionProducts";
 import RevealSection from "@rhode-shop/ui/components/RevealSection";
 import Pagination from "./Pagination";
+import CategorySkeleton from "./CategorySkeleton";
 
 const CATEGORY_HERO =
   "https://res.cloudinary.com/iwrg4tym/image/upload/v1798634922/rhode-shop/promos/category-hero.jpg";
@@ -67,7 +68,7 @@ const totalPages = data?.totalPages ?? 0;
       <CategoryControls category={category} sortBy={sortBy} onSortChange={setSortBy}/>
 
       {isLoading ? (
-        <p className="px-3 lg:px-7  py-10">Loading products...</p>
+        <CategorySkeleton />
       ) : isError ? (
        <p>Couldn&apos;t load products.</p>
       ) : (
