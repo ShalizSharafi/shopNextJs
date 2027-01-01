@@ -29,7 +29,7 @@ export default function ProductInfo({ product }) {
         )}
       </div>
 
-      <div className="mt-4 flex flex-col gap-2 sm:flex-row sm:justify-between">
+      <div className="mt-2.5 flex flex-col gap-2 sm:flex-row sm:justify-between">
         <h2 className="font-bold uppercase">{tagline}</h2>
 
         {/* <p className="text-sm" aria-label={`${reviews} reviews`}>
