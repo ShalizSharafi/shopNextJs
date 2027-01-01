@@ -1,11 +1,26 @@
+'use client';
+
+import { useSelector } from "react-redux";
+
 const solid = "rounded-full bg-[#67645f] uppercase text-white";
 
 export default function BagSummary() {
+       const items = useSelector((state) => state.cart.items);
+
+        const subtotal = items.reduce(
+        (total, item) => total + item.price * item.quantity,
+         0
+        );
+
+        const formattedSubtotal = new Intl.NumberFormat("en-IE", {
+  style: "currency",
+  currency: items[0]?.currency || "EUR",
+}).format(subtotal / 100);
   return(
         <section aria-label="Order summary" className="pt-5">
       <div className="flex justify-between text-lg">
         <span>subtotal</span>
-        <strong>$0.00</strong>
+        <strong>{formattedSubtotal}</strong>
       </div>
       <p className="mt-3 text-xs">*shipping, taxes, and discounts calculated at checkout.</p>
 
