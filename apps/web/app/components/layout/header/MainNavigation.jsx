@@ -73,14 +73,19 @@ const totalItems = items.reduce(
             {/* <Link href="/account" aria-label="Account" className={iconClass}>
               <User aria-hidden="true" className="size-5" />
             </Link> */}
-           <button
+          <button
   type="button"
   onClick={() => setBagOpen(true)}
   aria-label={`Shopping bag, ${totalItems} items`}
-  className={iconClass}
+  className={`${iconClass} relative`}
 >
   <ShoppingBag aria-hidden="true" className="size-5" />
-  <span className="text-xs">{totalItems}</span>
+
+  {totalItems > 0 && (
+    <span className="absolute right-0.5 top-0 flex size-4 items-center justify-center rounded-full bg-[#67645f] text-[9px] font-bold leading-none text-white">
+      {totalItems}
+    </span>
+  )}
 </button>
           </div>
 
@@ -97,14 +102,23 @@ const totalItems = items.reduce(
                 <span className={`${linkClass} cursor-not-allowed`}>Account</span>
             </li>
             <li>
-              <button
-  type="button"
-  onClick={() => setBagOpen(true)}
-  className={linkClass}
->
-  Cart ({totalItems})
-</button>
-            </li>
+             
+  <button
+    type="button"
+    onClick={() => setBagOpen(true)}
+    aria-label={`Shopping bag, ${totalItems} items`}
+    className={`${iconClass} relative`}
+  >
+    <ShoppingBag aria-hidden="true" className="size-5" />
+
+    {totalItems > 0 && (
+      <span className="absolute right-0.5 top-0 flex size-4 items-center justify-center rounded-full bg-[#67645f] text-[9px] font-bold leading-none text-white">
+        {totalItems}
+      </span>
+    )}
+  </button>
+</li>
+           
           </ul>
         </div>
   )
