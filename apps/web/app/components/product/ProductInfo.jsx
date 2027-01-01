@@ -6,10 +6,13 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { addToCart } from "@/lib/store/cartSlice";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 
 export default function ProductInfo({ product }) {
+  const router = useRouter
 
   const dispatch = useDispatch()
   const items = useSelector((state)=>state.bag.items)
@@ -74,7 +77,8 @@ export default function ProductInfo({ product }) {
 
       <button
       onClick={handleAddToBag}
-      type="button" className={`${pill} mt-5 cursor-pointer bg-white`}>
+      type="button"
+     className={`${pill} mt-5 cursor-pointer bg-white`}>
         Buy {name} - <strong> €{selectedPrice ? (selectedPrice.amount / 100).toFixed(2) : "--"}</strong>
       </button>
 
