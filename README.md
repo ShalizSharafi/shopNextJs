@@ -211,3 +211,39 @@ A dynamic product detail page inspired by Rhode Skin, built with **Next.js** and
 ### Tech Stack
 Next.js · React · Tailwind CSS · TanStack Query · PostgreSQL · Drizzle ORM
 
+## Product Page
+
+Dynamic product detail pages inspired by Rhode Skin, built with **Next.js**, **React**, and **Tailwind CSS**.
+
+### Features
+
+- **Dynamic Routing:** Product pages generated using URL slugs.
+- **Product Image Gallery:** Interactive product image gallery with variant-specific images.
+- **Variant Selection:** Interactive size, shade, and scent selection.
+- **Dynamic Pricing:** Product prices update based on the selected variant.
+- **Product Information:** Dedicated product descriptions and accordion sections.
+- **Data Fetching:** Product data retrieved through API routes using **TanStack Query**.
+- **Loading States:** Skeleton loading UI while product data is being fetched.
+- **Add to Bag:** Add products with their selected variants to the shopping bag.
+- **Shopping Bag:** Custom responsive shopping bag drawer displaying selected products and their details.
+- **Quantity Management:** Increase or decrease item quantities and remove products from the bag.
+- **Dynamic Subtotal:** Shopping bag subtotal updates automatically when items or quantities change.
+- **Cart State Management:** **Redux Toolkit** manages shopping bag state across the application.
+- **Persistent Cart:** **Redux Persist** stores shopping bag data in local storage, preserving items after page refreshes.
+- **Header Cart Indicator:** Displays the current total item quantity and updates automatically.
+- **Notifications:** Custom-styled notifications for adding and removing products, managed through Redux middleware.
+
+### State Management
+
+Implemented **Redux Toolkit** to manage shopping bag interactions across different components.
+
+- Created a dedicated cart slice with actions for adding, removing, and updating products.
+- Used variant IDs to distinguish between different product variants.
+- Integrated Redux with the product cards, product detail pages, header, and shopping bag.
+- Configured **Redux Persist** to maintain cart state across browser refreshes.
+- Implemented notification middleware to trigger feedback when products are added or removed.
+
+### Tech Stack
+
+Next.js · React · JavaScript (JSX) · Tailwind CSS · TanStack Query · Redux Toolkit · Redux Persist · PostgreSQL · Drizzle ORM · Neon · Cloudinary · Material UI (MUI)
+
