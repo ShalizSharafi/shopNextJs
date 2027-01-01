@@ -1,12 +1,12 @@
 'use client'
 import React from 'react'
-import { Menu, Search, ShoppingBag, User } from "lucide-react";
+import { Menu, Search, ShoppingBag } from "lucide-react";
 import Link from 'next/link';
 
 const navLinks = [
   { label: "Shop", href: "/" },
-  { label: "About", href: "/about" },
-  { label: "Features", href: "/features" },
+  { label: "About" },
+  { label: "Features" },
 ];
 
 const linkClass = "underline-offset-4";
@@ -31,7 +31,7 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
               <ul className="flex gap-11">
                 {navLinks.map(({ label, href }) => (
                   <li key={label}>
-                    <Link href={href}
+                   { label === 'Shop' ? (<Link href={href}
                      className={linkClass}
                      onMouseEnter={()=>{
                       if(label === 'Shop'){
@@ -40,7 +40,9 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
                      }}
                      >
                       {label}
-                    </Link>
+                    </Link>):(
+                       <span className={linkClass}>{label}</span>
+                    )}
                   </li>
                 ))}
               </ul>
@@ -61,9 +63,9 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
             type="button" aria-label="Search" className={iconClass}>
               <Search aria-hidden="true" className="size-5" />
             </button>
-            <Link href="/account" aria-label="Account" className={iconClass}>
+            {/* <Link href="/account" aria-label="Account" className={iconClass}>
               <User aria-hidden="true" className="size-5" />
-            </Link>
+            </Link> */}
             <Link href="/cart" aria-label="Cart, 0 items" className={iconClass}>
               <ShoppingBag aria-hidden="true" className="size-5" />
             </Link>
@@ -74,14 +76,12 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
             <li>
               <button 
               onClick={()=>setSearchOpen(true)}
-              type="button" className={`font-bold uppercase tracking-wide ${linkClass}`}>
+              type="button" className={`font-bold cursor-pointer uppercase tracking-wide ${linkClass}`}>
                 Search
               </button>
             </li>
             <li>
-              <Link href="/account" className={linkClass}>
-                Account
-              </Link>
+                <span className={linkClass}>Account</span>
             </li>
             <li>
               <Link href="/cart" className={linkClass}>
