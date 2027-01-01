@@ -1,7 +1,23 @@
-import { Minus, Plus } from "lucide-react";
+'use client'
+import {increaseQuantity,decreaseQuantity,removeFromCart,
+} from "@/lib/cartSlice";
+import { useDispatch } from "react-redux";
+import QuantityControl from "./QuantityControl";
 
 
 export default function BagItem({item}) {
+         const dispatch = useDispatch();
+
+  const variant = [
+    item.size,
+    item.shadeName,
+    item.scent,
+  ].filter(Boolean).join(" · ");
+
+  const price = new Intl.NumberFormat("en-IE", {
+    style: "currency",
+    currency: item.currency,
+  }).format(item.price / 100);
   return (
     <li className="grid grid-cols-[14%_1fr_auto] items-start gap-x-[4%] border-b border-dotted border-[#cfcdc9] py-[clamp(1rem,4vh,3rem)]">
       <span
@@ -11,32 +27,21 @@ export default function BagItem({item}) {
 
       <div className="min-w-0">
         <h3 className="text-base font-bold uppercase tracking-wide lg:text-lg">
-          Product name
+         {item.name}
         </h3>
-        <p className="text-sm">Variant</p>
+        <p className="text-sm">{variant}</p>
 
-        <div className="mt-3 inline-flex items-center gap-6 rounded-full border border-current px-2.5 py-2 text-sm">
-          <button
-            type="button"
-            aria-label="Decrease quantity"
-            className="rounded-full bg-[#85827d] p-0.5 text-white"
-          >
-            <Minus aria-hidden="true" className="size-3" strokeWidth={4} />
-          </button>
-
-          <span>0</span>
-
-          <button
-            type="button"
-            aria-label="Increase quantity"
-            className="rounded-full bg-[#85827d] p-0.5 text-white"
-          >
-            <Plus aria-hidden="true" className="size-3" strokeWidth={4} />
-          </button>
-        </div>
+       <QuantityControl variantId={item.variantId} quantity={item.quantity}/>
+        <button
+  type="button"
+  onClick={() => dispatch(removeFromCart(item.variantId))}
+  className="mt-2 text-xs underline"
+>
+  Remove
+</button>
       </div>
 
-      <p className="text-base font-bold lg:text-lg">$0.00</p>
+      <p className="text-base font-bold lg:text-lg">{price}</p>
     </li>
   )
 }

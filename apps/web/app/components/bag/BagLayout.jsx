@@ -4,12 +4,14 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useSelector } from "react-redux";
 
+
 const TRANSITION_MS = 300;
 
 export default function BagLayout({ onClose }) {
   const dialogRef = useRef(null);
   const closeTimer = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
+  
 
   useLayoutEffect(() => {
     const dialog = dialogRef.current;

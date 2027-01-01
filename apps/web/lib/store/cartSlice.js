@@ -57,5 +57,5 @@ removeFromCart: (state, action) => {
   },
 });
 
-export const {addToCart} = cartSlice.actions
+export const {  addToCart,increaseQuantity,decreaseQuantity,removeFromCart,}=cartSlice.actions
 export default cartSlice.reducer
