@@ -19,7 +19,9 @@ export default function ProductInfo({ product }) {
   console.log('items:', items)
   const handleAddToBag = ()=>{
     if (!selectedVariant || !selectedPrice) return
-
+    const selectedImage = product.images.find(
+  (image) => image.variantId === selectedVariant.id
+);
     dispatch(
       addToCart({
       productId: product.id,
@@ -30,6 +32,7 @@ export default function ProductInfo({ product }) {
       scent: selectedVariant.scent,
       price: selectedPrice.amount,
       currency: selectedPrice.currency,
+      image: selectedImage?.url,
       })
     )
   }
@@ -40,6 +43,7 @@ export default function ProductInfo({ product }) {
   const [selectedVariant, setSelectedVariant] = useState(variants[0])
 
   const selectedPrice = selectedVariant?.prices?.find((p)=>p.currency === 'EUR')
+  console.log("Product images:", product.images);
   return (
     <div className="relative z-10 min-w-0 rounded-xl bg-[#f1f0ec] px-3 py-6 lg:px-[clamp(1.25rem,2.5vw,3rem)] lg:py-8">
       <div className="flex items-start justify-between gap-4">

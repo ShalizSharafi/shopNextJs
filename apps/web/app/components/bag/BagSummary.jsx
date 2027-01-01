@@ -5,7 +5,7 @@ import { useSelector } from "react-redux";
 const solid = "rounded-full bg-[#67645f] uppercase text-white";
 
 export default function BagSummary() {
-       const items = useSelector((state) => state.cart.items);
+       const items = useSelector((state) => state.bag.items);
 
         const subtotal = items.reduce(
         (total, item) => total + item.price * item.quantity,

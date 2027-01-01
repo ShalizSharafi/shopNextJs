@@ -47,6 +47,7 @@ export default function BagLayout({ onClose }) {
   const items = useSelector((state)=>state.bag.items)
 
   const totalItems = items.reduce((total,item) => total +item.quantity, 0)
+  console.log("BagLayout items:", items);
 
   return (
     <dialog
@@ -88,13 +89,17 @@ export default function BagLayout({ onClose }) {
           </div>
         </header>
 
-        <ul className="mx-4 max-h-[40%] shrink-0 overflow-y-auto border-t border-dotted border-[#cfcdc9] lg:mx-7">
+       { items.length > 0 ?( <ul className="mx-4 max-h-[40%] shrink-0 overflow-y-auto border-t border-dotted border-[#cfcdc9] lg:mx-7">
           {items.map((val)=>{
               return(
                      <BagItem key={val.variantId} item={val}/>
               )
           })}
-        </ul>
+        </ul>) :(
+               <p className="py-10 text-center text-sm">
+    Your bag is currently empty.
+  </p>
+        )}
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-4 lg:px-5">
           <BagSummary />

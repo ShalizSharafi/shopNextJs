@@ -20,10 +20,11 @@ export default function BagItem({item}) {
   }).format(item.price / 100);
   return (
     <li className="grid grid-cols-[14%_1fr_auto] items-start gap-x-[4%] border-b border-dotted border-[#cfcdc9] py-[clamp(1rem,4vh,3rem)]">
-      <span
-        aria-hidden="true"
-        className="mx-auto mt-2 aspect-[2/3] w-1/2 rounded bg-white"
-      />
+      <img
+  src={item.image}
+  alt={item.name}
+  className="mx-auto mt-2 aspect-[2/3] w-full rounded object-cover"
+/>
 
       <div className="min-w-0 ">
         <h3 className="text-base font-bold uppercase tracking-wide lg:text-lg">
