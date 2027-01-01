@@ -12,12 +12,10 @@ This project was built as a learning-focused full-stack application to gain prac
 
 ## — Demo
 
-**Live Demo:** [https://shop-next-js-three.vercel.app/]
+[View the live project](https://shop-next-js-three.vercel.app/)
 
 ### Preview
 
-
-![Rhode Skin E-Commerce Preview](./path-to-demo-image.png)
 
 ## Tools & Technologies
 
