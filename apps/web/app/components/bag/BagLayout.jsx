@@ -47,8 +47,7 @@ export default function BagLayout({ onClose }) {
   const items = useSelector((state)=>state.bag.items)
 
   const totalItems = items.reduce((total,item) => total +item.quantity, 0)
-  console.log("BagLayout items:", items);
-
+console.log("Bag items:", items);
   return (
     <dialog
       ref={dialogRef}

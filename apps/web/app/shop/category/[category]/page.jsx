@@ -15,7 +15,7 @@ export async function CategoryPage({ params }) {
 
 export default function page({params}) {
   return (
-    <Suspense>
+    <Suspense fallback={null}>
        <CategoryPage params={params}/>
     </Suspense>
   )

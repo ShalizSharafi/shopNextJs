@@ -1,16 +1,52 @@
 //redux
 /// we configured the store here
- import { configureStore } from "@reduxjs/toolkit";
-import cartReducer from "./cartSlice";
+
 
 //- cartReducer is the reducer we exported from cartSlice.js.
 // - cart is the key under which Redux stores the cart state.
 
-export const store = configureStore({
-  reducer: {
-       bag: cartReducer,
-  },
+
+
+import { configureStore, combineReducers } from "@reduxjs/toolkit";
+import {
+  persistReducer,
+  persistStore,
+  FLUSH,
+  REHYDRATE,
+  PAUSE,
+  PERSIST,
+  PURGE,
+  REGISTER,
+} from "redux-persist";
+import storage from "redux-persist/lib/storage";
+
+import cartReducer from "./cartSlice";
+
+const rootReducer = combineReducers({
+  bag: cartReducer,
 });
+
+const persistConfig = {
+  key: "root",
+  storage,
+  whitelist: ["bag"],
+};
+
+const persistedReducer = persistReducer(persistConfig, rootReducer);
+
+export const store = configureStore({
+  reducer: persistedReducer,
+  middleware: (getDefaultMiddleware) =>
+    getDefaultMiddleware({
+      serializableCheck: {
+        ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
+      },
+    }),
+});
+
+export const persistor = persistStore(store);
+
+
 
 
 // Then bag points to the state managed by cartReducer, which starts with the initialState we defined in cartSlice.js.
