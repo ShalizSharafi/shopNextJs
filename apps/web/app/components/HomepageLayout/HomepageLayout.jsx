@@ -6,6 +6,7 @@ import RevealSection from "@rhode-shop/ui/components/RevealSection";
 import { useQuery } from "@tanstack/react-query";
 import { getProducts } from "@/lib/api/getProducts";
 import PromoFeatures from "../home/PromoFeatures/PromoFeatures";
+import HomeCarouselSkeleton from "./HomeCarouselSkeleton";
 
 export default function HomepageLayout({ label }) {
   const {
@@ -27,7 +28,7 @@ const products = data?.products ?? [];
       </RevealSection>
 
       <RevealSection>
-        {isLoading && <p>Loading products...</p>}
+        {isLoading && <HomeCarouselSkeleton/>}
 
         {isError && <p>{error.message}</p>}
 
