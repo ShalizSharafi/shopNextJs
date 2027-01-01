@@ -61,7 +61,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
       )}
 
       {/* Product information */}
-      <CardContent className="pointer-events-none relative mt-auto !px-5 !pt-0 !pb-5 sm:!px-[25px] sm:!pb-[25px]">
+      <CardContent className="pointer-events-none relative mt-auto !px-5 !pt-0 !pb-5 sm:!px-[25px] sm:!pb-[25px] transition-transform duration-300 ease-in-out group-hover:-translate-y-12 group-focus-within:-translate-y-12">
         {rating != null && (
           <div className="mb-2 flex items-center gap-2 text-sm leading-none">
             <span
@@ -117,7 +117,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
       {/* Optional CTA */}
       {/* Add to Bag CTA */}
 
-  <CardFooter className="relative  z-20 !border-0 !bg-transparent !p-0 !px-[11px] !pb-[14px]">
+  <CardFooter className="pointer-events-none absolute inset-x-0 bottom-0 z-20 !border-0 !bg-transparent !p-0 !px-[11px] !pb-[14px]">
     <button
     onClick={() =>
   dispatch({
@@ -133,7 +133,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
   })
 }
       type="button"
-      className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer hover:scale-95 duration-400"
+      className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer pointer-events-auto hover:scale-95 duration-400"
     >
       <span>Add to Bag</span>
     </button>
