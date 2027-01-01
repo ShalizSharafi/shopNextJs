@@ -1,18 +1,21 @@
 'use client'
+
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
+import { Provider } from 'react-redux'
 import { useState } from 'react'
+import { store } from '@/lib/store'
 
-//////tanstackQuery configuration
+export default function Providers({ children }) {
+  const [queryClient] = useState(() => new QueryClient())
 
-export default function Providers({children}) {
-       const [queryClient] = useState(()=>new QueryClient)
   return (
-    <QueryClientProvider client={queryClient}>
-      {children}
-    </QueryClientProvider>
+    <Provider store={store}>
+      <QueryClientProvider client={queryClient}>
+        {children}
+      </QueryClientProvider>
+    </Provider>
   )
 }
-
 
 // - QueryClient: creates the object that manages our queries and cache.
 // - useState: creates one QueryClient instance for this provider rather than recreating it on every render.
