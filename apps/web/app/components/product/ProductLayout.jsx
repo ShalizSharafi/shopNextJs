@@ -3,6 +3,7 @@ import ProductGallery from "./ProductGallery";
 import ProductInfo from "./ProductInfo";
 import { useQuery } from "@tanstack/react-query";
 import { getProductBySlug } from "@/lib/api/getProductBySlug";
+import ProductSkeleton from "./ProductSkeleton";
 
 
 
@@ -13,7 +14,7 @@ export default function ProductLayout({slug}) {
        queryFn:()=>getProductBySlug(slug)
   })
 
- if (isPending) return <p>Loading product...</p>;
+ if (isPending) return  <ProductSkeleton />;;
 
   if (isError) return <p>Something went wrong while loading the product.</p>;
   
