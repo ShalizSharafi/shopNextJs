@@ -6,22 +6,20 @@ import { useState } from "react";
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { addToCart } from "@/lib/store/cartSlice";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 
 export default function ProductInfo({ product }) {
-  const router = useRouter
 
   const dispatch = useDispatch()
   const items = useSelector((state)=>state.bag.items)
-  console.log('items:', items)
   const handleAddToBag = ()=>{
     if (!selectedVariant || !selectedPrice) return
-    const selectedImage = product.images.find(
-  (image) => image.variantId === selectedVariant.id
-);
+
+   const selectedImage = product.images.find(
+ image => image.variantId === selectedVariant.id ) ?? product.images[0];
+
+
     dispatch(
       addToCart({
       productId: product.id,
@@ -43,7 +41,7 @@ export default function ProductInfo({ product }) {
   const [selectedVariant, setSelectedVariant] = useState(variants[0])
 
   const selectedPrice = selectedVariant?.prices?.find((p)=>p.currency === 'EUR')
-  console.log("Product images:", product.images);
+  
   return (
     <div className="relative z-10 min-w-0 rounded-xl bg-[#f1f0ec] px-3 py-6 lg:px-[clamp(1.25rem,2.5vw,3rem)] lg:py-8">
       <div className="flex items-start justify-between gap-4">
