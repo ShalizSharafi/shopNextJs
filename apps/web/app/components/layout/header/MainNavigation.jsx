@@ -2,6 +2,7 @@
 import React from 'react'
 import { Menu, Search, ShoppingBag } from "lucide-react";
 import Link from 'next/link';
+import { useSelector } from 'react-redux';
 
 const navLinks = [
   { label: "Shop", href: "/" },
@@ -12,7 +13,13 @@ const navLinks = [
 const linkClass = "underline-offset-4";
 const iconClass = "flex size-8 items-center justify-center";
 
-export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSearchOpen}) {
+export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSearchOpen,setBagOpen,}) {
+  const items = useSelector((state) => state.bag.items);
+
+const totalItems = items.reduce(
+  (total, item) => total + item.quantity,
+  0
+);
   return (
     <div className="grid h-[72px] grid-cols-[1fr_auto_1fr] items-center px-2 text-sm font-bold uppercase tracking-wide lg:px-7">
           <div>
@@ -66,13 +73,19 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
             {/* <Link href="/account" aria-label="Account" className={iconClass}>
               <User aria-hidden="true" className="size-5" />
             </Link> */}
-            <Link href="/cart" aria-label="Cart, 0 items" className={iconClass}>
-              <ShoppingBag aria-hidden="true" className="size-5" />
-            </Link>
+           <button
+  type="button"
+  onClick={() => setBagOpen(true)}
+  aria-label={`Shopping bag, ${totalItems} items`}
+  className={iconClass}
+>
+  <ShoppingBag aria-hidden="true" className="size-5" />
+  <span className="text-xs">{totalItems}</span>
+</button>
           </div>
 
           {/* Desktop: text, as in the screenshot */}
-          <ul className="hidden justify-end gap-11 lg:flex">
+          <ul className="hidden  items-center justify-end gap-11 lg:flex">
             <li>
               <button 
               onClick={()=>setSearchOpen(true)}
@@ -84,9 +97,13 @@ export default function MainNavigation({setShopMenuOpen,setMobileMenuOpen,setSea
                 <span className={linkClass}>Account</span>
             </li>
             <li>
-              <Link href="/cart" className={linkClass}>
-                Cart (0)
-              </Link>
+              <button
+  type="button"
+  onClick={() => setBagOpen(true)}
+  className={linkClass}
+>
+  Cart ({totalItems})
+</button>
             </li>
           </ul>
         </div>

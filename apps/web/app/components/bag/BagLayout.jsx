@@ -75,7 +75,7 @@ export default function BagLayout({ onClose }) {
             <h2 id="bag-title" className="col-start-2 text-lg">
                {totalItems} {totalItems === 1 ? "item" : "items"}
             </h2>
-            <button type="button" onClick={handleClose} aria-label="Close bag" className="justify-self-end p-1">
+            <button type="button" onClick={handleClose} aria-label="Close bag" className="justify-self-end cursor-pointer p-1">
               <X aria-hidden="true" className="size-7" strokeWidth={1.5} />
             </button>
           </div>

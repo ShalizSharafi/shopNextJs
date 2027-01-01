@@ -5,10 +5,12 @@ import AnnouncementBar from "./AnnouncementBar"
 import ShopMenu from "./ShopMenu/ShopMenu"
 import MainNavigation from "./MainNavigation"
 import Search from "./search/Search"
+import BagLayout from "../../bag/BagLayout"
 
 export default function Header() {
   const [isHidden,setIsHidden] = useState(false)
   const [searchOpen,setSearchOpen] = useState(false)
+  const [bagOpen, setBagOpen] = useState(false);
 
   const {scrollY} = useScroll()
   useMotionValueEvent(scrollY, 'change',(lastest)=>{
@@ -45,7 +47,7 @@ export default function Header() {
           shopMenuOpen ? "" : "rounded-b-[10px]"
         }`}
       >
-        <MainNavigation setShopMenuOpen={setShopMenuOpen} setMobileMenuOpen={setMobileMenuOpen} setSearchOpen={setSearchOpen} />
+        <MainNavigation setShopMenuOpen={setShopMenuOpen} setMobileMenuOpen={setMobileMenuOpen} setSearchOpen={setSearchOpen} setBagOpen={setBagOpen}/>
       
 
         {/* {shopMenuOpen && <ShopMenu />} */}
@@ -63,6 +65,9 @@ export default function Header() {
     {searchOpen  && (
       <Search onClose={()=>setSearchOpen(false)}/>
     )}
+    {bagOpen && (
+  <BagLayout onClose={() => setBagOpen(false)} />
+)}
     </>
   );
 }

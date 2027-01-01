@@ -15,10 +15,10 @@ export default function BagSummary() {
         <button type="button" className={`${solid} px-4 py-1`}>Add gift bag</button>
       </div>
 
-      <button type="button" className={`${solid} mt-3 w-full py-3`}>Checkout</button>
-      <button type="button" className="mt-2.5 w-full rounded-full border border-current px-3 py-3 uppercase">
+      <button type="button" className={`${solid} cursor-pointer mt-3 w-full py-3`}>Checkout</button>
+      {/* <button type="button" className="mt-2.5 w-full rounded-full border border-current px-3 py-3 uppercase">
         Checkout with package protection
-      </button>
+      </button> */}
       <p className="mt-2 text-center text-[11px]">+$0.00 for coverage on lost, damaged, or delayed orders.</p>
     </section>
   )

@@ -1,6 +1,6 @@
 'use client'
-import {increaseQuantity,decreaseQuantity,removeFromCart,
-} from "@/lib/cartSlice";
+
+import { removeFromCart } from "@/lib/store/cartSlice";
 import { useDispatch } from "react-redux";
 import QuantityControl from "./QuantityControl";
 
@@ -25,20 +25,22 @@ export default function BagItem({item}) {
         className="mx-auto mt-2 aspect-[2/3] w-1/2 rounded bg-white"
       />
 
-      <div className="min-w-0">
+      <div className="min-w-0 ">
         <h3 className="text-base font-bold uppercase tracking-wide lg:text-lg">
          {item.name}
         </h3>
         <p className="text-sm">{variant}</p>
 
-       <QuantityControl variantId={item.variantId} quantity={item.quantity}/>
+       <div className="w-full flex gap-2.5 items-center ">
+              <QuantityControl variantId={item.variantId} quantity={item.quantity}/>
         <button
   type="button"
   onClick={() => dispatch(removeFromCart(item.variantId))}
-  className="mt-2 text-xs underline"
+  className="mt-2 cursor-pointer text-xs underline"
 >
   Remove
 </button>
+       </div>
       </div>
 
       <p className="text-base font-bold lg:text-lg">{price}</p>
