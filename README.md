@@ -10,6 +10,15 @@ The project also implements **Redux Toolkit** for global shopping bag state, **R
 
 This project was built as a learning-focused full-stack application to gain practical experience with **frontend development, backend APIs, relational databases, state management, data validation, monorepo architecture, and modern development tooling**.
 
+## — Demo
+
+**Live Demo:** [https://shop-next-js-three.vercel.app/]
+
+### Preview
+
+
+![Rhode Skin E-Commerce Preview](./path-to-demo-image.png)
+
 ## Tools & Technologies
 
 | Tool / Technology | Purpose |
