@@ -3,6 +3,7 @@
 import { removeFromCart } from "@/lib/store/cartSlice";
 import { useDispatch } from "react-redux";
 import QuantityControl from "./QuantityControl";
+// import { showNotification } from "@/lib/store/notificationSlice";
 
 
 export default function BagItem({item}) {
@@ -36,7 +37,11 @@ export default function BagItem({item}) {
               <QuantityControl variantId={item.variantId} quantity={item.quantity}/>
         <button
   type="button"
-  onClick={() => dispatch(removeFromCart(item.variantId))}
+  onClick={() => {
+  dispatch(removeFromCart(item.variantId));
+
+  
+}}
   className="mt-2 cursor-pointer text-xs underline"
 >
   Remove

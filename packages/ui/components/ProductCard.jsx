@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 import { Card, CardContent, CardFooter } from "./Card"
 import { useDispatch } from "react-redux";
-
+// import { showNotification } from "@/lib/store/notificationSlice";
 
 const imageClass =
   "object-cover transition-opacity duration-500 ease-in-out motion-reduce:transition-none";
@@ -119,7 +119,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
 
   <CardFooter className="pointer-events-none absolute inset-x-0 bottom-0 z-20 !border-0 !bg-transparent !p-0 !px-[11px] !pb-[14px]">
     <button
-    onClick={() =>
+    onClick={() => {
   dispatch({
     type: "cart/addToCart",
     payload: {
@@ -130,8 +130,10 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
       currency: "EUR",
       image,
     },
-  })
-}
+  });
+
+ 
+}}
       type="button"
       className="flex min-h-11 w-full translate-y-2 items-center justify-center rounded-full bg-white px-3 text-center text-sm uppercase opacity-0 transition-all  group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:translate-y-0 group-focus-within:opacity-100 sm:text-base cursor-pointer pointer-events-auto hover:scale-95 duration-400 text-[#67645f] hover:bg-[#67645f] hover:text-white"
     >

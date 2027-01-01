@@ -19,11 +19,13 @@ import {
   REGISTER,
 } from "redux-persist";
 import storage from "redux-persist/lib/storage";
-
+import notificationReducer from "./notificationSlice";
 import cartReducer from "./cartSlice";
+import notificationMiddleware from "./notificationMiddleware";
 
 const rootReducer = combineReducers({
   bag: cartReducer,
+  notification: notificationReducer,
 });
 
 const persistConfig = {
@@ -41,7 +43,7 @@ export const store = configureStore({
       serializableCheck: {
         ignoredActions: [FLUSH, REHYDRATE, PAUSE, PERSIST, PURGE, REGISTER],
       },
-    }),
+    }).concat(notificationMiddleware),
 });
 
 export const persistor = persistStore(store);

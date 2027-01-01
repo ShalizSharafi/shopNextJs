@@ -3,16 +3,15 @@ import ProductVariants from "./ProductVariants";
 import ProductAccordion from "./ProductAccordion";
 import AfterPay from "./AfterPay";
 import { useState } from "react";
-import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { addToCart } from "@/lib/store/cartSlice";
+// import { showNotification } from "@/lib/store/notificationSlice";
 
 const pill = "w-full rounded-full border border-current px-4 py-3 uppercase";
 
 export default function ProductInfo({ product }) {
 
   const dispatch = useDispatch()
-  const items = useSelector((state)=>state.bag.items)
   const handleAddToBag = ()=>{
     if (!selectedVariant || !selectedPrice) return
 
@@ -33,6 +32,8 @@ export default function ProductInfo({ product }) {
       image: selectedImage?.url,
       })
     )
+
+   
   }
 
 
