@@ -61,7 +61,7 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
       )}
 
       {/* Product information */}
-      <CardContent className="pointer-events-none relative mt-auto !px-5 !pt-0 !pb-5 sm:!px-[25px] sm:!pb-[25px] transition-transform duration-300 ease-in-out group-hover:-translate-y-12 group-focus-within:-translate-y-12">
+      <CardContent className="pointer-events-none relative mt-auto !px-5 !pt-0 !pb-5 sm:!px-[25px] sm:!pb-[25px] transition-all duration-300 ease-in-out group-hover:-translate-y-12 group-hover:opacity-0 group-focus-within:-translate-y-12 group-focus-within:opacity-0">
         {rating != null && (
           <div className="mb-2 flex items-center gap-2 text-sm leading-none">
             <span
