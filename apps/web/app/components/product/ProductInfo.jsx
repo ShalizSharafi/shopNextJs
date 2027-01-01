@@ -18,7 +18,7 @@ export default function ProductInfo({ product }) {
   return (
     <div className="relative z-10 min-w-0 rounded-xl bg-[#f1f0ec] px-3 py-6 lg:px-[clamp(1.25rem,2.5vw,3rem)] lg:py-8">
       <div className="flex items-start justify-between gap-4">
-        <h1 className="text-[clamp(2.5rem,4.2vw,4rem)] font-black lowercase leading-none tracking-tighter">
+        <h1 className="text-[clamp(1.75rem,4.2vw,4rem)] font-black lowercase leading-none   tracking-tighter">
           {name}
         </h1>
 
