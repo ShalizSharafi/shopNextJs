@@ -3,6 +3,7 @@ import BagItem from "./BagItem";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useSelector } from "react-redux";
+import Notification from "../notifications/Notifications";
 
 
 const TRANSITION_MS = 300;
@@ -104,6 +105,7 @@ console.log("Bag items:", items);
           <BagSummary />
         </div>
       </div>
+      <Notification />
     </dialog>
   );
 }
