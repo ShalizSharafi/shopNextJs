@@ -104,7 +104,15 @@ export default function ProductCard({slug,name,tagline,badge,price,image,seconda
 
         <div className="flex items-start justify-between gap-3 text-sm font-bold leading-6 sm:text-base">
           <h3 className="min-w-0 uppercase tracking-wide">{name}</h3>
-          {price != null && <p className="shrink-0">{price}</p>}
+         {price != null && (
+  <p className="shrink-0">
+    {new Intl.NumberFormat("en-US", {
+      style: "currency",
+      currency: "EUR",
+      minimumFractionDigits: 0,
+    }).format(price / 100)}
+  </p>
+)}
         </div>
 
         {tagline && (

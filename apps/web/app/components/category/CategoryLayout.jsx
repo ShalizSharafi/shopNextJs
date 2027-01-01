@@ -14,7 +14,7 @@ const CATEGORY_HERO =
   "https://res.cloudinary.com/iwrg4tym/image/upload/v1798634922/rhode-shop/promos/category-hero.jpg";
 
 export default function CategoryLayout({ category }) {
-         const [sortBy, setSortBy] = useState("featured");
+         const [sortBy, setSortBy] = useState("name-asc");
          const isAwardWinners = category === "award-winners";
          const limit = 9;
 
@@ -40,14 +40,14 @@ function handlePageChange(newPage) {
   queryKey: [
     isAwardWinners ? "award-winners" : "category-products",
     category,
-    currentPage,limit,
+    currentPage,limit, sortBy,
   ],
   queryFn: async () => {
     if (isAwardWinners) {
-      return getCollectionProducts("award-winners", currentPage,limit);
+      return getCollectionProducts("award-winners", currentPage,limit,sortBy);
     }
 
-    return getCategoryProducts(category, currentPage,limit);
+    return getCategoryProducts(category, currentPage,limit,sortBy);
   },
    placeholderData: (previousData) => previousData,
 });

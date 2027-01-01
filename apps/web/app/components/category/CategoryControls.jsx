@@ -12,7 +12,7 @@ export default function CategoryControls({
   onSortChange,
 }) {
   const sortOptions = [
-    ["featured", "Featured"],
+    
     ["price-asc", "Price: Low to High"],
     ["price-desc", "Price: High to Low"],
     ["name-asc", "Name: A–Z"],
